@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="description" id="meta-desc" content="내 진짜 시급 판독 &amp; 연봉 협상 시뮬레이터 — 연봉·야근·출퇴근으로 실제 체감 시급과 퇴사 위험도를 뽑아내고, 대표님과 5라운드 연봉 협상을 붙어 보자!">
+<meta property="og:title" id="og-title" content="🤝 내 진짜 시급 판독 &amp; 연봉 협상 시뮬레이터">
+<meta property="og:description" id="og-desc" content="명목 시급 vs 실제 체감 시급 팩폭 진단 → 대표님과 5라운드 연봉 협상 → 명세서 PNG까지!">
+<meta property="og:type" content="website">
+<title id="doc-title">🤝 내 진짜 시급 판독 &amp; 연봉 협상 시뮬레이터</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HG5PGE2VM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HG5PGE2VM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16; --app1:#111c37; --app2:#0c1428;
+  --panel:rgba(24,34,61,.86); --panel2:rgba(33,46,82,.7); --line:rgba(148,163,184,.2);
+  --ink:#f1f5f9; --muted:#94a3b8; --soft:#cbd5e1;
+  --mint:#3ee6a8; --gold:#f7c948; --coral:#ff6b7a; --blue:#62b6ff; --violet:#9d8cff;
+  --title-font:'Jua','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --body-font:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+html[lang="en"]{--title-font:'Noto Sans KR','Noto Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif; --body-font:'Noto Sans KR','Noto Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}
+html[lang="ja"]{--title-font:'Noto Sans JP','Noto Sans CJK JP','Noto Sans KR','Malgun Gothic',sans-serif; --body-font:'Noto Sans JP','Noto Sans CJK JP','Noto Sans KR','Malgun Gothic',sans-serif;}
+html[lang="zh"]{--title-font:'Noto Sans TC','Noto Sans CJK TC','Noto Sans KR','Malgun Gothic',sans-serif; --body-font:'Noto Sans TC','Noto Sans CJK TC','Noto Sans KR','Malgun Gothic',sans-serif;}
+html[lang="en"] .hero-title, html[lang="en"] .scr-title, html[lang="en"] .grade-name, html[lang="en"] .btn-gold, html[lang="en"] .btn-ghost,
+html[lang="ja"] .hero-title, html[lang="zh"] .hero-title,
+html[lang="ja"] .scr-title, html[lang="zh"] .scr-title,
+html[lang="ja"] .grade-name, html[lang="zh"] .grade-name,
+html[lang="ja"] .btn-gold, html[lang="zh"] .btn-gold,
+html[lang="ja"] .btn-ghost, html[lang="zh"] .btn-ghost,
+html[lang="ja"] .brand-txt, html[lang="zh"] .brand-txt,
+html[lang="ja"] .chip, html[lang="zh"] .chip,
+html[lang="ja"] .pay-val, html[lang="zh"] .pay-val,
+html[lang="ja"] .ratio-pill, html[lang="zh"] .ratio-pill,
+html[lang="ja"] .risk-val, html[lang="zh"] .risk-val,
+html[lang="ja"] .boss-bubble, html[lang="zh"] .boss-bubble,
+html[lang="ja"] .choice-btn, html[lang="zh"] .choice-btn,
+html[lang="ja"] .round-pill, html[lang="zh"] .round-pill,
+html[lang="ja"] .raise-badge b, html[lang="zh"] .raise-badge b,
+html[lang="ja"] .mood-head b, html[lang="zh"] .mood-head b,
+html[lang="ja"] .freeze-banner, html[lang="zh"] .freeze-banner,
+html[lang="ja"] .punch-line, html[lang="zh"] .punch-line,
+html[lang="ja"] .grade-tag, html[lang="zh"] .grade-tag,
+html[lang="ja"] .receipt, html[lang="zh"] .receipt,
+html[lang="ja"] .lang-btn, html[lang="zh"] .lang-btn,
+html[lang="ja"] .field-label, html[lang="zh"] .field-label,
+html[lang="ja"] .field-value, html[lang="zh"] .field-value{font-weight:800;}
+html[lang="en"] .hero-title, html[lang="en"] .scr-title, html[lang="en"] .grade-name{font-weight:900; letter-spacing:-.01em;}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%; margin:0;}
+body{
+  background:#050812 radial-gradient(1100px 620px at 50% -5%, #1a2a52 0%, #070b16 70%);
+  font-family:var(--body-font); color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  user-select:none; -webkit-user-select:none; overscroll-behavior:none;
+}
+button, input{font-family:inherit;}
+button{cursor:pointer;}
+#app{
+  position:relative; max-width:480px; margin:0 auto; height:100vh; height:100dvh;
+  background:linear-gradient(180deg, var(--app1) 0%, var(--app2) 58%, #0a1122 100%);
+  box-shadow:0 0 80px rgba(0,0,0,.65); display:flex; flex-direction:column; overflow:hidden;
+}
+#app::before{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
+  background-size:36px 36px;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 70%, transparent);
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 70%, transparent);
+}
+#app::after{
+  content:''; position:absolute; top:-140px; left:50%; transform:translateX(-50%);
+  width:420px; height:320px; pointer-events:none; z-index:0;
+  background:radial-gradient(closest-side, rgba(62,230,168,.16), transparent 72%);
+}
+
+/* ================= topbar ================= */
+.topbar{
+  position:relative; z-index:20; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:12px 14px 8px;
+}
+.brand{display:flex; align-items:center; gap:6px; min-width:0;}
+.brand-ico{font-size:19px; line-height:1;}
+.brand-txt{font-family:var(--title-font); font-size:15px; color:#e8eefb; white-space:nowrap; letter-spacing:.01em;}
+.lang-group{
+  display:flex; align-items:center; gap:2px; padding:3px; border-radius:999px;
+  background:rgba(10,16,32,.72); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  flex:0 0 auto;
+}
+.lang-btn{
+  border:0; background:transparent; color:#a7b4cb; font-size:11.5px; font-weight:700; line-height:1;
+  padding:7px 8px; border-radius:999px; white-space:nowrap; transition:background .16s, color .16s;
+}
+.lang-btn.active{background:linear-gradient(180deg,#3ee6a8,#22c48c); color:#052018; font-weight:900; box-shadow:0 2px 8px rgba(62,230,168,.35);}
+.lang-btn:not(.active):active{background:rgba(255,255,255,.08);}
+
+/* ================= screens ================= */
+.screens{position:relative; z-index:10; flex:1 1 auto; min-height:0;}
+.screen{
+  position:absolute; inset:0; display:none; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:2px 14px calc(26px + env(safe-area-inset-bottom));
+  scrollbar-width:thin; scrollbar-color:rgba(148,163,184,.3) transparent;
+}
+.screen.active{display:block; animation:screenIn .26s ease-out;}
+@keyframes screenIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+.screen::-webkit-scrollbar{width:5px;}
+.screen::-webkit-scrollbar-thumb{background:rgba(148,163,184,.3); border-radius:99px;}
+
+.step-tag{
+  display:inline-flex; align-items:center; gap:6px; font-family:var(--title-font);
+  font-size:11.5px; letter-spacing:.08em; color:var(--mint); background:rgba(62,230,168,.1);
+  border:1px solid rgba(62,230,168,.3); padding:5px 10px; border-radius:999px; margin:6px 0 8px;
+  font-weight:700;
+}
+.hero{padding:2px 2px 12px;}
+.hero-title{
+  font-family:var(--title-font); font-weight:400; font-size:29px; line-height:1.22; margin:0 0 8px;
+  background:linear-gradient(180deg,#ffffff 20%, #b9d6ff 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  letter-spacing:-.01em;
+}
+html[lang="ja"] .hero-title{font-size:21px; white-space:nowrap; letter-spacing:-.02em;}
+html[lang="zh"] .hero-title{font-size:25px;}
+@media (max-width:370px){ html[lang="ja"] .hero-title{font-size:18px;} }
+html[lang="en"] .hero-title{font-size:27px;}
+html[lang="ko"] .hero-title{font-size:25px; white-space:nowrap; letter-spacing:-.02em;}
+@media (max-width:370px){ html[lang="ko"] .hero-title{font-size:21px;} }
+html[lang="ko"] .scr-title, html[lang="ko"] .boss-bubble, html[lang="ko"] .choice-btn, html[lang="ko"] .punch-line,
+html[lang="en"] .hero-title, html[lang="en"] .boss-bubble, html[lang="en"] .choice-btn{word-break:keep-all;}
+.hero-sub{margin:0; font-size:13.5px; line-height:1.55; color:var(--soft);}
+html[lang="ja"] .hero-sub, html[lang="zh"] .hero-sub{font-size:13px;}
+.scr-title{font-family:var(--title-font); font-weight:400; font-size:25px; line-height:1.25; margin:0 0 12px; color:#fff;}
+html[lang="ja"] .scr-title, html[lang="zh"] .scr-title{font-size:22px;}
+
+.panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:15px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(6px); margin-bottom:13px;
+}
+
+/* ================= step1 form ================= */
+.field{padding:4px 0 13px; border-bottom:1px dashed rgba(148,163,184,.18); margin-bottom:12px;}
+.field:last-of-type{border-bottom:0; margin-bottom:4px; padding-bottom:2px;}
+.field-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px;}
+.field-label{font-size:13.5px; font-weight:700; color:#e2e9f6;}
+.field-value{font-size:13.5px; font-weight:800; color:var(--mint); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.chips{display:flex; flex-wrap:wrap; gap:7px;}
+.chip{
+  border:1.5px solid rgba(148,163,184,.32); background:rgba(255,255,255,.045); color:#dbe4f3;
+  font-size:12.5px; font-weight:700; padding:8px 11px; border-radius:12px; line-height:1.2;
+  transition:all .14s; font-variant-numeric:tabular-nums;
+}
+.chip:active{transform:scale(.96);}
+.chip.active{background:rgba(62,230,168,.16); border-color:var(--mint); color:var(--mint); box-shadow:0 0 0 1px rgba(62,230,168,.25) inset;}
+.chips.sm .chip{padding:5px 9px; font-size:11.5px; border-radius:999px; flex:1 1 auto; text-align:center;}
+.custom-row{display:flex; align-items:center; gap:7px; margin-top:9px;}
+.custom-lbl{font-size:11.5px; color:var(--muted); flex:0 0 auto;}
+.custom-row input{
+  flex:1 1 auto; min-width:0; height:38px; border-radius:11px; border:1.5px solid rgba(148,163,184,.3);
+  background:rgba(7,11,22,.55); color:#fff; font-size:15px; font-weight:800; padding:0 11px; outline:none;
+  font-variant-numeric:tabular-nums; user-select:text; -webkit-user-select:text;
+}
+.custom-row input:focus{border-color:var(--mint); box-shadow:0 0 0 3px rgba(62,230,168,.14);}
+.custom-row input::-webkit-outer-spin-button, .custom-row input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+.custom-row input[type=number]{-moz-appearance:textfield; appearance:textfield;}
+.unit{font-size:12.5px; font-weight:700; color:var(--soft); flex:0 0 auto;}
+
+input[type=range]{
+  -webkit-appearance:none; appearance:none; width:100%; height:10px; border-radius:999px; outline:none; margin:6px 0 2px;
+  background:linear-gradient(90deg, var(--mint) 0%, var(--mint) var(--fill,40%), rgba(148,163,184,.22) var(--fill,40%));
+  cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:24px; height:24px; border-radius:50%; background:#fff; border:4px solid var(--mint);
+  box-shadow:0 2px 10px rgba(0,0,0,.55), 0 0 0 4px rgba(62,230,168,.14);
+}
+input[type=range]::-moz-range-thumb{
+  width:18px; height:18px; border-radius:50%; background:#fff; border:4px solid var(--mint); box-shadow:0 2px 10px rgba(0,0,0,.55);
+}
+.range-ends{display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); margin-bottom:7px; font-variant-numeric:tabular-nums;}
+.hint{font-size:11px; line-height:1.55; color:var(--muted); margin:4px 1px 0;}
+.hint.center{text-align:center; margin:10px 4px 0;}
+
+/* ================= step1 diagnosis ================= */
+.diag-card{
+  position:relative; overflow:hidden; border-radius:22px; padding:16px 15px 14px; margin-bottom:14px;
+  background:linear-gradient(180deg, rgba(62,230,168,.13) 0%, rgba(20,31,57,.94) 46%, rgba(15,23,44,.96) 100%);
+  border:1.5px solid rgba(62,230,168,.38);
+  box-shadow:0 14px 36px rgba(0,0,0,.35), 0 0 0 1px rgba(62,230,168,.06) inset;
+}
+.diag-card::before{
+  content:''; position:absolute; right:-46px; top:-56px; width:170px; height:170px; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(62,230,168,.22), transparent 72%); pointer-events:none;
+}
+.diag-card.is-below{border-color:rgba(255,107,122,.6); background:linear-gradient(180deg, rgba(255,107,122,.16) 0%, rgba(24,29,54,.95) 48%, rgba(15,23,44,.96) 100%);}
+.diag-card.is-below::before{background:radial-gradient(closest-side, rgba(255,107,122,.25), transparent 72%);}
+.diag-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; position:relative;}
+.diag-title{font-family:var(--title-font); font-size:18px; letter-spacing:.01em; color:#fff;}
+.live-pill{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; color:var(--mint); background:rgba(62,230,168,.12); border:1px solid rgba(62,230,168,.3); padding:4px 8px; border-radius:999px; white-space:nowrap;}
+.live-pill i{width:6px; height:6px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 0 rgba(62,230,168,.7); animation:pulse 1.6s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,230,168,.65);} 100%{box-shadow:0 0 0 7px rgba(62,230,168,0);}}
+.diag-card.is-below .live-pill{color:var(--coral); background:rgba(255,107,122,.12); border-color:rgba(255,107,122,.35);}
+.diag-card.is-below .live-pill i{background:var(--coral);}
+.pay-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; position:relative;}
+.pay-box{border-radius:15px; padding:11px 11px 10px; background:rgba(9,14,28,.55); border:1.5px solid rgba(148,163,184,.2);}
+.pay-box.effective{background:linear-gradient(180deg, rgba(62,230,168,.18), rgba(9,14,28,.62)); border-color:rgba(62,230,168,.55);}
+.diag-card.is-below .pay-box.effective{background:linear-gradient(180deg, rgba(255,107,122,.2), rgba(9,14,28,.62)); border-color:rgba(255,107,122,.62);}
+.pay-lbl{font-size:11.5px; color:var(--soft); font-weight:700; margin-bottom:5px; display:flex; align-items:center; gap:4px; white-space:nowrap;}
+.pay-box.effective .pay-lbl{color:var(--mint);}
+.diag-card.is-below .pay-box.effective .pay-lbl{color:#ffb1b9;}
+.pay-val{font-family:var(--title-font); font-size:21px; line-height:1.15; color:#e7edf9; font-variant-numeric:tabular-nums; letter-spacing:-.01em; white-space:nowrap;}
+.pay-box.effective .pay-val{font-size:24px; color:var(--mint); text-shadow:0 0 20px rgba(62,230,168,.35);}
+.diag-card.is-below .pay-box.effective .pay-val{color:#ff8f9b; text-shadow:0 0 20px rgba(255,107,122,.35);}
+html[lang="ja"] .pay-val, html[lang="zh"] .pay-val{font-family:var(--title-font);}
+.pay-sub{font-size:10px; color:var(--muted); margin-top:4px; line-height:1.35;}
+.ratio-pill{
+  position:relative; margin-top:11px; text-align:center; padding:9px 10px; border-radius:13px;
+  background:rgba(247,201,72,.12); border:1.5px solid rgba(247,201,72,.42); color:var(--gold);
+  font-family:var(--title-font); font-size:14px; letter-spacing:.01em; line-height:1.35;
+}
+.diag-card.is-below .ratio-pill{background:rgba(255,107,122,.16); border-color:rgba(255,107,122,.55); color:#ff9aa4;}
+.ratio-note{text-align:center; font-size:11px; color:var(--muted); margin-top:5px; font-variant-numeric:tabular-nums;}
+.risk-row{display:flex; align-items:baseline; justify-content:space-between; margin:13px 2px 6px;}
+.risk-lbl{font-size:12.5px; font-weight:700; color:#dbe4f3;}
+.risk-val{font-family:var(--title-font); font-size:25px; line-height:1; color:var(--gold); font-variant-numeric:tabular-nums;}
+.risk-val.lv-high{color:var(--coral);}
+.risk-val.lv-low{color:var(--mint);}
+.risk-bar{height:11px; border-radius:999px; background:rgba(148,163,184,.18); overflow:hidden; margin:0 1px;}
+.risk-fill{height:100%; width:50%; border-radius:999px; background:linear-gradient(90deg,#f7c948,#ff8a5c 55%,#ff6b7a); transition:width .35s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 12px rgba(255,107,122,.4);}
+.risk-fill.lv-low{background:linear-gradient(90deg,#3ee6a8,#8ee86a); box-shadow:0 0 12px rgba(62,230,168,.35);}
+.punch-line{
+  margin-top:12px; padding:11px 12px 11px 14px; border-radius:13px; position:relative;
+  background:rgba(9,14,28,.55); border-left:4px solid var(--gold);
+  font-size:13.5px; line-height:1.55; font-weight:700; color:#ffe9a8;
+}
+.diag-card.is-below .punch-line{border-left-color:var(--coral); color:#ffc2c8;}
+.hours-note{font-size:10.5px; color:var(--muted); margin-top:9px; text-align:center; font-variant-numeric:tabular-nums;}
+
+/* ================= buttons ================= */
+.btn-gold{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%; border:0; border-radius:16px;
+  padding:15px 14px; font-family:var(--title-font); font-weight:400; font-size:16px; line-height:1.3; color:#2a1c00;
+  background:linear-gradient(180deg,#ffe07a 0%,#f7c948 55%,#efae2e 100%);
+  box-shadow:0 5px 0 #a9761a, 0 12px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .08s, box-shadow .08s; text-align:center;
+}
+.btn-gold:active{transform:translateY(4px); box-shadow:0 1px 0 #a9761a, 0 4px 10px rgba(0,0,0,.4);}
+.btn-gold:disabled{opacity:.55;}
+html[lang="ja"] .btn-gold, html[lang="zh"] .btn-gold{font-size:14.5px;}
+.cta-start{margin:2px 0 0; font-size:16px;}
+html[lang="ja"] .cta-start, html[lang="zh"] .cta-start{font-size:13.5px;}
+.btn-ghost{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%; border-radius:15px;
+  padding:13px 12px; font-family:var(--title-font); font-size:14px; line-height:1.3; color:#e7edf9;
+  background:rgba(255,255,255,.06); border:1.5px solid rgba(148,163,184,.35);
+  box-shadow:0 3px 0 rgba(0,0,0,.28); transition:transform .08s, background .14s;
+}
+.btn-ghost:active{transform:translateY(3px); box-shadow:none; background:rgba(255,255,255,.1);}
+.foot-note{font-size:11px; color:var(--muted); text-align:center; margin:10px 6px 0; line-height:1.5;}
+
+/* ================= step2 negotiation ================= */
+.hud{padding:13px 13px 11px;}
+.hud-top{display:flex; align-items:center; gap:8px; margin-bottom:11px;}
+.round-pill{font-family:var(--title-font); font-size:12.5px; color:#dbe9ff; background:rgba(98,182,255,.14); border:1px solid rgba(98,182,255,.35); padding:5px 9px; border-radius:999px; white-space:nowrap;}
+.dots{display:flex; gap:5px; flex:1 1 auto; justify-content:center;}
+.dot{width:9px; height:9px; border-radius:50%; background:rgba(148,163,184,.3); transition:all .2s;}
+.dot.done{background:var(--mint);}
+.dot.now{background:#fff; box-shadow:0 0 0 3px rgba(62,230,168,.32);}
+.dot.fail{background:var(--coral);}
+.raise-badge{display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; flex:0 0 auto;}
+.rb-lbl{font-size:9.5px; color:var(--muted); font-weight:700; margin-bottom:2px; white-space:nowrap;}
+.raise-badge b{font-family:var(--title-font); font-size:19px; color:var(--gold); font-variant-numeric:tabular-nums; font-weight:400; white-space:nowrap;}
+.raise-badge b.up{color:var(--mint); text-shadow:0 0 14px rgba(62,230,168,.35);}
+.mood-row{display:flex; align-items:center; gap:10px;}
+.mood-face{font-size:30px; line-height:1; flex:0 0 auto; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4)); transition:transform .2s;}
+.mood-mid{flex:1 1 auto; min-width:0;}
+.mood-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;}
+.mood-lbl{font-size:11px; color:var(--muted); font-weight:700;}
+.mood-head b{font-family:var(--title-font); font-weight:400; font-size:13.5px; color:var(--mint);}
+.mood-track{position:relative; height:11px; border-radius:999px; background:rgba(148,163,184,.18); overflow:visible;}
+.mood-fill{height:100%; border-radius:999px; width:60%; background:linear-gradient(90deg,#ff6b7a 0%,#f7c948 48%,#3ee6a8 100%); transition:width .35s cubic-bezier(.2,.8,.2,1);}
+.mood-pin{position:absolute; top:50%; left:60%; width:18px; height:18px; border-radius:50%; background:#fff; border:4px solid #16213c; transform:translate(-50%,-50%); box-shadow:0 2px 8px rgba(0,0,0,.55); transition:left .35s cubic-bezier(.2,.8,.2,1);}
+.mood-zones{display:flex; justify-content:space-between; font-size:10px; color:var(--muted); margin-top:6px; padding:0 1px;}
+
+.freeze-banner{
+  display:none; align-items:center; justify-content:center; gap:6px; text-align:center;
+  margin:0 0 12px; padding:12px; border-radius:15px; font-family:var(--title-font); font-size:17px;
+  color:#ffe3e6; background:linear-gradient(180deg, rgba(255,107,122,.38), rgba(120,26,44,.55));
+  border:1.5px solid rgba(255,107,122,.7); box-shadow:0 10px 26px rgba(255,80,100,.22);
+  animation:freezeIn .35s cubic-bezier(.2,1.4,.4,1);
+}
+.freeze-banner.show{display:flex;}
+@keyframes freezeIn{0%{transform:scale(.8); opacity:0;} 100%{transform:scale(1); opacity:1;}}
+
+.boss-card{display:flex; gap:11px; align-items:flex-start; padding:14px 13px; margin-bottom:11px; border-radius:20px; position:relative;}
+.boss-avatar{
+  flex:0 0 auto; width:48px; height:48px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+  font-size:29px; background:linear-gradient(160deg,#3a4b7e,#1d2949); border:1.5px solid rgba(148,163,184,.3);
+  box-shadow:0 6px 14px rgba(0,0,0,.35);
+}
+.boss-body{flex:1 1 auto; min-width:0;}
+.boss-name{font-size:11px; font-weight:800; color:var(--gold); letter-spacing:.04em; margin:1px 0 5px;}
+.boss-bubble{
+  position:relative; background:rgba(9,14,28,.55); border:1.5px solid rgba(148,163,184,.22); border-radius:4px 14px 14px 14px;
+  padding:11px 12px; font-size:15px; line-height:1.55; font-weight:600; color:#eef3fc; min-height:48px;
+  transition:border-color .2s;
+}
+.boss-bubble.react{border-color:rgba(247,201,72,.45);}
+.deltas{display:none; flex-wrap:wrap; gap:7px; margin:-2px 0 11px 2px;}
+.deltas.show{display:flex;}
+.delta{font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px; border:1.5px solid; animation:deltaPop .22s cubic-bezier(.2,1.5,.4,1); font-variant-numeric:tabular-nums;}
+.delta.good{color:var(--mint); background:rgba(62,230,168,.12); border-color:rgba(62,230,168,.45);}
+.delta.bad{color:#ff9aa4; background:rgba(255,107,122,.13); border-color:rgba(255,107,122,.5);}
+.delta.zero{color:var(--soft); background:rgba(148,163,184,.12); border-color:rgba(148,163,184,.4);}
+@keyframes deltaPop{from{transform:scale(.7); opacity:0;} to{transform:scale(1); opacity:1;}}
+
+.choices{display:none; flex-direction:column; gap:9px;}
+.choices.show{display:flex;}
+.choice-btn{
+  display:flex; align-items:center; gap:11px; width:100%; text-align:left; border-radius:17px; padding:13px 13px;
+  background:linear-gradient(180deg, rgba(37,51,89,.92), rgba(24,34,61,.92));
+  border:1.5px solid rgba(148,163,184,.28); color:#eef3fc; font-family:var(--title-font); font-weight:400; font-size:14.5px; line-height:1.42;
+  box-shadow:0 4px 0 rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .08s, border-color .14s, background .14s; animation:choiceIn .24s ease-out both;
+}
+.choice-btn:nth-child(2){animation-delay:.05s;}
+.choice-btn:nth-child(3){animation-delay:.1s;}
+@keyframes choiceIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+.choice-btn:hover{border-color:rgba(62,230,168,.6);}
+.choice-btn:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.32); border-color:var(--mint);}
+.choice-ico{flex:0 0 auto; width:38px; height:38px; border-radius:12px; background:rgba(62,230,168,.12); border:1px solid rgba(62,230,168,.28); display:flex; align-items:center; justify-content:center; font-size:20px;}
+.choice-txt{flex:1 1 auto; min-width:0;}
+html[lang="ja"] .choice-btn, html[lang="zh"] .choice-btn{font-size:13.5px;}
+html[lang="en"] .choice-btn{font-size:13.5px; font-weight:800;}
+.choice-arrow{flex:0 0 auto; color:var(--muted); font-size:15px;}
+.react-actions{display:none; margin-top:2px;}
+.react-actions.show{display:block;}
+
+/* ================= step3 result ================= */
+.grade-card{
+  position:relative; overflow:hidden; border-radius:22px; padding:18px 15px 17px; text-align:center; margin-bottom:13px;
+  background:linear-gradient(180deg, rgba(247,201,72,.16), rgba(21,31,58,.95) 62%);
+  border:1.5px solid rgba(247,201,72,.45); box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+.grade-card.g-ice{background:linear-gradient(180deg, rgba(98,182,255,.17), rgba(21,31,58,.95) 62%); border-color:rgba(98,182,255,.5);}
+.grade-card.g-god{background:linear-gradient(180deg, rgba(247,201,72,.24), rgba(21,31,58,.95) 62%); border-color:rgba(247,201,72,.65);}
+.grade-card.g-chick{background:linear-gradient(180deg, rgba(157,140,255,.18), rgba(21,31,58,.95) 62%); border-color:rgba(157,140,255,.5);}
+.grade-emoji{font-size:52px; line-height:1.25; margin-bottom:2px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)); animation:gradePop .45s cubic-bezier(.2,1.5,.4,1);}
+@keyframes gradePop{0%{transform:scale(.4) rotate(-12deg); opacity:0;} 100%{transform:scale(1) rotate(0); opacity:1;}}
+.grade-kicker{font-size:10.5px; letter-spacing:.16em; color:var(--muted); font-weight:800; margin-bottom:4px; margin-top:4px;}
+.grade-name{font-family:var(--title-font); font-weight:400; font-size:31px; line-height:1.2; color:var(--gold); margin-bottom:6px;}
+.grade-card.g-ice .grade-name{color:#9fd2ff;}
+.grade-card.g-chick .grade-name{color:#c8bdff;}
+html[lang="ja"] .grade-name, html[lang="zh"] .grade-name{font-size:27px;}
+html[lang="en"] .grade-name{font-size:29px; font-weight:900;}
+.grade-tag{font-size:13px; line-height:1.55; color:var(--soft); max-width:330px; margin:0 auto;}
+
+.shared-banner{display:none; margin:0 0 11px; padding:9px 12px; border-radius:12px; font-size:12px; font-weight:700; color:#bfe1ff; background:rgba(98,182,255,.12); border:1px solid rgba(98,182,255,.35); text-align:center;}
+.shared-banner.show{display:block;}
+
+.receipt{
+  background:#f7f2e4; color:#1b2338; border-radius:18px; padding:15px 15px 14px; margin-bottom:13px;
+  box-shadow:0 14px 32px rgba(0,0,0,.38), inset 0 0 0 1px rgba(27,35,56,.08);
+  font-variant-numeric:tabular-nums; position:relative; overflow:hidden;
+}
+.receipt::after{
+  content:''; position:absolute; left:0; right:0; bottom:-1px; height:8px;
+  background:radial-gradient(circle at 8px -2px, transparent 7px, #f7f2e4 7.5px) repeat-x; background-size:16px 16px;
+}
+.rcpt-head{display:flex; justify-content:space-between; align-items:center; padding-bottom:9px; border-bottom:2px dashed rgba(27,35,56,.22); margin-bottom:4px;}
+.rcpt-brand{font-size:10.5px; font-weight:900; letter-spacing:.2em; color:#6b7280;}
+.rcpt-stamp{font-size:10.5px; font-weight:900; color:#b45309; background:rgba(247,201,72,.35); border:1px solid rgba(180,83,9,.3); border-radius:999px; padding:3px 8px; letter-spacing:.04em;}
+.rcpt-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 1px; border-bottom:1px dashed rgba(27,35,56,.14);}
+.rcpt-row:last-child{border-bottom:0;}
+.rcpt-k{font-size:12.5px; font-weight:700; color:#4b5563; white-space:nowrap; flex:0 0 auto;}
+.rcpt-v{font-size:13.5px; font-weight:800; color:#111827; text-align:right; line-height:1.45;}
+.rcpt-v small{font-weight:700; color:#6b7280; font-size:11.5px;}
+.rcpt-v .arr{color:#9ca3af; margin:0 4px; font-weight:700;}
+.rcpt-v .up{color:#047857;}
+.rcpt-v .down{color:#b91c1c;}
+.rcpt-row.hl{background:rgba(16,185,129,.11); border:1.5px solid rgba(16,185,129,.35); border-radius:11px; padding:10px 9px; margin:5px 0; border-bottom:1.5px solid rgba(16,185,129,.35);}
+.rcpt-row.hl .rcpt-k{color:#065f46;}
+.rcpt-row.hl .rcpt-v{font-size:16px; color:#047857;}
+.rcpt-row.total{padding-top:10px; margin-top:3px; border-top:2px solid rgba(27,35,56,.75); border-bottom:0;}
+.rcpt-row.total .rcpt-k{font-size:13.5px; color:#111827; font-weight:900;}
+.rcpt-row.total .rcpt-v{font-family:var(--title-font); font-size:22px; color:#111827; font-weight:900;}
+.rcpt-sub{font-size:10.5px; color:#6b7280; text-align:center; margin-top:8px; line-height:1.5;}
+
+.preview-card{padding:14px 13px 13px;}
+.preview-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+.preview-head span:first-child{font-size:12.5px; font-weight:700; color:#e2e9f6;}
+.preview-tag{font-size:10px; font-weight:900; color:var(--mint); border:1px solid rgba(62,230,168,.4); background:rgba(62,230,168,.1); border-radius:6px; padding:2px 6px; letter-spacing:.06em;}
+.card-thumb{border-radius:14px; overflow:hidden; background:rgba(7,11,22,.55); border:1px solid rgba(148,163,184,.22); margin-bottom:11px; min-height:180px; display:flex; align-items:center; justify-content:center;}
+.card-thumb img{display:block; width:100%; height:auto;}
+.card-thumb .ph{font-size:11.5px; color:var(--muted); padding:40px 10px; text-align:center;}
+.result-actions{display:flex; flex-direction:column; gap:9px;}
+.two-btns{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+
+/* ================= toast ================= */
+.toast{
+  position:absolute; left:50%; bottom:24px; transform:translate(-50%, 20px); z-index:60;
+  background:rgba(8,13,26,.94); color:#f1f5f9; border:1.5px solid rgba(62,230,168,.45);
+  border-radius:999px; padding:10px 16px; font-size:12.5px; font-weight:700; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; box-shadow:0 10px 28px rgba(0,0,0,.5);
+  max-width:calc(100% - 36px); overflow:hidden; text-overflow:ellipsis;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0);}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-ico">🤝</span><span class="brand-txt" id="brand-txt">진짜 시급 판독기</span></div>
+    <div class="lang-group" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="ko" aria-pressed="true">한국어</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+      <button class="lang-btn" data-lang="zh" aria-pressed="false">繁體中文</button>
+    </div>
+  </header>
+  <main class="screens">
+
+    <!-- ============ STEP 1 ============ -->
+    <section class="screen active" id="screen-step1">
+      <div class="hero">
+        <div class="step-tag" id="s1-tag">STEP 1 · 내 진짜 시급 판독</div>
+        <h1 class="hero-title" id="s1-title">내 진짜 시급 판독 &amp; 연봉 협상 시뮬레이터</h1>
+        <p class="hero-sub" id="s1-sub">지금 받는 연봉, 진짜 시급으로 깎아보고 대표님 방에서 한 판 뜨자.</p>
+      </div>
+
+      <div class="panel form-card">
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label" id="lbl-salary">💰 현재 연봉 (세전)</span>
+            <span class="field-value" id="salary-badge">4,000만원</span>
+          </div>
+          <div class="chips" id="salary-chips"></div>
+          <div class="custom-row">
+            <span class="custom-lbl" id="lbl-salary-custom">직접 입력</span>
+            <input id="salary-input" type="number" inputmode="numeric" min="100" max="50000" step="100" value="4000" aria-label="annual salary">
+            <span class="unit" id="salary-unit">만원</span>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label" id="lbl-overtime">🕰️ 주당 야근·추가 근무</span>
+            <span class="field-value" id="ot-badge">10시간 / 주</span>
+          </div>
+          <input type="range" id="ot-range" min="0" max="25" step="1" value="10" aria-label="weekly overtime hours">
+          <div class="range-ends"><span>0h</span><span>25h</span></div>
+          <div class="chips sm" id="ot-chips"></div>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label" id="lbl-commute">🚇 하루 왕복 출퇴근</span>
+            <span class="field-value" id="cm-badge">60분 / 일</span>
+          </div>
+          <input type="range" id="cm-range" min="0" max="180" step="5" value="60" aria-label="daily round-trip commute minutes">
+          <div class="range-ends"><span>0</span><span id="cm-max">180분</span></div>
+          <div class="chips sm" id="cm-chips"></div>
+        </div>
+        <p class="hint" id="calc-note">주 5일 근무 기준 · 연간 투입 시간 = (40 + 야근 + 출퇴근 환산) × 52주 · 야근 수당 미반영</p>
+      </div>
+
+      <div class="diag-card" id="diag-card">
+        <div class="diag-head">
+          <div class="diag-title" id="diag-title">🩺 팩폭 진단서</div>
+          <div class="live-pill"><i></i><span id="live-badge">실시간 판독</span></div>
+        </div>
+        <div class="pay-grid">
+          <div class="pay-box nominal">
+            <div class="pay-lbl" id="nominal-lbl">명목 시급</div>
+            <div class="pay-val" id="nominal-val">19,231원</div>
+            <div class="pay-sub" id="nominal-sub">연봉 ÷ 2,080시간</div>
+          </div>
+          <div class="pay-box effective">
+            <div class="pay-lbl" id="effective-lbl">실제 체감 시급</div>
+            <div class="pay-val" id="effective-val">13,986원</div>
+            <div class="pay-sub" id="effective-sub">연봉 ÷ 실제 투입 시간</div>
+          </div>
+        </div>
+        <div class="ratio-pill" id="ratio-pill">최저시급(10,320원) 대비 1.36배</div>
+        <div class="ratio-note" id="ratio-note">명목 기준은 1.86배</div>
+        <div class="risk-row">
+          <span class="risk-lbl" id="risk-lbl">퇴사 위험도</span>
+          <span class="risk-val" id="risk-val">55%</span>
+        </div>
+        <div class="risk-bar"><div class="risk-fill" id="risk-fill" style="width:55%"></div></div>
+        <div class="punch-line" id="punch-line">“지갑은 그럭저럭, 영혼은 적자...”</div>
+        <div class="hours-note" id="hours-note">연간 2,860시간 · 주 55시간 일하는 중</div>
+      </div>
+
+      <button class="btn-gold cta-start" id="btn-start">🤝 이 시급 들고 대표님 방 가기 (연봉 협상 시작)</button>
+      <p class="foot-note" id="s1-foot">※ 재미로 보는 진단이에요. 실제 협상은 성과와 타이밍이 반이에요!</p>
+    </section>
+
+    <!-- ============ STEP 2 ============ -->
+    <section class="screen" id="screen-step2">
+      <div class="step-tag" id="s2-tag">STEP 2 · 연봉 협상</div>
+      <h2 class="scr-title" id="s2-title">대표님 방, 5라운드 승부</h2>
+
+      <div class="hud panel">
+        <div class="hud-top">
+          <div class="round-pill" id="round-pill">라운드 1 / 5</div>
+          <div class="dots" id="round-dots"></div>
+          <div class="raise-badge"><span class="rb-lbl" id="raise-lbl">제시 인상률</span><b id="raise-val">+0.0%</b></div>
+        </div>
+        <div class="mood-row">
+          <span class="mood-face" id="mood-face">😐</span>
+          <div class="mood-mid">
+            <div class="mood-head"><span class="mood-lbl" id="mood-lbl">대표님 기분</span><b id="mood-state">😐 애매</b></div>
+            <div class="mood-track"><div class="mood-fill" id="mood-fill" style="width:60%"></div><div class="mood-pin" id="mood-pin" style="left:60%"></div></div>
+            <div class="mood-zones"><span id="zone-low">😤 위태</span><span id="zone-mid">😐 애매</span><span id="zone-high">😊 쾌적</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="freeze-banner" id="freeze-banner">❄️ 협상 결렬 · 연봉 동결!</div>
+
+      <div class="boss-card panel">
+        <div class="boss-avatar">👨‍💼</div>
+        <div class="boss-body">
+          <div class="boss-name" id="boss-name">대표님</div>
+          <div class="boss-bubble" id="boss-text"></div>
+        </div>
+      </div>
+
+      <div class="deltas" id="deltas"></div>
+      <div class="choices" id="choices"></div>
+      <div class="react-actions" id="react-actions">
+        <button class="btn-gold" id="btn-next">다음 라운드 ▶</button>
+      </div>
+      <p class="hint center" id="s2-hint">라운드마다 세 가지 화법 중 하나를 고르세요. 대표님 기분이 0이 되면 즉시 동결!</p>
+    </section>
+
+    <!-- ============ STEP 3 ============ -->
+    <section class="screen" id="screen-step3">
+      <div class="step-tag" id="s3-tag">STEP 3 · 최종 명세서</div>
+      <h2 class="scr-title" id="s3-title">📄 최종 연봉 명세서</h2>
+
+      <div class="freeze-banner" id="res-freeze">❄️ 협상 결렬 · 연봉 동결!</div>
+      <div class="shared-banner" id="shared-banner">🔗 공유받은 명세서를 보고 있어요</div>
+
+      <div class="grade-card" id="grade-card">
+        <div class="grade-emoji" id="grade-emoji">👑</div>
+        <div class="grade-kicker" id="grade-kicker">최종 등급</div>
+        <div class="grade-name" id="grade-name">협상의 신</div>
+        <div class="grade-tag" id="grade-tag"></div>
+      </div>
+
+      <div class="receipt" id="receipt"></div>
+
+      <div class="preview-card panel">
+        <div class="preview-head"><span id="preview-lbl">명세서 카드 미리보기</span><span class="preview-tag">PNG</span></div>
+        <div class="card-thumb" id="card-thumb"><div class="ph" id="card-ph">명세서를 그리는 중…</div></div>
+        <button class="btn-gold" id="btn-save">📥 명세서 PNG 저장</button>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-ghost" id="btn-share">🔗 링크 복사·공유하기</button>
+        <div class="two-btns">
+          <button class="btn-ghost" id="btn-again">🔄 다시 하기</button>
+          <button class="btn-ghost" id="btn-home">🏠 처음으로</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+
+var MIN_WAGE = 10320;
+var STORAGE_KEY = "sal_lang_v1";
+
+function ga(name, params){ try{ if (typeof gtag === "function") gtag("event", name, params || {}); }catch(e){} }
+
+/* =====================================================================
+   i18n — ko / en / ja / zh(繁體)
+   ===================================================================== */
+var I18N = {
+ko: {
+  htmlLang:"ko",
+  docTitle:"🤝 내 진짜 시급 판독 & 연봉 협상 시뮬레이터",
+  docDesc:"내 진짜 시급 판독 & 연봉 협상 시뮬레이터 — 연봉·야근·출퇴근으로 실제 체감 시급과 퇴사 위험도를 뽑아내고, 대표님과 5라운드 연봉 협상을 붙어 보자!",
+  ogTitle:"🤝 내 진짜 시급 판독 & 연봉 협상 시뮬레이터",
+  ogDesc:"명목 시급 vs 실제 체감 시급 팩폭 진단 → 대표님과 5라운드 연봉 협상 → 명세서 PNG까지!",
+  brand:"진짜 시급 판독기",
+
+  s1Tag:"STEP 1 · 내 진짜 시급 판독",
+  s1Title:"내 진짜 시급 판독 & 연봉 협상 시뮬레이터",
+  s1Sub:"지금 받는 연봉, 진짜 시급으로 깎아보고 대표님 방에서 한 판 뜨자.",
+  lblSalary:"💰 현재 연봉 (세전)",
+  lblSalaryCustom:"직접 입력",
+  salaryUnit:"만원",
+  lblOvertime:"🕰️ 주당 야근·추가 근무",
+  otVal:"{h}시간 / 주",
+  lblCommute:"🚇 하루 왕복 출퇴근",
+  cmVal:"{m}분 / 일",
+  cmMax:"180분",
+  calcNote:"주 5일 근무 기준 · 연간 투입 시간 = (40 + 야근 + 출퇴근 환산) × 52주 · 야근 수당은 반영하지 않음",
+  diagTitle:"🩺 팩폭 진단서",
+  liveBadge:"실시간 판독",
+  nominalLabel:"명목 시급",
+  nominalSub:"연봉 ÷ 2,080시간",
+  effectiveLabel:"실제 체감 시급",
+  effectiveSub:"연봉 ÷ 실제 투입 시간",
+  ratioText:"최저시급({wage}) 대비 {x}배",
+  ratioBelow:"🚨 최저시급 미만! ({x}배)",
+  ratioNominalNote:"명목 기준은 {x}배",
+  riskLabel:"퇴사 위험도",
+  riskHoursNote:"연간 {h} · 주 {w} 일하는 중",
+  punchLow:"워라밸 부자! 이 정도면 회사에 감사할 일...",
+  punch2039:"나쁘지 않은데, 야근만 줄이면 완전 쾌적...",
+  punch4059:"지갑은 그럭저럭, 영혼은 적자...",
+  punch6079:"몸은 회사 것, 월급은 최저시급 턱걸이...",
+  punch80:"이 시급이면 야근 수당 대신 사표가 답...",
+  punchBelow:"🚨 최저시급 미만! 이러면 일하는 게 봉사지, 월급이 아니야...",
+  ctaStart:"🤝 이 시급 들고 대표님 방 가기 (연봉 협상 시작)",
+  s1Foot:"※ 재미로 보는 진단이에요. 실제 협상은 성과와 타이밍이 반이에요!",
+
+  s2Tag:"STEP 2 · 연봉 협상",
+  s2Title:"대표님 방, 5라운드 승부",
+  roundBadge:"라운드 {n} / 5",
+  raiseLbl:"제시 인상률",
+  moodLbl:"대표님 기분",
+  moodHigh:"😊 쾌적",
+  moodMid:"😐 애매",
+  moodLow:"😤 위태",
+  moodIce:"❄️ 결렬",
+  zoneLow:"😤 위태",
+  zoneMid:"😐 애매",
+  zoneHigh:"😊 쾌적",
+  bossName:"대표님",
+  s2Hint:"라운드마다 세 가지 화법 중 하나를 고르세요. 대표님 기분이 0이 되면 즉시 동결!",
+  nextRound:"다음 라운드 ▶",
+  finalBtn:"📄 최종 명세서 받기",
+  freezeBtn:"❄️ 연봉 동결 통보서 확인하기",
+  freezeBanner:"❄️ 협상 결렬 · 연봉 동결!",
+  deltaMood:"분위기 {n}",
+  deltaRaise:"인상률 +{x}%p",
+  deltaFreeze:"연봉 동결",
+  rounds:[
+    { prompt:"자, 올해도 수고 많았어. 연봉 얘기하러 왔다며? 어떤 얘기부터 할래?",
+      choices:[
+        { icon:"📊", label:"데이터 성과 어필 — \"매출 기여 18%, 프로젝트 3건 완수했습니다\"", mood:5, raise:3.0, react:"흠, 숫자로 말하니까 듣기 좋네. 그래서 얼마를 원하는데?" },
+        { icon:"🙇", label:"겸손하게 — \"대표님이 정해 주시는 대로 따르겠습니다\"", mood:3, raise:1.0, react:"알아서 잘 챙겨줄게. 회사 어려운 거 알지?" },
+        { icon:"🔥", label:"팩폭 직구 — \"지금 제 시급, 최저시급이랑 비슷합니다\"", mood:-18, raise:4.5, react:"뭐? 그렇게 줬다고? …잠깐, 그건 좀 난감한데." }
+      ] },
+    { prompt:"좋아, 본론인데. 남들보다 뭘 더 잘했는데?",
+      choices:[
+        { icon:"📈", label:"숫자로 압박 — \"업무 범위도 2배, 야근도 2배로 늘었습니다\"", mood:3, raise:4.0, react:"확실히 일은 많이 늘었지. …그건 인정할게." },
+        { icon:"🧾", label:"체감 시급 팩폭 — \"야근까지 치면 제 체감 시급 {eff}입니다\"", mood:-12, raise:5.0, react:"허… 그렇게 계산하면 좀 그렇긴 하네." },
+        { icon:"😅", label:"유머로 분위기 풀기 — \"대표님 덕에 야근과 친해졌습니다, 하하\"", mood:10, raise:1.5, react:"하하, 유머는 좋은데… 그래서 연봉 얘기로 돌아가자고?" }
+      ] },
+    { prompt:"타사 얘기도 나오던데, 다른 데서는 얼마나 준다더라?",
+      choices:[
+        { icon:"🎣", label:"타사 오퍼 살짝 흘리기 — \"A사에서 15% 더 주겠다고 하더라고요\"", mood:-14, raise:5.5, react:"오퍼가 있다고? …흠, 그건 좀 신경 쓰이네." },
+        { icon:"🤝", label:"회사 미래 어필 — \"회사가 커지면 저도 따라 커지고 싶습니다\"", mood:8, raise:2.5, react:"그래, 그런 마음가짐이면 안 볼 수 없지." },
+        { icon:"📊", label:"시장 연봉 데이터 제시 — \"같은 직무 업계 평균보다 12% 낮습니다\"", mood:0, raise:4.0, react:"시장이 그렇게 됐어? …생각보다 격차가 있네." }
+      ] },
+    { prompt:"우리 회사는 야근이 좀 있는데… 그건 괜찮지? 뭐 더 바라는 거 있어?",
+      choices:[
+        { icon:"🏖️", label:"워라밸 딜 — \"연봉 대신 야근 없는 문화를 약속해 주세요\"", mood:6, raise:3.0, react:"오, 의외로 욕심이 없네? 좋은 조건이긴 한데…" },
+        { icon:"💪", label:"헌신 어필 — \"회사와 함께라면 야근쯤 문제없습니다\"", mood:4, raise:1.0, react:"역시 우리 회사 사람답네. 기특해." },
+        { icon:"💣", label:"수당 폭탄 — \"야근 수당은 법대로 주실 거죠?\"", mood:-18, raise:6.5, react:"…아, 그거. 회사 규정상 쉽지 않아서. 표정에 다 써 있구만." }
+      ] },
+    { prompt:"좋아, 마지막이다. 내가 얼마를 부르면 되는데? 최종 요구는?",
+      choices:[
+        { icon:"👑", label:"당당하게 — \"구체적으로 12% 인상, 이대로 가시죠!\"", mood:-10, raise:5.0, react:"…좋아, 이 정도면 서로 윈윈이지. 내가 오늘 모험해 보는 거야." },
+        { icon:"🍀", label:"양심에 맡기기 — \"대표님 양심에 맡기겠습니다\"", mood:8, raise:2.0, react:"내 양심이 얼마만큼일지 기대해 봐. 큭큭." },
+        { icon:"☕", label:"웃으며 마무리 — \"적당히 주세요, 커피 한 잔 살 정도로만요\"", mood:12, raise:1.0, react:"하하, 그 정도면 되겠어. 착하구만." }
+      ] }
+  ],
+
+  s3Tag:"STEP 3 · 최종 명세서",
+  s3Title:"📄 최종 연봉 명세서",
+  gradeKicker:"최종 등급",
+  grades:{
+    god:{ emoji:"👑", name:"협상의 신", tag:"대표님도 엄지 척! 이대로면 다음 이직도 문제없다." },
+    pro:{ emoji:"💼", name:"노련한 프로", tag:"흔들리지 않는 협상, 연봉도 제법 올렸다." },
+    chick:{ emoji:"🐣", name:"소심한 직장인", tag:"목소리만 작았지, 다음엔 더 크게 불러도 된다." },
+    ice:{ emoji:"❄️", name:"눈물의 동결", tag:"대표님의 심장이 얼어붙었다... 연봉은 그대로." }
+  },
+  sharedBanner:"🔗 공유받은 명세서를 보고 있어요",
+  rcptHead:"SALARY STATEMENT",
+  stamp:"2026",
+  rSalary:"연봉",
+  rNominal:"명목 시급",
+  rEff:"체감 시급",
+  rRatio:"최저시급 대비",
+  rRisk:"퇴사 위험도",
+  rRounds:"협상 라운드",
+  rRoundsDone:"{n}/5 라운드 완주",
+  rRoundsFreeze:"{n}/5 라운드에서 조기 결렬",
+  rTotal:"최종 연봉",
+  rRaise:"인상률",
+  rcptSub:"2026 한국 최저시급 {wage} 기준 · 야근 수당 미반영 · 재미로 보는 시뮬레이터",
+  previewLbl:"명세서 카드 미리보기",
+  cardDrawing:"명세서를 그리는 중…",
+  btnSave:"📥 명세서 PNG 저장",
+  btnShare:"🔗 링크 복사·공유하기",
+  btnAgain:"🔄 다시 하기",
+  btnHome:"🏠 처음으로",
+  toastSaved:"명세서 PNG 저장 완료! 📥",
+  toastSaveFail:"저장 실패 😢 다시 시도해 주세요.",
+  toastCopied:"링크 복사 완료! 🔗",
+  toastCopyFail:"링크 복사에 실패했어요 😢",
+  filePrefix:"연봉협상_명세서",
+
+  cardTag:"SALARY NEGOTIATION REPORT",
+  cardTitle:"내 진짜 시급 판독 & 연봉 협상 명세서",
+  cardEffLabel:"체감 시급",
+  cardBefore:"협상 전",
+  cardAfter:"협상 후",
+  cardFinalSalary:"최종 연봉",
+  cardRaise:"인상률",
+  cardRatio:"최저시급 대비",
+  cardRisk:"퇴사 위험도",
+  cardRounds:"협상 라운드",
+  cardRoundDone:"{n}/5 완주",
+  cardRoundFreeze:"{n}/5 조기 결렬",
+  cardFooter:"재미로 보는 시뮬레이터 · 2026 한국 최저시급 10,320원 기준"
+},
+
+en: {
+  htmlLang:"en",
+  docTitle:"🤝 True Hourly Wage & Salary Negotiation Simulator",
+  docDesc:"Find your real hourly wage and quit-risk score, then survive 5 rounds of salary negotiation with the boss — and save your statement card as PNG!",
+  ogTitle:"🤝 True Hourly Wage & Salary Negotiation Simulator",
+  ogDesc:"Nominal vs. real hourly wage reality check → 5-round salary negotiation → PNG statement card!",
+  brand:"True Pay Check",
+
+  s1Tag:"STEP 1 · TRUE HOURLY WAGE",
+  s1Title:"True Hourly Wage & Salary Negotiation Simulator",
+  s1Sub:"Shrink your salary down to a real hourly wage—then step into the boss's office for a showdown.",
+  lblSalary:"💰 Current salary (gross, yearly)",
+  lblSalaryCustom:"Custom",
+  salaryUnit:"10k KRW",
+  lblOvertime:"🕰️ Weekly overtime / extra hours",
+  otVal:"{h} h / week",
+  lblCommute:"🚇 Daily round-trip commute",
+  cmVal:"{m} min / day",
+  cmMax:"180 min",
+  calcNote:"5-day week · yearly hours = (40 + overtime + commute) × 52 weeks · overtime pay not counted",
+  diagTitle:"🩺 Reality-check diagnosis",
+  liveBadge:"LIVE",
+  nominalLabel:"Nominal hourly",
+  nominalSub:"Salary ÷ 2,080 h",
+  effectiveLabel:"Real hourly wage",
+  effectiveSub:"Salary ÷ actual hours",
+  ratioText:"{x}× the minimum wage ({wage})",
+  ratioBelow:"🚨 Below minimum wage! ({x}×)",
+  ratioNominalNote:"Nominal is {x}×",
+  riskLabel:"Quit risk",
+  riskHoursNote:"{h}/yr · {w}/wk on the clock",
+  punchLow:"Work-life balance rich! Honestly, count your blessings...",
+  punch2039:"Not bad—trim the overtime and you're golden...",
+  punch4059:"Wallet's okay-ish, soul's in the red...",
+  punch6079:"Your body belongs to the company, your pay barely clears minimum wage...",
+  punch80:"At this rate, the best bonus is a resignation letter...",
+  punchBelow:"🚨 Below minimum wage! At this point it's volunteering, not a job...",
+  ctaStart:"🤝 Take this wage into the boss's office (start negotiating)",
+  s1Foot:"※ Just for fun. Real negotiations are half results, half timing!",
+
+  s2Tag:"STEP 2 · NEGOTIATION",
+  s2Title:"The Boss's Office: 5-Round Showdown",
+  roundBadge:"Round {n} / 5",
+  raiseLbl:"Offered raise",
+  moodLbl:"Boss mood",
+  moodHigh:"😊 Happy",
+  moodMid:"😐 Neutral",
+  moodLow:"😤 Tense",
+  moodIce:"❄️ Frozen",
+  zoneLow:"😤 Tense",
+  zoneMid:"😐 Neutral",
+  zoneHigh:"😊 Happy",
+  bossName:"THE BOSS",
+  s2Hint:"Pick one of three tactics each round. If the boss's mood hits 0, your salary is frozen on the spot!",
+  nextRound:"Next round ▶",
+  finalBtn:"📄 Get my final statement",
+  freezeBtn:"❄️ See the frozen-salary notice",
+  freezeBanner:"❄️ Talks broke down · Salary frozen!",
+  deltaMood:"Mood {n}",
+  deltaRaise:"Raise +{x}%p",
+  deltaFreeze:"Salary frozen",
+  rounds:[
+    { prompt:"Well, you worked hard again this year. Here to talk salary? Where do you want to start?",
+      choices:[
+        { icon:"📊", label:"Lead with data — \"I drove 18% of revenue and shipped 3 projects\"", mood:5, raise:3.0, react:"Hm, numbers talk. So how much are you asking for?" },
+        { icon:"🙇", label:"Stay humble — \"Whatever you decide, I'll gladly accept\"", mood:3, raise:1.0, react:"I'll take care of you. You know the company's struggling, right?" },
+        { icon:"🔥", label:"Blunt truth — \"My hourly wage is basically minimum wage right now\"", mood:-18, raise:4.5, react:"What? That's what we pay you? …Uh, that's a little awkward." }
+      ] },
+    { prompt:"Alright, let's get to it. What did you do better than everyone else?",
+      choices:[
+        { icon:"📈", label:"Numbers push — \"My workload doubled, and so did my overtime\"", mood:3, raise:4.0, react:"Fair, you've taken on a lot. …I'll give you that." },
+        { icon:"🧾", label:"Real-wage gut punch — \"With overtime, my real hourly is only {eff}\"", mood:-12, raise:5.0, react:"Oof… put it that way and it does look bad." },
+        { icon:"😅", label:"Break the ice — \"Thanks to you, I'm best friends with overtime now, haha\"", mood:10, raise:1.5, react:"Haha, good one… but can we get back to the salary part?" }
+      ] },
+    { prompt:"I hear other companies are sniffing around. What are they offering you?",
+      choices:[
+        { icon:"🎣", label:"Drop a rival offer — \"Company A offered me 15% more\"", mood:-14, raise:5.5, react:"You have an offer? …Hm, that's a little concerning." },
+        { icon:"🤝", label:"Bet on the company — \"As the company grows, I want to grow with it\"", mood:8, raise:2.5, react:"Now that's the spirit. I can't ignore that." },
+        { icon:"📊", label:"Show market data — \"Same role pays 12% more on average in the market\"", mood:0, raise:4.0, react:"Is the market really there now? …That's quite a gap." }
+      ] },
+    { prompt:"We do have our share of overtime here… that's fine with you, right? Anything else on your wish list?",
+      choices:[
+        { icon:"🏖️", label:"Work-life deal — \"Instead of a raise, promise me an overtime-free culture\"", mood:6, raise:3.0, react:"Oh, modest. Nice terms, though…" },
+        { icon:"💪", label:"Show devotion — \"As long as I'm with this company, overtime is no problem\"", mood:4, raise:1.0, react:"That's our kind of people. Very touching." },
+        { icon:"💣", label:"Drop the bomb — \"You'll pay overtime allowance as the law requires, right?\"", mood:-18, raise:6.5, react:"…Ah, that. Not easy under company policy. It's all over your face, isn't it." }
+      ] },
+    { prompt:"Alright, last one. How much do I need to name? What's your final ask?",
+      choices:[
+        { icon:"👑", label:"Own it — \"A specific 12% raise. Let's make it happen!\"", mood:-10, raise:5.0, react:"…Fine. That's a win-win. I'm taking a gamble today." },
+        { icon:"🍀", label:"Trust their conscience — \"I'll leave it to your conscience, boss\"", mood:8, raise:2.0, react:"Let's see just how generous my conscience is. Heh." },
+        { icon:"☕", label:"Wrap up with a smile — \"Just enough for a cup of coffee, please\"", mood:12, raise:1.0, react:"Haha, that'll do. What a sweet kid." }
+      ] }
+  ],
+
+  s3Tag:"STEP 3 · FINAL STATEMENT",
+  s3Title:"📄 Final Salary Statement",
+  gradeKicker:"FINAL GRADE",
+  grades:{
+    god:{ emoji:"👑", name:"Negotiation Royalty", tag:"Even the boss gives a thumbs-up. Your next job hunt is set." },
+    pro:{ emoji:"💼", name:"Seasoned Pro", tag:"Steady and sharp—you walked out with a real raise." },
+    chick:{ emoji:"🐣", name:"Timid Cub", tag:"You got a little; next time ask louder." },
+    ice:{ emoji:"❄️", name:"Frozen Tears", tag:"The boss's heart froze over… your salary stays put." }
+  },
+  sharedBanner:"🔗 You're viewing a shared statement",
+  rcptHead:"SALARY STATEMENT",
+  stamp:"2026",
+  rSalary:"Salary",
+  rNominal:"Nominal hourly",
+  rEff:"Real hourly",
+  rRatio:"vs. minimum wage",
+  rRisk:"Quit risk",
+  rRounds:"Negotiation",
+  rRoundsDone:"{n}/5 rounds cleared",
+  rRoundsFreeze:"Frozen at round {n}/5",
+  rTotal:"Final salary",
+  rRaise:"Raise",
+  rcptSub:"Based on 2026 Korean minimum wage {wage} · overtime pay excluded · just for fun",
+  previewLbl:"Statement card preview",
+  cardDrawing:"Drawing your statement…",
+  btnSave:"📥 Save statement PNG",
+  btnShare:"🔗 Copy & share link",
+  btnAgain:"🔄 Try again",
+  btnHome:"🏠 Start over",
+  toastSaved:"Statement PNG saved! 📥",
+  toastSaveFail:"Save failed 😢 Please try again.",
+  toastCopied:"Link copied! 🔗",
+  toastCopyFail:"Couldn't copy the link 😢",
+  filePrefix:"salary_negotiation_report",
+
+  cardTag:"SALARY NEGOTIATION REPORT",
+  cardTitle:"True Hourly Wage & Salary Negotiation Report",
+  cardEffLabel:"REAL HOURLY WAGE",
+  cardBefore:"BEFORE",
+  cardAfter:"AFTER",
+  cardFinalSalary:"FINAL SALARY",
+  cardRaise:"RAISE",
+  cardRatio:"VS. MIN WAGE",
+  cardRisk:"QUIT RISK",
+  cardRounds:"ROUNDS",
+  cardRoundDone:"{n}/5 cleared",
+  cardRoundFreeze:"frozen at {n}/5",
+  cardFooter:"Just for fun · 2026 Korean minimum wage 10,320 KRW/hr"
+},
+
+ja: {
+  htmlLang:"ja",
+  docTitle:"🤝 本当の時給診断＆年収交渉シミュレーター",
+  docDesc:"年収・残業・通勤から本当の実感時給と退職リスクを診断。社長との5ラウンド年収交渉を生き抜いて、明細書カードをPNGで保存しよう！",
+  ogTitle:"🤝 本当の時給診断＆年収交渉シミュレーター",
+  ogDesc:"額面時給 vs 実感時給の痛烈診断 → 社長と5ラウンド年収交渉 → 明細書PNGまで！",
+  brand:"本当の時給診断",
+  a:null,
+
+  s1Tag:"STEP 1 · 本当の時給診断",
+  s1Title:"本当の時給診断＆年収交渉シミュレーター",
+  s1Sub:"今の年収を「本当の時給」に削り出して、社長室で一勝負といこう。",
+  lblSalary:"💰 現在の年収（税引前）",
+  lblSalaryCustom:"直接入力",
+  salaryUnit:"万ウォン",
+  lblOvertime:"🕰️ 週の残業・追加勤務",
+  otVal:"週 {h} 時間",
+  lblCommute:"🚇 1日の往復通勤",
+  cmVal:"1日 {m} 分",
+  cmMax:"180分",
+  calcNote:"週5日勤務ベース · 年間投下時間 = (40 + 残業 + 通勤換算) × 52週 · 残業代は含まない",
+  diagTitle:"🩺 痛烈診断書",
+  liveBadge:"リアルタイム診断",
+  nominalLabel:"額面時給",
+  nominalSub:"年収 ÷ 2,080時間",
+  effectiveLabel:"実感時給",
+  effectiveSub:"年収 ÷ 実際の投下時間",
+  ratioText:"最低賃金（{wage}）の{x}倍",
+  ratioBelow:"🚨 最低賃金割れ！（{x}倍）",
+  ratioNominalNote:"額面ベースでは{x}倍",
+  riskLabel:"退職リスク",
+  riskHoursNote:"年間 {h} · 週 {w} 労働中",
+  punchLow:"ワークライフバランス富豪！これは会社に感謝レベル…",
+  punch2039:"悪くないけど、残業さえ減れば快適そのもの…",
+  punch4059:"財布はまあまあ、魂は赤字…",
+  punch6079:"体は会社のもの、給料は最低賃金すれすれ…",
+  punch80:"この時給なら、残業代より退職届が正解…",
+  punchBelow:"🚨 最低賃金割れ！これじゃ仕事じゃなくてボランティア…",
+  ctaStart:"🤝 この時給を持って社長室へ（年収交渉スタート）",
+  s1Foot:"※ お遊び診断です。実際の交渉は成果とタイミングが半分！",
+
+  s2Tag:"STEP 2 · 年収交渉",
+  s2Title:"社長室、5ラウンドの勝負",
+  roundBadge:"ラウンド {n} / 5",
+  raiseLbl:"提示昇給率",
+  moodLbl:"社長のご機嫌",
+  moodHigh:"😊 上々",
+  moodMid:"😐 微妙",
+  moodLow:"😤 危険",
+  moodIce:"❄️ 決裂",
+  zoneLow:"😤 危険",
+  zoneMid:"😐 微妙",
+  zoneHigh:"😊 上々",
+  bossName:"社長",
+  s2Hint:"各ラウンド、3つの話法から1つ選択。社長の機嫌が0になると即・据え置き！",
+  nextRound:"次のラウンド ▶",
+  finalBtn:"📄 最終明細を受け取る",
+  freezeBtn:"❄️ 据え置き通告書を確認する",
+  freezeBanner:"❄️ 交渉決裂・給料据え置き！",
+  deltaMood:"機嫌 {n}",
+  deltaRaise:"昇給率 +{x}%pt",
+  deltaFreeze:"年収据え置き",
+  rounds:[
+    { prompt:"さて、今年もお疲れさま。年収の話をしに来たんだって？どこから話す？",
+      choices:[
+        { icon:"📊", label:"数字で成果を押す — 「売上貢献18%、プロジェクト3件を完遂しました」", mood:5, raise:3.0, react:"ふむ、数字で語られると聞き心地がいい。で、いくら欲しいんだ？" },
+        { icon:"🙇", label:"謙虚に聞く — 「社長の決めてくださる通りにします」", mood:3, raise:1.0, react:"ちゃんと計らってやるよ。会社が苦しいのは知ってるよな？" },
+        { icon:"🔥", label:"ズバリ直球 — 「今の時給、最低賃金とほぼ同じです」", mood:-18, raise:4.5, react:"え、そんなに払ってたっけ？…ちょっと、それは困るな。" }
+      ] },
+    { prompt:"よし、本題だ。他の人より何を頑張ったんだ？",
+      choices:[
+        { icon:"📈", label:"数字で詰める — 「担当範囲も残業も2倍になりました」", mood:3, raise:4.0, react:"確かに仕事は増えたな。…そこは認めよう。" },
+        { icon:"🧾", label:"実感時給ストレート — 「残業込みだと実感時給は{eff}です」", mood:-12, raise:5.0, react:"はあ…そんな風に計算されると、ちょっと申し訳ないな。" },
+        { icon:"😅", label:"ユーモアで和ませる — 「社長のおかげで残業と仲良くなれました、ハハ」", mood:10, raise:1.5, react:"ハハ、ユーモアはいいけど…年収の話に戻ろうか？" }
+      ] },
+    { prompt:"他社の話も出てたな。よその会社はいくら出すって？",
+      choices:[
+        { icon:"🎣", label:"他社オファーをちらつかせる — 「A社は15%増しでいいと言ってきました」", mood:-14, raise:5.5, react:"オファーがあるのか？…ふむ、それは少し気になるな。" },
+        { icon:"🤝", label:"会社の未来に賭ける — 「会社が大きくなるなら、自分もついていきたいです」", mood:8, raise:2.5, react:"うん、その気持ちなら無下にはできないな。" },
+        { icon:"📊", label:"市場データを提示 — 「同じ職種の業界平均より12%低いです」", mood:0, raise:4.0, react:"市場はそんなに上がってるのか？…思ったより差があるな。" }
+      ] },
+    { prompt:"うちは残業が多いんだが…それは大丈夫だよな？他に何かあるか？",
+      choices:[
+        { icon:"🏖️", label:"ワークライフ取引 — 「昇給の代わりに、残業のない風土を約束してください」", mood:6, raise:3.0, react:"お、欲がないな？いい条件だが…" },
+        { icon:"💪", label:"献身アピール — 「会社のためなら残業なんて問題ありません」", mood:4, raise:1.0, react:"さすがうちの社員だな。えらいぞ。" },
+        { icon:"💣", label:"残業代爆弾 — 「残業代は法律通りに払っていただけますよね？」", mood:-18, raise:6.5, react:"…あ、それね。社則上なかなか難しくて。顔に出てるぞ、すまん。" }
+      ] },
+    { prompt:"よし、ラストだ。いくら出せばいい？最終的な要求は？",
+      choices:[
+        { icon:"👑", label:"堂々と要求 — 「具体的に12%アップ、このままでいきましょう！」", mood:-10, raise:5.0, react:"…よし、それならお互いWin-Winだ。今日は一発冒険してみるか。" },
+        { icon:"🍀", label:"良心に任せる — 「社長の良心に任せます」", mood:8, raise:2.0, react:"俺の良心がどれだけか、楽しみにしてろ。フフ。" },
+        { icon:"☕", label:"笑顔で締める — 「コーヒー1杯分くらいでいいですよ」", mood:12, raise:1.0, react:"ハハ、それくらいでいいのか。素直でいいな。" }
+      ] }
+  ],
+
+  s3Tag:"STEP 3 · 最終明細",
+  s3Title:"📄 最終年収明細書",
+  gradeKicker:"最終グレード",
+  grades:{
+    god:{ emoji:"👑", name:"交渉の神", tag:"社長もサムズアップ！この調子なら次の転職も怖くない。" },
+    pro:{ emoji:"💼", name:"熟練プロ", tag:"ぶれない交渉、昇給もちゃんと確保。" },
+    chick:{ emoji:"🐣", name:"小心サラリーマン", tag:"声が小さかっただけ。次はもっと大きく要求していい。" },
+    ice:{ emoji:"❄️", name:"涙の据え置き", tag:"社長の心は凍りついた…年収はそのまま。" }
+  },
+  sharedBanner:"🔗 共有された明細書を表示しています",
+  rcptHead:"SALARY STATEMENT",
+  stamp:"2026",
+  rSalary:"年収",
+  rNominal:"額面時給",
+  rEff:"実感時給",
+  rRatio:"最低賃金比",
+  rRisk:"退職リスク",
+  rRounds:"交渉ラウンド",
+  rRoundsDone:"{n}/5 ラウンド完走",
+  rRoundsFreeze:"{n}/5 ラウンドで決裂",
+  rTotal:"最終年収",
+  rRaise:"昇給率",
+  rcptSub:"2026年韓国最低賃金 {wage} 基準 · 残業代別 · お遊びシミュレーター",
+  previewLbl:"明細書カードのプレビュー",
+  cardDrawing:"明細を描いています…",
+  btnSave:"📥 明細書PNGを保存",
+  btnShare:"🔗 リンクをコピー・共有",
+  btnAgain:"🔄 もう一回",
+  btnHome:"🏠 最初から",
+  toastSaved:"明細書PNGを保存しました！📥",
+  toastSaveFail:"保存に失敗しました 😢 もう一度お試しください。",
+  toastCopied:"リンクをコピーしました！🔗",
+  toastCopyFail:"リンクのコピーに失敗しました 😢",
+  filePrefix:"年収交渉_明細書",
+
+  cardTag:"SALARY NEGOTIATION REPORT",
+  cardTitle:"本当の時給診断＆年収交渉 明細書",
+  cardEffLabel:"実感時給",
+  cardBefore:"交渉前",
+  cardAfter:"交渉後",
+  cardFinalSalary:"最終年収",
+  cardRaise:"昇給率",
+  cardRatio:"最低賃金比",
+  cardRisk:"退職リスク",
+  cardRounds:"交渉ラウンド",
+  cardRoundDone:"{n}/5 完走",
+  cardRoundFreeze:"{n}/5 で決裂",
+  cardFooter:"お遊びシミュレーター · 2026年韓国最低賃金10,320ウォン基準"
+},
+
+zh: {
+  htmlLang:"zh-Hant",
+  docTitle:"🤝 真實時薪判讀 & 薪資談判模擬器",
+  docDesc:"用年薪、加班與通勤算出你的真實體感時薪與離職風險，再跟老闆進行 5 回合薪資談判，還能下載明細卡片 PNG！",
+  ogTitle:"🤝 真實時薪判讀 & 薪資談判模擬器",
+  ogDesc:"名目時薪 vs 體感時薪一針見血診斷 → 跟老闆 5 回合薪資談判 → 明細 PNG！",
+  brand:"真實時薪判讀",
+
+  s1Tag:"STEP 1 · 真實時薪判讀",
+  s1Title:"真實時薪判讀 & 薪資談判模擬器",
+  s1Sub:"把現在的年薪拆成「真實時薪」，再進老闆辦公室談一局。",
+  lblSalary:"💰 目前年薪（稅前）",
+  lblSalaryCustom:"自行輸入",
+  salaryUnit:"萬韓元",
+  lblOvertime:"🕰️ 每週加班・額外工作",
+  otVal:"每週 {h} 小時",
+  lblCommute:"🚇 每日往返通勤",
+  cmVal:"每天 {m} 分鐘",
+  cmMax:"180 分鐘",
+  calcNote:"以每週 5 天計 · 年投入時間 =（40 + 加班 + 通勤換算）× 52 週 · 未計加班費",
+  diagTitle:"🩺 一針見血診斷書",
+  liveBadge:"即時判讀",
+  nominalLabel:"名目時薪",
+  nominalSub:"年薪 ÷ 2,080 小時",
+  effectiveLabel:"真實體感時薪",
+  effectiveSub:"年薪 ÷ 實際投入時間",
+  ratioText:"最低工資（{wage}）的 {x} 倍",
+  ratioBelow:"🚨 低於最低工資！（{x} 倍）",
+  ratioNominalNote:"名目時薪為 {x} 倍",
+  riskLabel:"離職風險",
+  riskHoursNote:"每年 {h} · 每週 {w} 工作中",
+  punchLow:"工作生活平衡富翁！這程度該感謝公司了…",
+  punch2039:"還行，只要少加班就舒服了…",
+  punch4059:"錢包還過得去，靈魂已經赤字…",
+  punch6079:"身體是公司的，薪水只在最低工資邊緣試探…",
+  punch80:"這種時薪，與其等加班費，不如遞辭呈…",
+  punchBelow:"🚨 低於最低工資！這已經不是上班，是做功德…",
+  ctaStart:"🤝 帶著這個時薪走進老闆辦公室（開始談判）",
+  s1Foot:"※ 純屬娛樂診斷。真正的談判，一半靠成果、一半靠時機！",
+
+  s2Tag:"STEP 2 · 薪資談判",
+  s2Title:"老闆辦公室，5 回合對決",
+  roundBadge:"第 {n} / 5 回合",
+  raiseLbl:"目前加薪幅度",
+  moodLbl:"老闆心情",
+  moodHigh:"😊 愉快",
+  moodMid:"😐 微妙",
+  moodLow:"😤 危險",
+  moodIce:"❄️ 破局",
+  zoneLow:"😤 危險",
+  zoneMid:"😐 微妙",
+  zoneHigh:"😊 愉快",
+  bossName:"老闆",
+  s2Hint:"每回合從三種說法中選一種。老闆心情歸零，立刻凍結薪資！",
+  nextRound:"下一回合 ▶",
+  finalBtn:"📄 領取最終明細",
+  freezeBtn:"❄️ 查看凍結通知書",
+  freezeBanner:"❄️ 談判破裂・薪資凍結！",
+  deltaMood:"心情 {n}",
+  deltaRaise:"加薪 +{x}%p",
+  deltaFreeze:"薪資凍結",
+  rounds:[
+    { prompt:"好，今年也辛苦了。說要來聊年薪是吧？想從哪裡開始談？",
+      choices:[
+        { icon:"📊", label:"用數據說話 — 「我貢獻了 18% 營收，完成了 3 個專案」", mood:5, raise:3.0, react:"嗯，用數字說話就是順耳。所以你想要多少？" },
+        { icon:"🙇", label:"謙虛等安排 — 「老闆怎麼決定，我都照辦」", mood:3, raise:1.0, react:"我會替你好好安排的。公司難處你也知道吧？" },
+        { icon:"🔥", label:"直球開嗆 — 「我現在的時薪，跟最低工資差不多欸」", mood:-18, raise:4.5, react:"什麼？我們給得那麼少？…等一下，這就有點尷尬了。" }
+      ] },
+    { prompt:"好，說正經的。你比別人多做了什麼？",
+      choices:[
+        { icon:"📈", label:"用數字施壓 — 「負責範圍變兩倍，加班也變兩倍」", mood:3, raise:4.0, react:"確實工作量多了不少。…這點我承認。" },
+        { icon:"🧾", label:"體感時薪直擊 — 「算上加班，我的體感時薪只有 {eff}」", mood:-12, raise:5.0, react:"呃…這樣一算，好像還真的有點過分。" },
+        { icon:"😅", label:"幽默化解 — 「托老闆的福，我跟加班變成好朋友了，哈哈」", mood:10, raise:1.5, react:"哈哈，幽默不錯…但可以回到年薪的話題嗎？" }
+      ] },
+    { prompt:"聽說別的公司也在找你。那邊開多少？",
+      choices:[
+        { icon:"🎣", label:"不經意透露他家 offer — 「A 公司說可以多給 15%」", mood:-14, raise:5.5, react:"你有 offer？…嗯，這就讓人有點在意了。" },
+        { icon:"🤝", label:"描繪公司未來 — 「公司若成長，我也想跟著一起壯大」", mood:8, raise:2.5, react:"好，有這份心，我不能不表示點什麼。" },
+        { icon:"📊", label:"拿出市場行情 — 「同職位的業界平均比我們高 12%」", mood:0, raise:4.0, react:"市場行情已經到那了？…差距還真不小。" }
+      ] },
+    { prompt:"我們公司加班是多了點…這還行吧？還有什麼想爭取的？",
+      choices:[
+        { icon:"🏖️", label:"工作生活平衡交換 — 「不加薪沒關係，只要承諾不加班的文化」", mood:6, raise:3.0, react:"喔，竟然這麼客氣？條件不錯，不過嘛…" },
+        { icon:"💪", label:"展現忠誠 — 「只要跟著公司，加班這點小事不算什麼」", mood:4, raise:1.0, react:"果然是我們公司的人。很窩心。" },
+        { icon:"💣", label:"加班費炸彈 — 「加班費會依法給付對吧？」", mood:-18, raise:6.5, react:"…啊，那個。公司規定上不太容易。你臉上都寫出來了啦。" }
+      ] },
+    { prompt:"好，最後了。我該開多少？你的最終要求是什麼？",
+      choices:[
+        { icon:"👑", label:"理直氣壯 — 「具體一點，加 12%，就這樣定吧！」", mood:-10, raise:5.0, react:"…好，這樣就算雙贏。今天我來冒個險。" },
+        { icon:"🍀", label:"交給老闆良心 — 「就憑老闆的良心吧」", mood:8, raise:2.0, react:"那就看看我的良心值多少，嘿嘿。" },
+        { icon:"☕", label:"笑著收尾 — 「隨便給點，夠我買杯咖啡就好」", mood:12, raise:1.0, react:"哈哈，那點就夠了？真乖。" }
+      ] }
+  ],
+
+  s3Tag:"STEP 3 · 最終明細",
+  s3Title:"📄 最終年薪明細書",
+  gradeKicker:"最終評價",
+  grades:{
+    god:{ emoji:"👑", name:"談判之神", tag:"老闆也豎起大拇指！照這樣下去換工作也不怕。" },
+    pro:{ emoji:"💼", name:"老練高手", tag:"沉著老練，加薪也確實到手了。" },
+    chick:{ emoji:"🐣", name:"膽小上班族", tag:"只是聲音小了點，下次可以大聲一點。" },
+    ice:{ emoji:"❄️", name:"含淚凍結", tag:"老闆的心結冰了…年薪原地踏步。" }
+  },
+  sharedBanner:"🔗 你正在查看分享的明細書",
+  rcptHead:"SALARY STATEMENT",
+  stamp:"2026",
+  rSalary:"年薪",
+  rNominal:"名目時薪",
+  rEff:"體感時薪",
+  rRatio:"相對最低工資",
+  rRisk:"離職風險",
+  rRounds:"談判回合",
+  rRoundsDone:"完成 {n}/5 回合",
+  rRoundsFreeze:"第 {n}/5 回合提前破裂",
+  rTotal:"最終年薪",
+  rRaise:"加薪幅度",
+  rcptSub:"依 2026 年韓國最低工資 {wage} 計算 · 不含加班費 · 純屬娛樂",
+  previewLbl:"明細卡片預覽",
+  cardDrawing:"正在繪製明細…",
+  btnSave:"📥 儲存明細 PNG",
+  btnShare:"🔗 複製・分享連結",
+  btnAgain:"🔄 再玩一次",
+  btnHome:"🏠 回到開始",
+  toastSaved:"明細 PNG 已儲存！📥",
+  toastSaveFail:"儲存失敗 😢 請再試一次。",
+  toastCopied:"連結已複製！🔗",
+  toastCopyFail:"連結複製失敗 😢",
+  filePrefix:"薪資談判_明細書",
+
+  cardTag:"SALARY NEGOTIATION REPORT",
+  cardTitle:"真實時薪判讀 & 薪資談判明細書",
+  cardEffLabel:"體感時薪",
+  cardBefore:"談判前",
+  cardAfter:"談判後",
+  cardFinalSalary:"最終年薪",
+  cardRaise:"加薪幅度",
+  cardRatio:"相對最低工資",
+  cardRisk:"離職風險",
+  cardRounds:"談判回合",
+  cardRoundDone:"完成 {n}/5",
+  cardRoundFreeze:"第 {n}/5 回合破裂",
+  cardFooter:"純屬娛樂 · 依 2026 年韓國最低工資 10,320 韓元計算"
+}
+};
+delete I18N.ja.a;
+
+var LANG_LIST = ["ko", "en", "ja", "zh"];
+var curLang = "ko";
+var L = I18N.ko;
+
+/* =====================================================================
+   state
+   ===================================================================== */
+var state = {
+  screen: "step1",
+  salaryMan: 4000,
+  ot: 10,
+  commute: 60,
+  shared: false,
+  neg: null,
+  result: null,
+  canvas: null,
+  cardUrl: null,
+  cardToken: 0
+};
+
+/* =====================================================================
+   helpers
+   ===================================================================== */
+function $(id){ return document.getElementById(id); }
+function fill(str, vars){
+  var out = String(str);
+  for (var k in vars){ if (Object.prototype.hasOwnProperty.call(vars, k)) out = out.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]); }
+  return out;
+}
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function fmtNum(n){ return Math.round(n).toLocaleString("en-US"); }
+
+function fmtWon(n){
+  var v = fmtNum(n);
+  if (curLang === "en") return "₩" + v;
+  if (curLang === "ja") return v + "ウォン";
+  if (curLang === "zh") return v + "韓元";
+  return v + "원";
+}
+function fmtManShort(man){
+  var v = fmtNum(man);
+  if (curLang === "en") return "₩" + Math.round(man / 100) + "M";
+  if (curLang === "ja") return v + "万";
+  if (curLang === "zh") return v + "萬";
+  return v + "만";
+}
+function fmtSalaryWon(won){
+  if (curLang === "en") return "₩" + fmtNum(won);
+  var man = won / 10000;
+  var v = (Math.round(man) === man) ? fmtNum(man) : (Math.round(man * 10) / 10).toLocaleString("en-US");
+  if (curLang === "ja") return v + "万ウォン";
+  if (curLang === "zh") return v + "萬韓元";
+  return v + "만원";
+}
+function fmtRaise(r){ return (r >= 0 ? "+" : "") + r.toFixed(1) + "%"; }
+function fmtHours(h){
+  var s = (Math.round(h * 10) / 10).toLocaleString("en-US");
+  if (curLang === "en") return s + " h";
+  if (curLang === "ja") return s + "時間";
+  if (curLang === "zh") return s + " 小時";
+  return s + "시간";
+}
+function fmtMinShort(m){
+  if (curLang === "en") return m + "m";
+  if (curLang === "ja" || curLang === "zh") return m + "分";
+  return m + "분";
+}
+function ratioFmt(x){
+  var s = x.toFixed(2);
+  if (curLang === "en") return s + "×";
+  if (curLang === "ja" || curLang === "zh") return s + "倍";
+  return s + "배";
+}
+
+/* =====================================================================
+   math
+   ===================================================================== */
+function annualHours(ot, cm){ return (40 + ot + (cm * 5 / 60)) * 52; }
+function weeklyHours(ot, cm){ return 40 + ot + (cm * 5 / 60); }
+
+function calcRisk(salary, ot, cm){
+  var effH = salary / annualHours(ot, cm);
+  var ratio = effH / MIN_WAGE;
+  var r = 14 + ot * 2.2 + (cm / 10) * 1.0 + Math.max(0, 1.75 - ratio) * 32 + (ratio < 1 ? 20 : 0);
+  return clamp(Math.round(r), 2, 99);
+}
+
+function getDiag(){
+  var salary = state.salaryMan * 10000;
+  var ot = state.ot, cm = state.commute;
+  var ah = annualHours(ot, cm);
+  var nominal = salary / 2080;
+  var eff = salary / ah;
+  var ratio = eff / MIN_WAGE;
+  var nomRatio = nominal / MIN_WAGE;
+  var risk = calcRisk(salary, ot, cm);
+  return { salary: salary, ah: ah, weekly: weeklyHours(ot, cm), nominal: nominal, eff: eff, ratio: ratio, nomRatio: nomRatio, risk: risk, below: eff < MIN_WAGE };
+}
+
+function pickPunch(d){
+  if (d.below) return L.punchBelow;
+  if (d.risk >= 80) return L.punch80;
+  if (d.risk >= 60) return L.punch6079;
+  if (d.risk >= 40) return L.punch4059;
+  if (d.risk >= 20) return L.punch2039;
+  return L.punchLow;
+}
+
+function computeResult(){
+  var n = state.neg;
+  var salary = state.salaryMan * 10000;
+  var ah = annualHours(state.ot, state.commute);
+  var raise = n.frozen ? 0 : n.raise;
+  var finalSalary = Math.round(salary * (1 + raise / 100) / 10000) * 10000;
+  var nominalBefore = salary / 2080, nominalAfter = finalSalary / 2080;
+  var effBefore = salary / ah, effAfter = finalSalary / ah;
+  var ratioBefore = effBefore / MIN_WAGE, ratioAfter = effAfter / MIN_WAGE;
+  var riskBefore = calcRisk(salary, state.ot, state.commute);
+  var riskAfter = calcRisk(finalSalary, state.ot, state.commute);
+  var grade = n.frozen ? "ice" : (raise >= 20 ? "god" : (raise >= 12 ? "pro" : "chick"));
+  var roundsPlayed = n.roundsPlayed || (n.round + 1);
+  return {
+    salary: salary, finalSalary: finalSalary, raise: raise,
+    nominalBefore: nominalBefore, nominalAfter: nominalAfter,
+    effBefore: effBefore, effAfter: effAfter,
+    ratioBefore: ratioBefore, ratioAfter: ratioAfter,
+    riskBefore: riskBefore, riskAfter: riskAfter,
+    grade: grade, frozen: !!n.frozen,
+    roundsPlayed: clamp(roundsPlayed, 1, 5),
+    belowBefore: effBefore < MIN_WAGE, belowAfter: effAfter < MIN_WAGE
+  };
+}
+
+/* =====================================================================
+   DOM refs
+   ===================================================================== */
+var screens = { step1: $("screen-step1"), step2: $("screen-step2"), step3: $("screen-step3") };
+var langBtns = document.querySelectorAll(".lang-btn");
+
+var brandTxt = $("brand-txt");
+var salaryChips = $("salary-chips");
+var salaryInput = $("salary-input");
+var salaryBadge = $("salary-badge");
+var otRange = $("ot-range"), otBadge = $("ot-badge"), otChips = $("ot-chips");
+var cmRange = $("cm-range"), cmBadge = $("cm-badge"), cmChips = $("cm-chips");
+
+var diagCard = $("diag-card");
+var nominalVal = $("nominal-val"), effectiveVal = $("effective-val");
+var ratioPill = $("ratio-pill"), ratioNote = $("ratio-note");
+var riskVal = $("risk-val"), riskFill = $("risk-fill");
+var punchLine = $("punch-line"), hoursNote = $("hours-note");
+
+var roundPill = $("round-pill"), roundDots = $("round-dots"), raiseVal = $("raise-val");
+var moodFace = $("mood-face"), moodState = $("mood-state"), moodFill = $("mood-fill"), moodPin = $("mood-pin");
+var freezeBanner = $("freeze-banner");
+var bossText = $("boss-text"), deltasEl = $("deltas"), choicesEl = $("choices");
+var reactActions = $("react-actions"), btnNext = $("btn-next");
+
+var resFreeze = $("res-freeze"), sharedBanner = $("shared-banner");
+var gradeCard = $("grade-card"), gradeEmoji = $("grade-emoji"), gradeName = $("grade-name"), gradeTag = $("grade-tag");
+var receipt = $("receipt"), cardThumb = $("card-thumb");
+var toastEl = $("toast");
+
+var STATIC_TEXT = [
+  ["s1-tag","s1Tag"], ["s1-title","s1Title"], ["s1-sub","s1Sub"],
+  ["lbl-salary","lblSalary"], ["lbl-salary-custom","lblSalaryCustom"], ["salary-unit","salaryUnit"],
+  ["lbl-overtime","lblOvertime"], ["lbl-commute","lblCommute"], ["cm-max","cmMax"], ["calc-note","calcNote"],
+  ["diag-title","diagTitle"], ["live-badge","liveBadge"],
+  ["nominal-lbl","nominalLabel"], ["nominal-sub","nominalSub"],
+  ["effective-lbl","effectiveLabel"], ["effective-sub","effectiveSub"],
+  ["risk-lbl","riskLabel"], ["s1-foot","s1Foot"],
+  ["s2-tag","s2Tag"], ["s2-title","s2Title"], ["raise-lbl","raiseLbl"], ["mood-lbl","moodLbl"],
+  ["zone-low","zoneLow"], ["zone-mid","zoneMid"], ["zone-high","zoneHigh"],
+  ["boss-name","bossName"], ["s2-hint","s2Hint"],
+  ["s3-tag","s3Tag"], ["s3-title","s3Title"], ["grade-kicker","gradeKicker"],
+  ["preview-lbl","previewLbl"], ["btn-save","btnSave"], ["btn-share","btnShare"],
+  ["btn-again","btnAgain"], ["btn-home","btnHome"],
+  ["freeze-banner","freezeBanner"], ["res-freeze","freezeBanner"], ["shared-banner","sharedBanner"]
+];
+
+/* =====================================================================
+   language
+   ===================================================================== */
+function detectLang(){
+  var saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch(e){}
+  if (saved && I18N[saved]) return saved;
+  return "ko";
+}
+
+function applyLanguage(lang, save){
+  if (!I18N[lang]) lang = "ko";
+  curLang = lang; L = I18N[lang];
+  document.documentElement.lang = L.htmlLang;
+  document.title = L.docTitle;
+  setMeta("meta-desc", L.docDesc);
+  setMeta("og-title", L.ogTitle, true);
+  setMeta("og-desc", L.ogDesc, true);
+  if (brandTxt) brandTxt.textContent = L.brand;
+  for (var i = 0; i < STATIC_TEXT.length; i++){
+    var el = $(STATIC_TEXT[i][0]);
+    if (el) el.textContent = L[STATIC_TEXT[i][1]];
+  }
+  $("btn-start").textContent = L.ctaStart;
+  for (var b = 0; b < langBtns.length; b++){
+    var on = langBtns[b].getAttribute("data-lang") === lang;
+    langBtns[b].classList.toggle("active", on);
+    langBtns[b].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  if (save){ try { localStorage.setItem(STORAGE_KEY, lang); } catch(e){} }
+
+  renderChips();
+  syncSalaryUI(false);
+  syncOtUI();
+  syncCmUI();
+  renderDiag();
+
+  if (state.screen === "step2" && state.neg) renderStep2();
+  if (state.screen === "step3" && state.result) renderResult();
+}
+
+function setMeta(id, val, prop){
+  var el = $(id); if (!el) return;
+  if (prop) el.setAttribute("content", val); else el.setAttribute("content", val);
+}
+
+/* =====================================================================
+   step 1 UI
+   ===================================================================== */
+function renderChips(){
+  var presets = [3200, 4000, 5000, 6500];
+  var html = "";
+  for (var i = 0; i < presets.length; i++) html += "<button type=\"button\" class=\"chip\" data-man=\"" + presets[i] + "\">" + fmtManShort(presets[i]) + "</button>";
+  salaryChips.innerHTML = html;
+
+  var ots = [0, 5, 10, 15, 20];
+  html = "";
+  for (var j = 0; j < ots.length; j++) html += "<button type=\"button\" class=\"chip\" data-v=\"" + ots[j] + "\">" + ots[j] + "h</button>";
+  otChips.innerHTML = html;
+
+  var cms = [0, 30, 60, 90, 120];
+  html = "";
+  for (var k = 0; k < cms.length; k++) html += "<button type=\"button\" class=\"chip\" data-v=\"" + cms[k] + "\">" + fmtMinShort(cms[k]) + "</button>";
+  cmChips.innerHTML = html;
+}
+
+function setRangeFill(el, val, min, max){
+  var pct = ((val - min) / (max - min)) * 100;
+  el.style.setProperty("--fill", pct.toFixed(1) + "%");
+}
+
+function syncSalaryUI(skipInput){
+  salaryBadge.textContent = fmtSalaryWon(state.salaryMan * 10000);
+  if (!skipInput) salaryInput.value = state.salaryMan;
+  var chips = salaryChips.querySelectorAll(".chip");
+  for (var i = 0; i < chips.length; i++){
+    chips[i].classList.toggle("active", parseInt(chips[i].getAttribute("data-man"), 10) === state.salaryMan);
+  }
+}
+function syncOtUI(){
+  otBadge.textContent = fill(L.otVal, { h: state.ot });
+  otRange.value = state.ot;
+  setRangeFill(otRange, state.ot, 0, 25);
+  var chips = otChips.querySelectorAll(".chip");
+  for (var i = 0; i < chips.length; i++){
+    chips[i].classList.toggle("active", parseInt(chips[i].getAttribute("data-v"), 10) === state.ot);
+  }
+}
+function syncCmUI(){
+  cmBadge.textContent = fill(L.cmVal, { m: state.commute });
+  cmRange.value = state.commute;
+  setRangeFill(cmRange, state.commute, 0, 180);
+  var chips = cmChips.querySelectorAll(".chip");
+  for (var i = 0; i < chips.length; i++){
+    chips[i].classList.toggle("active", parseInt(chips[i].getAttribute("data-v"), 10) === state.commute);
+  }
+}
+
+function renderDiag(){
+  var d = getDiag();
+  nominalVal.textContent = fmtWon(d.nominal);
+  effectiveVal.textContent = fmtWon(d.eff);
+  if (d.below){
+    ratioPill.textContent = fill(L.ratioBelow, { x: d.ratio.toFixed(2) });
+  } else {
+    ratioPill.textContent = fill(L.ratioText, { x: d.ratio.toFixed(2), wage: fmtWon(MIN_WAGE) });
+  }
+  ratioNote.textContent = fill(L.ratioNominalNote, { x: d.nomRatio.toFixed(2) });
+  riskVal.textContent = d.risk + "%";
+  riskVal.classList.toggle("lv-high", d.risk >= 60);
+  riskVal.classList.toggle("lv-low", d.risk < 30);
+  riskFill.style.width = d.risk + "%";
+  riskFill.classList.toggle("lv-low", d.risk < 30);
+  punchLine.textContent = "\u201C" + pickPunch(d) + "\u201D";
+  hoursNote.textContent = fill(L.riskHoursNote, { h: fmtHours(d.ah), w: fmtHours(d.weekly) });
+  diagCard.classList.toggle("is-below", d.below);
+}
+
+function setSalaryMan(man, skipInput){
+  state.salaryMan = clamp(Math.round(man), 100, 50000);
+  syncSalaryUI(!!skipInput);
+  renderDiag();
+}
+
+function onSalaryInput(){
+  var v = parseInt(salaryInput.value, 10);
+  if (isFinite(v) && v >= 100 && v <= 50000){
+    state.salaryMan = v;
+    syncSalaryUI(true);
+    renderDiag();
+  }
+}
+function onSalaryCommit(){
+  var v = parseInt(salaryInput.value, 10);
+  if (!isFinite(v) || v < 100) v = 4000;
+  if (v > 50000) v = 50000;
+  setSalaryMan(v, false);
+}
+
+/* =====================================================================
+   navigation
+   ===================================================================== */
+function showScreen(name){
+  state.screen = name;
+  for (var k in screens){
+    if (Object.prototype.hasOwnProperty.call(screens, k)) screens[k].classList.toggle("active", k === name);
+  }
+  if (screens[name]) screens[name].scrollTop = 0;
+}
+
+/* =====================================================================
+   step 2 negotiation
+   ===================================================================== */
+function startNegotiation(){
+  state.neg = { round: 0, mood: 60, raise: 0, frozen: false, phase: "choice", chosen: -1, roundsPlayed: 0 };
+  state.result = null;
+  state.shared = false;
+  showScreen("step2");
+  renderStep2();
+  ga("sal_begin_neg", { salary_man: state.salaryMan, overtime: state.ot, commute: state.commute, lang: curLang });
+}
+
+function moodBand(m){
+  if (m >= 70) return "high";
+  if (m >= 30) return "mid";
+  if (m >= 1) return "low";
+  return "ice";
+}
+
+function renderStep2(){
+  var n = state.neg; if (!n) return;
+  var R = L.rounds[n.round];
+  var d = getDiag();
+  var effStr = fmtWon(d.eff);
+
+  roundPill.textContent = fill(L.roundBadge, { n: n.round + 1 });
+  raiseVal.textContent = fmtRaise(n.raise);
+  raiseVal.classList.toggle("up", n.raise > 0 && !n.frozen);
+
+  // dots
+  var dotsHtml = "";
+  for (var i = 0; i < 5; i++){
+    var cls = "dot";
+    if (i < n.round) cls += " done";
+    else if (i === n.round){
+      if (n.phase === "choice") cls += " now";
+      else if (n.frozen) cls += " fail";
+      else cls += " done";
+    }
+    dotsHtml += "<span class=\"" + cls + "\"></span>";
+  }
+  roundDots.innerHTML = dotsHtml;
+
+  // mood
+  var band = moodBand(n.mood);
+  var face = band === "high" ? "😊" : (band === "mid" ? "😐" : (band === "low" ? "😤" : "❄️"));
+  moodFace.textContent = face;
+  var moodWord = band === "high" ? L.moodHigh : (band === "mid" ? L.moodMid : (band === "low" ? L.moodLow : L.moodIce));
+  moodState.textContent = moodWord;
+  moodState.style.color = band === "high" ? "#3ee6a8" : (band === "mid" ? "#f7c948" : "#ff8a96");
+  moodFill.style.width = Math.max(0, n.mood) + "%";
+  moodPin.style.left = Math.max(0, n.mood) + "%";
+
+  freezeBanner.classList.toggle("show", !!n.frozen);
+
+  if (n.phase === "choice"){
+    bossText.className = "boss-bubble";
+    bossText.textContent = fill(R.prompt, { eff: effStr });
+    deltasEl.className = "deltas";
+    deltasEl.innerHTML = "";
+    choicesEl.className = "choices show";
+    var html = "";
+    for (var j = 0; j < R.choices.length; j++){
+      var ch = R.choices[j];
+      html += "<button type=\"button\" class=\"choice-btn\" data-idx=\"" + j + "\">" +
+        "<span class=\"choice-ico\">" + ch.icon + "</span>" +
+        "<span class=\"choice-txt\">" + fill(ch.label, { eff: effStr }).replace(/"/g, "&quot;") + "</span>" +
+        "<span class=\"choice-arrow\">›</span></button>";
+    }
+    choicesEl.innerHTML = html;
+    reactActions.className = "react-actions";
+  } else {
+    var chosen = R.choices[n.chosen]; if (!chosen){ n.phase = "choice"; renderStep2(); return; }
+    var fx = I18N.ko.rounds[n.round].choices[n.chosen];
+    bossText.className = "boss-bubble react";
+    bossText.textContent = fill(chosen.react, { eff: effStr });
+
+    var dHtml = "<span class=\"delta " + (fx.mood > 0 ? "good" : (fx.mood < 0 ? "bad" : "zero")) + "\">" + fill(L.deltaMood, { n: (fx.mood > 0 ? "+" : "") + fx.mood }) + "</span>";
+    if (n.frozen){
+      dHtml += "<span class=\"delta bad\">" + L.deltaFreeze + "</span>";
+    } else {
+      dHtml += "<span class=\"delta good\">" + fill(L.deltaRaise, { x: fx.raise.toFixed(1) }) + "</span>";
+    }
+    deltasEl.className = "deltas show";
+    deltasEl.innerHTML = dHtml;
+    choicesEl.className = "choices";
+    choicesEl.innerHTML = "";
+    reactActions.className = "react-actions show";
+    if (n.frozen) btnNext.textContent = L.freezeBtn;
+    else if (n.round >= 4) btnNext.textContent = L.finalBtn;
+    else btnNext.textContent = L.nextRound;
+  }
+}
+
+function chooseTactic(idx){
+  var n = state.neg; if (!n || n.phase !== "choice") return;
+  var fx = I18N.ko.rounds[n.round].choices[idx]; if (!fx) return;
+  n.chosen = idx;
+  n.roundsPlayed = n.round + 1;
+  n.mood = clamp(n.mood + fx.mood, 0, 100);
+  if (n.mood <= 0){
+    n.frozen = true; n.mood = 0; n.raise = 0;
+  } else {
+    n.raise = Math.round((n.raise + fx.raise) * 10) / 10;
+  }
+  n.phase = "react";
+  ga("sal_round_choice", { round: n.round + 1, choice: idx + 1, mood: n.mood, raise: n.raise, frozen: n.frozen ? 1 : 0, lang: curLang });
+  renderStep2();
+}
+
+function nextRound(){
+  var n = state.neg; if (!n) return;
+  if (n.frozen || n.round >= 4){ showResult(); return; }
+  n.round += 1; n.phase = "choice"; n.chosen = -1;
+  renderStep2();
+  screens.step2.scrollTop = 0;
+}
+
+function showResult(){
+  state.result = computeResult();
+  state.shared = false;
+  showScreen("step3");
+  renderResult();
+  ga("sal_result", { grade: state.result.grade, raise: state.result.raise, frozen: state.result.frozen ? 1 : 0, lang: curLang });
+}
+
+/* =====================================================================
+   step 3 result
+   ===================================================================== */
+function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+function riskDeltaHtml(before, after){
+  var diff = after - before;
+  if (diff === 0) return "±0%p";
+  if (diff < 0) return "<span class=\"up\">▼ " + Math.abs(diff) + "%p</span>";
+  return "<span class=\"down\">▲ " + diff + "%p</span>";
+}
+
+function renderResult(){
+  var res = state.result; if (!res) return;
+  var g = L.grades[res.grade];
+
+  resFreeze.classList.toggle("show", !!res.frozen);
+  sharedBanner.classList.toggle("show", !!state.shared);
+
+  gradeCard.className = "grade-card g-" + res.grade;
+  gradeEmoji.textContent = g.emoji;
+  gradeName.textContent = g.name;
+  gradeTag.textContent = g.tag;
+
+  var effDiff = res.effAfter - res.effBefore;
+  var effDiffStr = (effDiff >= 0 ? "+" : "") + fmtWon(Math.abs(effDiff));
+  var ratioBeforeStr = (res.belowBefore ? "🚨 " : "") + ratioFmt(res.ratioBefore);
+  var ratioAfterStr = (res.belowAfter ? "🚨 " : "") + ratioFmt(res.ratioAfter);
+  var roundsStr = res.frozen ? fill(L.rRoundsFreeze, { n: res.roundsPlayed }) : fill(L.rRoundsDone, { n: res.roundsPlayed });
+
+  var h = "";
+  h += "<div class=\"rcpt-head\"><span class=\"rcpt-brand\">" + esc(L.rcptHead) + "</span><span class=\"rcpt-stamp\">" + esc(L.stamp) + "</span></div>";
+  h += "<div class=\"rcpt-row\"><span class=\"rcpt-k\">" + esc(L.rSalary) + "</span><span class=\"rcpt-v\">" + esc(fmtSalaryWon(res.salary)) + "<span class=\"arr\">→</span><span class=\"up\">" + esc(fmtSalaryWon(res.finalSalary)) + "</span> <small>(" + esc(fmtRaise(res.raise)) + ")</small></span></div>";
+  h += "<div class=\"rcpt-row\"><span class=\"rcpt-k\">" + esc(L.rNominal) + "</span><span class=\"rcpt-v\">" + esc(fmtWon(res.nominalBefore)) + "<span class=\"arr\">→</span>" + esc(fmtWon(res.nominalAfter)) + "</span></div>";
+  h += "<div class=\"rcpt-row hl\"><span class=\"rcpt-k\">" + esc(L.rEff) + "</span><span class=\"rcpt-v\">" + esc(fmtWon(res.effBefore)) + "<span class=\"arr\">→</span>" + esc(fmtWon(res.effAfter)) + " <small class=\"up\">(" + esc(effDiffStr) + ")</small></span></div>";
+  h += "<div class=\"rcpt-row\"><span class=\"rcpt-k\">" + esc(L.rRatio) + "</span><span class=\"rcpt-v\">" + esc(ratioBeforeStr) + "<span class=\"arr\">→</span>" + esc(ratioAfterStr) + "</span></div>";
+  h += "<div class=\"rcpt-row\"><span class=\"rcpt-k\">" + esc(L.rRisk) + "</span><span class=\"rcpt-v\">" + res.riskBefore + "%<span class=\"arr\">→</span>" + res.riskAfter + "% <small>" + riskDeltaHtml(res.riskBefore, res.riskAfter) + "</small></span></div>";
+  h += "<div class=\"rcpt-row\"><span class=\"rcpt-k\">" + esc(L.rRounds) + "</span><span class=\"rcpt-v\">" + esc(roundsStr) + "</span></div>";
+  h += "<div class=\"rcpt-row total\"><span class=\"rcpt-k\">" + esc(L.rTotal) + "</span><span class=\"rcpt-v\">" + esc(fmtSalaryWon(res.finalSalary)) + "</span></div>";
+  h += "<div class=\"rcpt-sub\">" + esc(fill(L.rcptSub, { wage: fmtWon(MIN_WAGE) })) + "</div>";
+  receipt.innerHTML = h;
+
+  // canvas preview (with race guard)
+  state.cardToken = (state.cardToken || 0) + 1;
+  var token = state.cardToken;
+  cardThumb.innerHTML = "<div class=\"ph\">" + esc(L.cardDrawing) + "</div>";
+  ensureFonts().then(function(){
+    if (token !== state.cardToken || state.screen !== "step3" || !state.result) return;
+    try {
+      var cv = buildCardCanvas();
+      state.canvas = cv;
+      state.cardUrl = cv.toDataURL("image/png");
+      cardThumb.innerHTML = "<img id=\"card-preview\" alt=\"salary negotiation statement\" src=\"" + state.cardUrl + "\">";
+    } catch(e){
+      cardThumb.innerHTML = "<div class=\"ph\">" + esc(L.cardDrawing) + "</div>";
+    }
+  });
+}
+
+/* =====================================================================
+   canvas statement card (1080 × 1440)
+   ===================================================================== */
+var EMOJI_FALLBACK = ",\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Noto Color Emoji\"";
+
+function rrect(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+function titleFamily(){
+  if (curLang === "ja") return "\"Noto Sans JP\",\"Noto Sans CJK JP\",\"Noto Sans KR\",\"Malgun Gothic\"";
+  if (curLang === "zh") return "\"Noto Sans TC\",\"Noto Sans CJK TC\",\"Noto Sans KR\",\"Malgun Gothic\"";
+  if (curLang === "en") return "\"Noto Sans KR\",\"Noto Sans\",\"Apple SD Gothic Neo\",\"Malgun Gothic\"";
+  return "Jua,\"Noto Sans KR\",\"Noto Sans CJK KR\",\"Malgun Gothic\"";
+}
+function tFont(px){
+  var w = curLang === "ko" ? "400 " : (curLang === "en" ? "900 " : "800 ");
+  return w + px + "px " + titleFamily() + EMOJI_FALLBACK + ",sans-serif";
+}
+function bFont(w, px){
+  return w + " " + px + "px \"Noto Sans KR\",\"Noto Sans CJK KR\",\"Noto Sans JP\",\"Noto Sans TC\",\"Malgun Gothic\"" + EMOJI_FALLBACK + ",sans-serif";
+}
+function fitFont(c, text, maxW, fontFn, basePx, minPx){
+  var px = basePx; c.font = fontFn(px);
+  while (c.measureText(text).width > maxW && px > (minPx || 14)){ px -= 1; c.font = fontFn(px); }
+  return px;
+}
+function wrapLines(c, text, maxW){
+  var s = String(text);
+  var words = s.split(" ");
+  var lines = [], cur = "", i;
+  if (words.length <= 1){
+    for (i = 0; i < s.length; i++){
+      var ch = s.charAt(i);
+      if (cur && c.measureText(cur + ch).width > maxW){ lines.push(cur); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  for (i = 0; i < words.length; i++){
+    var test = cur ? cur + " " + words[i] : words[i];
+    if (cur && c.measureText(test).width > maxW){ lines.push(cur); cur = words[i]; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function ensureFonts(){
+  try {
+    if (document.fonts && document.fonts.load){
+      return Promise.all([
+        document.fonts.load("400 40px Jua"),
+        document.fonts.load("700 30px \"Noto Sans KR\""),
+        document.fonts.load("800 30px \"Noto Sans KR\""),
+        document.fonts.load("900 40px \"Noto Sans KR\""),
+        document.fonts.load("800 30px \"Noto Sans JP\""),
+        document.fonts.load("800 30px \"Noto Sans TC\"")
+      ]).then(function(){ return document.fonts.ready; }).catch(function(){});
+    }
+  } catch(e){}
+  return Promise.resolve();
+}
+
+function buildCardCanvas(){
+  var res = state.result; if (!res) return null;
+  var d = getDiag();
+  var W = 1080, H = 1440;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var c = cv.getContext("2d");
+  var i, gx, gy;
+
+  // background
+  var bg = c.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#152246"); bg.addColorStop(.55, "#0c1428"); bg.addColorStop(1, "#070b18");
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "rgba(148,163,184,.06)"; c.lineWidth = 1;
+  for (gx = 0; gx <= W; gx += 54){ c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, H); c.stroke(); }
+  for (gy = 0; gy <= H; gy += 54){ c.beginPath(); c.moveTo(0, gy); c.lineTo(W, gy); c.stroke(); }
+  var rg = c.createRadialGradient(880, 120, 10, 880, 120, 430);
+  rg.addColorStop(0, "rgba(62,230,168,.22)"); rg.addColorStop(1, "rgba(62,230,168,0)");
+  c.fillStyle = rg; c.fillRect(0, 0, W, H);
+  var rg2 = c.createRadialGradient(120, 1340, 10, 120, 1340, 390);
+  rg2.addColorStop(0, "rgba(247,201,72,.16)"); rg2.addColorStop(1, "rgba(247,201,72,0)");
+  c.fillStyle = rg2; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 2;
+  rrect(c, 34, 34, W - 68, H - 68, 46); c.stroke();
+
+  // header tag
+  c.textAlign = "center"; c.textBaseline = "alphabetic";
+  c.fillStyle = "rgba(247,201,72,.95)"; c.font = bFont(800, 21);
+  c.fillText(L.cardTag, W / 2, 106);
+
+  // title (1–2 lines)
+  var titleText = L.cardTitle;
+  var tpx = curLang === "en" ? 46 : 50, tLines;
+  while (true){
+    c.font = tFont(tpx);
+    tLines = wrapLines(c, titleText, 920);
+    if (tLines.length <= 2 || tpx <= 26) break;
+    tpx -= 2;
+  }
+  c.fillStyle = "#ffffff";
+  var ty = 138 + tpx;
+  var lineStep = tpx * 1.18;
+  for (i = 0; i < tLines.length; i++){ c.font = tFont(tpx); c.fillText(tLines[i], W / 2, ty + i * lineStep); }
+  var headerBottom = ty + (tLines.length - 1) * lineStep;
+
+  // grade panel
+  var gpY = Math.max(292, headerBottom + 36), gpH = 252;
+  var gc = L.grades[res.grade];
+  var gpCol = res.grade === "ice" ? "98,182,255" : (res.grade === "chick" ? "157,140,255" : "247,201,72");
+  c.fillStyle = "rgba(" + gpCol + ",.13)"; rrect(c, 70, gpY, 940, gpH, 38); c.fill();
+  c.strokeStyle = "rgba(" + gpCol + ",.55)"; c.lineWidth = 2.5; rrect(c, 70, gpY, 940, gpH, 38); c.stroke();
+  c.textAlign = "center";
+  c.fillStyle = "#f8f1de";
+  c.beginPath(); c.arc(W / 2, gpY + 60, 47, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = "rgba(" + gpCol + ",.85)"; c.lineWidth = 4; c.beginPath(); c.arc(W / 2, gpY + 60, 47, 0, Math.PI * 2); c.stroke();
+  c.font = "56px \"Apple Color Emoji\",\"Segoe UI Emoji\",\"Noto Color Emoji\",sans-serif";
+  c.fillText(gc.emoji, W / 2, gpY + 80);
+  fitFont(c, gc.name, 820, tFont, 56, 30);
+  c.fillStyle = res.grade === "ice" ? "#9fd2ff" : (res.grade === "chick" ? "#c8bdff" : "#f7c948");
+  c.fillText(gc.name, W / 2, gpY + 180);
+  fitFont(c, gc.tag, 860, function(px){ return bFont(700, px); }, 27, 16);
+  c.fillStyle = "#cbd5e1";
+  c.fillText(gc.tag, W / 2, gpY + 226);
+
+  // real hourly panel
+  var epY = gpY + gpH + 26, epH = 228;
+  c.fillStyle = "rgba(255,255,255,.055)"; rrect(c, 70, epY, 940, epH, 38); c.fill();
+  c.strokeStyle = "rgba(62,230,168,.5)"; c.lineWidth = 2.5; rrect(c, 70, epY, 940, epH, 38); c.stroke();
+  c.textAlign = "left"; c.fillStyle = "#3ee6a8"; c.font = bFont(800, 22);
+  c.fillText(L.cardEffLabel, 108, epY + 46);
+  // before (left)
+  c.fillStyle = "#94a3b8"; c.font = bFont(700, 21); c.fillText(L.cardBefore, 108, epY + 92);
+  var beforeStr = fmtWon(res.effBefore);
+  fitFont(c, beforeStr, 330, function(px){ return bFont(800, px); }, 48, 22);
+  c.fillStyle = "#a9b8cf"; c.fillText(beforeStr, 108, epY + 148);
+  // arrow
+  c.textAlign = "center"; c.fillStyle = "#f7c948"; c.font = tFont(52); c.fillText("→", W / 2, epY + 146);
+  // after (right)
+  c.textAlign = "right"; c.fillStyle = "#3ee6a8"; c.font = bFont(700, 21); c.fillText(L.cardAfter, 972, epY + 92);
+  var afterStr = fmtWon(res.effAfter);
+  fitFont(c, afterStr, 370, tFont, 58, 28);
+  c.fillStyle = "#3ee6a8"; c.fillText(afterStr, 972, epY + 152);
+  var diffEff = res.effAfter - res.effBefore;
+  var diffStr = (diffEff >= 0 ? "+" : "-") + fmtWon(Math.abs(diffEff)) + " (" + fmtRaise(res.raise) + ")";
+  c.font = bFont(800, 21);
+  c.fillStyle = diffEff > 0 ? "rgba(62,230,168,.95)" : "rgba(148,163,184,.9)";
+  c.fillText(diffStr, 972, epY + 196);
+
+  // 2×2 stats
+  var stY = epY + epH + 24, bw = 457, bh = 124, gapX = 26, gapY = 20;
+  var boxes = [
+    { lbl: L.cardFinalSalary, val: fmtSalaryWon(res.finalSalary), col: "#ffffff" },
+    { lbl: L.cardRaise, val: fmtRaise(res.raise), col: res.frozen ? "#9fd2ff" : "#3ee6a8" },
+    { lbl: L.cardRatio, val: ratioFmt(res.ratioBefore) + " → " + ratioFmt(res.ratioAfter), col: "#f7c948" },
+    { lbl: L.cardRisk, val: res.riskBefore + "% → " + res.riskAfter + "%", col: "#e2e8f0" }
+  ];
+  for (i = 0; i < 4; i++){
+    var bx = 70 + (i % 2) * (bw + gapX), by = stY + Math.floor(i / 2) * (bh + gapY);
+    c.fillStyle = "rgba(255,255,255,.05)"; rrect(c, bx, by, bw, bh, 28); c.fill();
+    c.strokeStyle = "rgba(148,163,184,.22)"; c.lineWidth = 2; rrect(c, bx, by, bw, bh, 28); c.stroke();
+    c.textAlign = "left"; c.fillStyle = "#94a3b8"; c.font = bFont(700, 21);
+    c.fillText(boxes[i].lbl, bx + 26, by + 42);
+    fitFont(c, boxes[i].val, bw - 52, tFont, 40, 20);
+    c.fillStyle = boxes[i].col; c.fillText(boxes[i].val, bx + 26, by + 96);
+  }
+
+  // detail rows
+  var dy0 = stY + 2 * bh + gapY + 30; // divider y
+  c.strokeStyle = "rgba(148,163,184,.24)"; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(92, dy0); c.lineTo(988, dy0); c.stroke();
+
+  c.textAlign = "left"; c.fillStyle = "#94a3b8"; c.font = bFont(700, 22);
+  c.fillText(L.rNominal, 96, dy0 + 46);
+  var nomStr = fmtWon(res.nominalBefore) + " → " + fmtWon(res.nominalAfter);
+  c.textAlign = "right"; fitFont(c, nomStr, 600, function(px){ return bFont(800, px); }, 27, 17);
+  c.fillStyle = "#e2e8f0"; c.fillText(nomStr, 986, dy0 + 46);
+
+  var dy1 = dy0 + 74;
+  c.strokeStyle = "rgba(148,163,184,.24)"; c.beginPath(); c.moveTo(92, dy1); c.lineTo(988, dy1); c.stroke();
+
+  c.textAlign = "left"; c.fillStyle = "#94a3b8"; c.font = bFont(700, 22);
+  c.fillText(L.cardRounds, 96, dy1 + 46);
+  var roundStr = res.frozen ? fill(L.cardRoundFreeze, { n: res.roundsPlayed }) : fill(L.cardRoundDone, { n: res.roundsPlayed });
+  c.textAlign = "right"; fitFont(c, roundStr, 560, function(px){ return bFont(800, px); }, 27, 17);
+  c.fillStyle = res.frozen ? "#9fd2ff" : "#e2e8f0"; c.fillText(roundStr, 986, dy1 + 46);
+
+  var dy2 = dy1 + 74;
+  c.strokeStyle = "rgba(148,163,184,.24)"; c.beginPath(); c.moveTo(92, dy2); c.lineTo(988, dy2); c.stroke();
+
+  // quote (punch line)
+  var quote = "\u201C" + pickPunch(d) + "\u201D";
+  c.font = bFont(700, 24);
+  var qLines = wrapLines(c, quote, 880);
+  if (qLines.length > 2){ qLines = [qLines[0], qLines.slice(1).join(" ").slice(0, 34) + "…"]; }
+  c.textAlign = "center"; c.fillStyle = d.below ? "#ffc2c8" : "#ffe9a8"; c.font = bFont(700, 24);
+  var qy = dy2 + 42;
+  for (i = 0; i < qLines.length; i++) c.fillText(qLines[i], W / 2, qy + i * 34);
+
+  // footer
+  c.textAlign = "center"; fitFont(c, L.cardFooter, 900, function(px){ return bFont(700, px); }, 20, 13);
+  c.fillStyle = "#8493ad"; c.fillText(L.cardFooter, W / 2, 1394);
+
+  return cv;
+}
+
+/* =====================================================================
+   save / share
+   ===================================================================== */
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(function(){ toastEl.classList.remove("show"); }, 2300);
+}
+
+function downloadCard(){
+  if (!state.result) return;
+  ga("sal_save", { grade: state.result.grade, lang: curLang });
+  ensureFonts().then(function(){
+    try {
+      var cv = buildCardCanvas();
+      state.canvas = cv;
+      state.cardUrl = cv.toDataURL("image/png");
+      var fname = (L.filePrefix || "salary_negotiation_report") + ".png";
+      function trigger(href, revoke){
+        var a = document.createElement("a");
+        a.href = href; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        if (revoke) setTimeout(function(){ URL.revokeObjectURL(href); }, 6000);
+      }
+      if (cv.toBlob){
+        cv.toBlob(function(blob){
+          if (blob) trigger(URL.createObjectURL(blob), true);
+          else trigger(cv.toDataURL("image/png"), false);
+          toast(L.toastSaved);
+        }, "image/png");
+      } else {
+        trigger(cv.toDataURL("image/png"), false);
+        toast(L.toastSaved);
+      }
+    } catch(e){
+      toast(L.toastSaveFail);
+    }
+  });
+}
+
+function buildShareUrl(){
+  var r = state.result;
+  var q = "?s=" + state.salaryMan + "&ot=" + state.ot + "&cm=" + state.commute +
+    "&r=" + r.raise.toFixed(1) + "&p=" + r.roundsPlayed + "&f=" + (r.frozen ? 1 : 0);
+  return location.origin + location.pathname + q;
+}
+
+function legacyCopy(txt){
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch(e){ return false; }
+}
+
+function copyText(txt){
+  return new Promise(function(resolve){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ resolve(true); }, function(){ resolve(legacyCopy(txt)); });
+    } else {
+      resolve(legacyCopy(txt));
+    }
+  });
+}
+
+function shareResult(){
+  if (!state.result) return;
+  var url = buildShareUrl();
+  ga("sal_share", { grade: state.result.grade, lang: curLang });
+  copyText(url).then(function(ok){
+    if (ok){ toast(L.toastCopied); }
+    else if (navigator.share){
+      navigator.share({ title: L.docTitle, url: url }).catch(function(){ toast(L.toastCopyFail); });
+    } else {
+      toast(L.toastCopyFail);
+    }
+  });
+}
+
+function goHome(){
+  state.shared = false; state.neg = null; state.result = null;
+  try { if (location.search) history.replaceState(null, "", location.pathname); } catch(e){}
+  syncSalaryUI(false); syncOtUI(); syncCmUI(); renderDiag();
+  showScreen("step1");
+  ga("sal_home", { lang: curLang });
+}
+
+function againNegotiation(){
+  ga("sal_again", { lang: curLang });
+  try { if (location.search) history.replaceState(null, "", location.pathname); } catch(e){}
+  startNegotiation();
+}
+
+/* =====================================================================
+   deep link (shared result)
+   ===================================================================== */
+function tryLoadShared(){
+  try {
+    var params = new URLSearchParams(location.search);
+    if (!params.has("s") || !params.has("r")) return false;
+    var s = parseInt(params.get("s"), 10);
+    var ot = parseInt(params.get("ot"), 10);
+    var cm = parseInt(params.get("cm"), 10);
+    var r = parseFloat(params.get("r"));
+    var p = parseInt(params.get("p"), 10);
+    var f = params.get("f") === "1";
+    if (!isFinite(s) || s < 100 || s > 50000 || !isFinite(r) || r < 0 || r > 100) return false;
+    state.salaryMan = s;
+    state.ot = clamp(isFinite(ot) ? ot : 0, 0, 25);
+    state.commute = clamp(isFinite(cm) ? cm : 0, 0, 180);
+    state.neg = {
+      round: 4, mood: f ? 0 : 60, raise: clamp(r, 0, 100), frozen: !!f,
+      phase: "react", chosen: -1, roundsPlayed: clamp(isFinite(p) ? p : 5, 1, 5)
+    };
+    state.shared = true;
+    state.result = computeResult();
+    syncSalaryUI(false); syncOtUI(); syncCmUI(); renderDiag();
+    showScreen("step3");
+    renderResult();
+    return true;
+  } catch(e){ return false; }
+}
+
+/* =====================================================================
+   events
+   ===================================================================== */
+salaryChips.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".chip") : null;
+  if (!btn) return;
+  setSalaryMan(parseInt(btn.getAttribute("data-man"), 10), false);
+});
+salaryInput.addEventListener("input", onSalaryInput);
+salaryInput.addEventListener("change", onSalaryCommit);
+salaryInput.addEventListener("blur", onSalaryCommit);
+
+otRange.addEventListener("input", function(){
+  state.ot = clamp(parseInt(otRange.value, 10) || 0, 0, 25);
+  syncOtUI(); renderDiag();
+});
+otChips.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".chip") : null;
+  if (!btn) return;
+  state.ot = clamp(parseInt(btn.getAttribute("data-v"), 10) || 0, 0, 25);
+  syncOtUI(); renderDiag();
+});
+cmRange.addEventListener("input", function(){
+  state.commute = clamp(parseInt(cmRange.value, 10) || 0, 0, 180);
+  syncCmUI(); renderDiag();
+});
+cmChips.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".chip") : null;
+  if (!btn) return;
+  state.commute = clamp(parseInt(btn.getAttribute("data-v"), 10) || 0, 0, 180);
+  syncCmUI(); renderDiag();
+});
+
+$("btn-start").addEventListener("click", function(){
+  ga("sal_diag", { salary_man: state.salaryMan, overtime: state.ot, commute: state.commute, lang: curLang });
+  startNegotiation();
+});
+
+choicesEl.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".choice-btn") : null;
+  if (!btn) return;
+  chooseTactic(parseInt(btn.getAttribute("data-idx"), 10));
+});
+btnNext.addEventListener("click", nextRound);
+
+$("btn-save").addEventListener("click", downloadCard);
+$("btn-share").addEventListener("click", shareResult);
+$("btn-again").addEventListener("click", againNegotiation);
+$("btn-home").addEventListener("click", goHome);
+
+for (var lb = 0; lb < langBtns.length; lb++){
+  (function(btn){
+    btn.addEventListener("click", function(){
+      applyLanguage(btn.getAttribute("data-lang"), true);
+      ga("sal_lang", { lang: curLang });
+    });
+  })(langBtns[lb]);
+}
+
+/* =====================================================================
+   init
+   ===================================================================== */
+state.salaryMan = 4000; state.ot = 10; state.commute = 60;
+curLang = detectLang();
+applyLanguage(curLang, false);
+if (!tryLoadShared()){
+  showScreen("step1");
+}
+ga("sal_view", { lang: curLang });
+
+/* debug hooks for automated verification (read-only) */
+window.__salState = function(){
+  return {
+    screen: state.screen, lang: curLang, salaryMan: state.salaryMan, ot: state.ot, commute: state.commute,
+    shared: state.shared,
+    neg: state.neg ? { round: state.neg.round, mood: state.neg.mood, raise: state.neg.raise, frozen: state.neg.frozen, phase: state.neg.phase, roundsPlayed: state.neg.roundsPlayed } : null,
+    result: state.result ? { grade: state.result.grade, raise: state.result.raise, frozen: state.result.frozen, finalSalary: state.result.finalSalary, effBefore: state.result.effBefore, effAfter: state.result.effAfter, riskBefore: state.result.riskBefore, riskAfter: state.result.riskAfter, roundsPlayed: state.result.roundsPlayed } : null
+  };
+};
+window.__salDiag = function(){
+  var d = getDiag();
+  return { nominal: d.nominal, eff: d.eff, ratio: d.ratio, nomRatio: d.nomRatio, risk: d.risk, below: d.below, weekly: d.weekly, ah: d.ah };
+};
+window.__salCardDataUrl = function(){
+  try { return buildCardCanvas().toDataURL("image/png"); } catch(e){ return null; }
+};
+
+})();
+
+</script>
+</body>
+</html>
