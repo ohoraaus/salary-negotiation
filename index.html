@@ -276,6 +276,16 @@ html[lang="ja"] .cta-start, html[lang="zh"] .cta-start{font-size:13.5px;}
 .tb-btn svg{width:14px; height:14px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
 html[lang="ja"] .tb-note, html[lang^="zh"] .tb-note{font-weight:800;}
 
+/* ================= 쿠팡 파트너스 추천 ================= */
+.cp-box{margin-top:12px; padding:12px 12px 11px; border:1.5px solid rgba(247,201,72,.35); border-radius:16px; background:rgba(247,201,72,.07); text-align:center;}
+.cp-title{font-size:12px; font-weight:700; color:var(--gold); margin:0 0 8px; line-height:1.4; word-break:keep-all;}
+.cp-list{display:grid; gap:8px;}
+.cp-btn{display:flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:8px 12px; border-radius:14px; background:rgba(255,255,255,.06); border:1.5px solid rgba(148,163,184,.35); color:#e7edf9; font-family:var(--title-font); font-size:13.5px; line-height:1.3; text-decoration:none; word-break:keep-all; box-shadow:0 2px 0 rgba(0,0,0,.28);}
+.cp-btn:active{transform:translateY(2px); box-shadow:none;}
+.cp-btn .cp-arrow{font-size:12px; opacity:.8; flex:0 0 auto;}
+.cp-notice{margin:9px 2px 0; font-size:10.5px; line-height:1.45; color:var(--muted); word-break:keep-all;}
+html[lang="ja"] .cp-title, html[lang^="zh"] .cp-title{font-weight:800;}
+
 /* ================= step2 negotiation ================= */
 .hud{padding:13px 13px 11px;}
 .hud-top{display:flex; align-items:center; gap:8px; margin-bottom:11px;}
@@ -632,6 +642,18 @@ html[lang="ja"] .choice-btn, html[lang="zh"] .choice-btn{font-size:13px;}
           <button class="btn-ghost" id="btn-home">🏠 처음으로</button>
         </div>
       </div>
+      <aside class="cp-box" aria-label="쿠팡 파트너스 추천">
+        <p class="cp-title" id="cp-title-s3">🤝 대표님과의 협상에 힘이 될 추천템</p>
+        <div class="cp-list">
+          <a class="cp-btn" data-coupang="sal_spray" href="https://link.coupang.com/a/jF8K3aYfn2" target="_blank" rel="noopener noreferrer sponsored">
+            <span id="cp-btn1-s3">🌬️ 덴티스테 구강스프레이 보러가기</span><span class="cp-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="cp-btn" data-coupang="sal_footrest" href="https://link.coupang.com/a/jF8Nr4Oc2e" target="_blank" rel="noopener noreferrer sponsored">
+            <span id="cp-btn2-s3">🪑 에르먼 2단 쿠션 발받침대 보러가기</span><span class="cp-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="cp-notice" id="cp-notice-s3">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
       <aside class="tb-box" aria-label="Threads @ohoraaus">
         <p class="tb-note" id="tb-note-s3">이 시뮬레이터 만든 사람 구경하러 가기</p>
         <a class="tb-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer" data-place="step3">
@@ -708,6 +730,9 @@ ko: {
   ctaStart:"🤝 이 시급 들고 대표님 방 가기 (연봉 협상 시작)",
   s1Foot:"※ 재미로 보는 진단이에요. 실제 협상은 성과와 타이밍이 반이에요!",
   tbNote:"이 시뮬레이터 만든 사람 구경하러 가기", tbBtn:"@ohoraaus 스레드 구경하기",
+  cpTitle:"🤝 대표님과의 협상에 힘이 될 추천템",
+  cpBtn1:"🌬️ 덴티스테 구강스프레이 보러가기", cpBtn2:"🪑 에르먼 2단 쿠션 발받침대 보러가기",
+  cpNotice:"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
 
   s2Tag:"STEP 2 · 연봉 협상",
   s2Title:"대표님 방, 10라운드 승부",
@@ -916,6 +941,9 @@ en: {
   ctaStart:"🤝 Take this wage into the boss's office (start negotiating)",
   s1Foot:"※ Just for fun. Real negotiations are half results, half timing!",
   tbNote:"Meet the maker of this simulator", tbBtn:"Visit @ohoraaus on Threads",
+  cpTitle:"🤝 Picks to power your negotiation day",
+  cpBtn1:"🌬️ See Dentiste Breath Oral Spray", cpBtn2:"🪑 See the PIO 2-tier cushion footrest",
+  cpNotice:"This post is part of Coupang Partners activity, and we may receive a commission from qualifying purchases.",
 
   s2Tag:"STEP 2 · NEGOTIATION",
   s2Title:"Boss's Office: 10-Round Showdown",
@@ -1125,6 +1153,9 @@ ja: {
   ctaStart:"🤝 この時給を持って社長室へ（年収交渉スタート）",
   s1Foot:"※ お遊び診断です。実際の交渉は成果とタイミングが半分！",
   tbNote:"このシミュレーターを作った人をのぞいてみる", tbBtn:"@ohoraaus の Threads を見る",
+  cpTitle:"🤝 交渉の日をサポートするアイテム",
+  cpBtn1:"🌬️ デンティステ 口臭スプレーを見る", cpBtn2:"🪑 2段クッション フットレストを見る",
+  cpNotice:"この投稿は Coupang Partners 活動の一環として、購入に応じた手数料を受け取ることがあります。",
 
   s2Tag:"STEP 2 · 年収交渉",
   s2Title:"社長室、10ラウンドの勝負",
@@ -1333,6 +1364,9 @@ zh: {
   ctaStart:"🤝 帶著這個時薪走進老闆辦公室（開始談判）",
   s1Foot:"※ 純屬娛樂診斷。真正的談判，一半靠成果、一半靠時機！",
   tbNote:"去看看這個模擬器的製作者", tbBtn:"逛逛 @ohoraaus 的 Threads",
+  cpTitle:"🤝 談判日的加分小物推薦",
+  cpBtn1:"🌬️ 看看 Dentiste 清新噴霧", cpBtn2:"🪑 看看 PIO 兩段式軟墊腳踏",
+  cpNotice:"本文章為 Coupang Partners 活動的一部分，透過連結購買可能會獲得一定比例的佣金。",
 
   s2Tag:"STEP 2 · 薪資談判",
   s2Title:"老闆辦公室，10 回合對決",
@@ -1720,7 +1754,8 @@ var STATIC_TEXT = [
   ["btn-again","btnAgain"], ["btn-home","btnHome"],
   ["freeze-banner","freezeBanner"], ["res-freeze","freezeBanner"], ["shared-banner","sharedBanner"],
   ["btn-reroll","rerollBtn"],
-  ["tb-note-s1","tbNote"], ["tb-btn-s1","tbBtn"], ["tb-note-s3","tbNote"], ["tb-btn-s3","tbBtn"]
+  ["tb-note-s1","tbNote"], ["tb-btn-s1","tbBtn"], ["tb-note-s3","tbNote"], ["tb-btn-s3","tbBtn"],
+  ["cp-title-s3","cpTitle"], ["cp-btn1-s3","cpBtn1"], ["cp-btn2-s3","cpBtn2"], ["cp-notice-s3","cpNotice"]
 ];
 
 /* =====================================================================
@@ -2482,6 +2517,15 @@ for (var tl = 0; tl < tbLinks.length; tl++){
       ga("threads_click", { place: a.getAttribute("data-place") || "", lang: curLang });
     });
   })(tbLinks[tl]);
+}
+
+var cpLinks = document.querySelectorAll("[data-coupang]");
+for (var cl = 0; cl < cpLinks.length; cl++){
+  (function(a){
+    a.addEventListener("click", function(){
+      ga("coupang_click", { item: a.getAttribute("data-coupang"), lang: curLang });
+    });
+  })(cpLinks[cl]);
 }
 
 /* =====================================================================
