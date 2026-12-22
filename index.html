@@ -268,6 +268,14 @@ html[lang="ja"] .cta-start, html[lang="zh"] .cta-start{font-size:13.5px;}
 .btn-ghost:active{transform:translateY(3px); box-shadow:none; background:rgba(255,255,255,.1);}
 .foot-note{font-size:11px; color:var(--muted); text-align:center; margin:10px 6px 0; line-height:1.5;}
 
+/* ================= @ohoraaus threads ================= */
+.tb-box{margin-top:12px; padding:12px 12px 13px; border:1.5px dashed rgba(148,163,184,.35); border-radius:16px; background:rgba(255,255,255,.05); text-align:center;}
+.tb-note{font-size:12px; font-weight:700; color:var(--soft); margin:0 0 8px; line-height:1.4; word-break:keep-all;}
+.tb-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:42px; max-width:100%; padding:0 15px; border-radius:999px; text-decoration:none; background:linear-gradient(180deg,#3ee6a8,#22c48c); color:#052018; font-family:var(--title-font); font-size:13.5px; font-weight:800; line-height:1.2; box-shadow:0 3px 0 #14805c;}
+.tb-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #14805c;}
+.tb-btn svg{width:14px; height:14px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+html[lang="ja"] .tb-note, html[lang^="zh"] .tb-note{font-weight:800;}
+
 /* ================= step2 negotiation ================= */
 .hud{padding:13px 13px 11px;}
 .hud-top{display:flex; align-items:center; gap:8px; margin-bottom:11px;}
@@ -545,6 +553,14 @@ html[lang="ja"] .choice-btn, html[lang="zh"] .choice-btn{font-size:13px;}
 
       <button class="btn-gold cta-start" id="btn-start">🤝 이 시급 들고 대표님 방 가기 (연봉 협상 시작)</button>
       <p class="foot-note" id="s1-foot">※ 재미로 보는 진단이에요. 실제 협상은 성과와 타이밍이 반이에요!</p>
+      <aside class="tb-box" aria-label="Threads @ohoraaus">
+        <p class="tb-note" id="tb-note-s1">이 시뮬레이터 만든 사람 구경하러 가기</p>
+        <a class="tb-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer" data-place="step1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
+          <span id="tb-btn-s1">@ohoraaus 스레드 구경하기</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
     </section>
 
     <!-- ============ STEP 2 ============ -->
@@ -616,6 +632,14 @@ html[lang="ja"] .choice-btn, html[lang="zh"] .choice-btn{font-size:13px;}
           <button class="btn-ghost" id="btn-home">🏠 처음으로</button>
         </div>
       </div>
+      <aside class="tb-box" aria-label="Threads @ohoraaus">
+        <p class="tb-note" id="tb-note-s3">이 시뮬레이터 만든 사람 구경하러 가기</p>
+        <a class="tb-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer" data-place="step3">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
+          <span id="tb-btn-s3">@ohoraaus 스레드 구경하기</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
     </section>
 
   </main>
@@ -683,6 +707,7 @@ ko: {
   punchLv:"Lv.{lv} · {name}",
   ctaStart:"🤝 이 시급 들고 대표님 방 가기 (연봉 협상 시작)",
   s1Foot:"※ 재미로 보는 진단이에요. 실제 협상은 성과와 타이밍이 반이에요!",
+  tbNote:"이 시뮬레이터 만든 사람 구경하러 가기", tbBtn:"@ohoraaus 스레드 구경하기",
 
   s2Tag:"STEP 2 · 연봉 협상",
   s2Title:"대표님 방, 10라운드 승부",
@@ -890,6 +915,7 @@ en: {
   punchLv:"Lv.{lv} · {name}",
   ctaStart:"🤝 Take this wage into the boss's office (start negotiating)",
   s1Foot:"※ Just for fun. Real negotiations are half results, half timing!",
+  tbNote:"Meet the maker of this simulator", tbBtn:"Visit @ohoraaus on Threads",
 
   s2Tag:"STEP 2 · NEGOTIATION",
   s2Title:"Boss's Office: 10-Round Showdown",
@@ -1098,6 +1124,7 @@ ja: {
   punchLv:"Lv.{lv} · {name}",
   ctaStart:"🤝 この時給を持って社長室へ（年収交渉スタート）",
   s1Foot:"※ お遊び診断です。実際の交渉は成果とタイミングが半分！",
+  tbNote:"このシミュレーターを作った人をのぞいてみる", tbBtn:"@ohoraaus の Threads を見る",
 
   s2Tag:"STEP 2 · 年収交渉",
   s2Title:"社長室、10ラウンドの勝負",
@@ -1305,6 +1332,7 @@ zh: {
   punchLv:"Lv.{lv} · {name}",
   ctaStart:"🤝 帶著這個時薪走進老闆辦公室（開始談判）",
   s1Foot:"※ 純屬娛樂診斷。真正的談判，一半靠成果、一半靠時機！",
+  tbNote:"去看看這個模擬器的製作者", tbBtn:"逛逛 @ohoraaus 的 Threads",
 
   s2Tag:"STEP 2 · 薪資談判",
   s2Title:"老闆辦公室，10 回合對決",
@@ -1691,7 +1719,8 @@ var STATIC_TEXT = [
   ["preview-lbl","previewLbl"], ["btn-save","btnSave"], ["btn-share","btnShare"],
   ["btn-again","btnAgain"], ["btn-home","btnHome"],
   ["freeze-banner","freezeBanner"], ["res-freeze","freezeBanner"], ["shared-banner","sharedBanner"],
-  ["btn-reroll","rerollBtn"]
+  ["btn-reroll","rerollBtn"],
+  ["tb-note-s1","tbNote"], ["tb-btn-s1","tbBtn"], ["tb-note-s3","tbNote"], ["tb-btn-s3","tbBtn"]
 ];
 
 /* =====================================================================
@@ -2444,6 +2473,15 @@ for (var lb = 0; lb < langBtns.length; lb++){
       ga("sal_lang", { lang: curLang });
     });
   })(langBtns[lb]);
+}
+
+var tbLinks = document.querySelectorAll(".tb-btn");
+for (var tl = 0; tl < tbLinks.length; tl++){
+  (function(a){
+    a.addEventListener("click", function(){
+      ga("threads_click", { place: a.getAttribute("data-place") || "", lang: curLang });
+    });
+  })(tbLinks[tl]);
 }
 
 /* =====================================================================
