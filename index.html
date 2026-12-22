@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1e">
-<meta name="description" id="meta-desc" content="내 진짜 시급 판독 &amp; 연봉 협상 시뮬레이터 — 연봉·야근·출퇴근으로 실제 체감 시급과 퇴사 위험도를 뽑아내고, 대표님과 5라운드 연봉 협상을 붙어 보자!">
+<meta name="description" id="meta-desc" content="내 진짜 시급 판독 &amp; 연봉 협상 시뮬레이터 — 연봉·야근·출퇴근으로 실제 체감 시급과 퇴사 위험도를 뽑아내고, 대표님과 10라운드 연봉 협상에 붙어 보자!">
 <meta property="og:title" id="og-title" content="🤝 내 진짜 시급 판독 &amp; 연봉 협상 시뮬레이터">
-<meta property="og:description" id="og-desc" content="명목 시급 vs 실제 체감 시급 팩폭 진단 → 대표님과 5라운드 연봉 협상 → 명세서 PNG까지!">
+<meta property="og:description" id="og-desc" content="명목 시급 vs 실제 체감 시급 팩폭 진단 → 대표님과 10라운드 연봉 협상 → 명세서 PNG까지!">
 <meta property="og:type" content="website">
 <title id="doc-title">🤝 내 진짜 시급 판독 &amp; 연봉 협상 시뮬레이터</title>
 <!-- Google tag (gtag.js) -->
@@ -415,6 +415,45 @@ html[lang="en"] .grade-name{font-size:29px; font-weight:900;}
   max-width:calc(100% - 36px); overflow:hidden; text-overflow:ellipsis;
 }
 .toast.show{opacity:1; transform:translate(-50%, 0);}
+/* ================= v2: 10 rounds · 5 choices · punch reroll ================= */
+.screen{overflow-x:hidden;}
+html[lang="en"] .scr-title{font-size:22px;}
+html[lang="en"] #screen-step2 .choice-btn{padding:10px 11px; gap:8px;}
+.dots{gap:4px; min-width:0;}
+.dot{width:7px; height:7px; flex:0 0 auto;}
+.dot.now{box-shadow:0 0 0 2px rgba(62,230,168,.34);}
+.hud-top{gap:7px;}
+.round-pill{font-size:12px; padding:5px 8px;}
+.raise-badge b{font-size:18px;}
+.boss-line{display:flex; align-items:center; gap:6px; margin:1px 0 5px; flex-wrap:wrap;}
+.boss-line .boss-name{margin:0;}
+.boss-theme{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.02em; color:#a9c8ff; background:rgba(98,182,255,.12); border:1px solid rgba(98,182,255,.32); border-radius:999px; padding:2px 8px; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis;}
+.boss-theme:empty{display:none;}
+.choice-btn{padding:11px 12px; gap:9px; font-size:14px; border-radius:16px;}
+.choice-ico{width:33px; height:33px; border-radius:11px; font-size:18px;}
+.choice-btn:nth-child(4){animation-delay:.15s;}
+.choice-btn:nth-child(5){animation-delay:.2s;}
+html[lang="en"] .choice-btn{font-size:13px;}
+html[lang="ja"] .choice-btn, html[lang="zh"] .choice-btn{font-size:13px;}
+.punch-tools{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px;}
+.punch-lv{font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px; border:1.5px solid; letter-spacing:.01em; white-space:nowrap;}
+.punch-lv.low{color:#3ee6a8; background:rgba(62,230,168,.1); border-color:rgba(62,230,168,.4);}
+.punch-lv.mid{color:#f7c948; background:rgba(247,201,72,.1); border-color:rgba(247,201,72,.4);}
+.punch-lv.high{color:#ff9aa4; background:rgba(255,107,122,.1); border-color:rgba(255,107,122,.45);}
+.reroll-btn{border:1.5px solid rgba(148,163,184,.34); background:rgba(255,255,255,.05); color:#dbe4f3; font-size:11px; font-weight:800; padding:5px 10px; border-radius:999px; line-height:1.2; white-space:nowrap; transition:transform .1s, border-color .14s;}
+.reroll-btn:active{transform:scale(.95); border-color:var(--mint); color:var(--mint);}
+.punch-line.flash{animation:punchFlash .3s ease;}
+@keyframes punchFlash{0%{transform:scale(.985); filter:brightness(1.35);} 100%{transform:scale(1); filter:brightness(1);}}
+.risk-fill.lv-mid{background:linear-gradient(90deg,#f7c948,#ffb15c); box-shadow:0 0 12px rgba(247,201,72,.35);}
+.grade-card.g-jump{background:linear-gradient(180deg, rgba(62,230,168,.20), rgba(21,31,58,.95) 62%); border-color:rgba(62,230,168,.6);}
+.grade-card.g-jump .grade-name{color:#7ff2c4;}
+.grade-card.g-steady{background:linear-gradient(180deg, rgba(94,214,190,.18), rgba(21,31,58,.95) 62%); border-color:rgba(94,214,190,.55);}
+.grade-card.g-steady .grade-name{color:#8fe9d6;}
+.grade-card.g-coffee{background:linear-gradient(180deg, rgba(214,158,88,.20), rgba(21,31,58,.95) 62%); border-color:rgba(214,158,88,.6);}
+.grade-card.g-coffee .grade-name{color:#e7b070;}
+.grade-card.g-quit{background:linear-gradient(180deg, rgba(255,107,122,.20), rgba(21,31,58,.95) 62%); border-color:rgba(255,107,122,.6);}
+.grade-card.g-quit .grade-name{color:#ff9aa4;}
+@media (max-width:370px){ .dot{width:6px; height:6px;} .dots{gap:3px;} }
 </style>
 </head>
 <body>
@@ -497,6 +536,10 @@ html[lang="en"] .grade-name{font-size:29px; font-weight:900;}
         </div>
         <div class="risk-bar"><div class="risk-fill" id="risk-fill" style="width:55%"></div></div>
         <div class="punch-line" id="punch-line">“지갑은 그럭저럭, 영혼은 적자...”</div>
+        <div class="punch-tools">
+          <span class="punch-lv mid" id="punch-lv">Lv.6 · 위험</span>
+          <button type="button" class="reroll-btn" id="btn-reroll">🎲 다른 한마디</button>
+        </div>
         <div class="hours-note" id="hours-note">연간 2,860시간 · 주 55시간 일하는 중</div>
       </div>
 
@@ -507,11 +550,11 @@ html[lang="en"] .grade-name{font-size:29px; font-weight:900;}
     <!-- ============ STEP 2 ============ -->
     <section class="screen" id="screen-step2">
       <div class="step-tag" id="s2-tag">STEP 2 · 연봉 협상</div>
-      <h2 class="scr-title" id="s2-title">대표님 방, 5라운드 승부</h2>
+      <h2 class="scr-title" id="s2-title">대표님 방, 10라운드 승부</h2>
 
       <div class="hud panel">
         <div class="hud-top">
-          <div class="round-pill" id="round-pill">라운드 1 / 5</div>
+          <div class="round-pill" id="round-pill">라운드 1 / 10</div>
           <div class="dots" id="round-dots"></div>
           <div class="raise-badge"><span class="rb-lbl" id="raise-lbl">제시 인상률</span><b id="raise-val">+0.0%</b></div>
         </div>
@@ -530,7 +573,7 @@ html[lang="en"] .grade-name{font-size:29px; font-weight:900;}
       <div class="boss-card panel">
         <div class="boss-avatar">👨‍💼</div>
         <div class="boss-body">
-          <div class="boss-name" id="boss-name">대표님</div>
+          <div class="boss-line"><span class="boss-name" id="boss-name">대표님</span><span class="boss-theme" id="boss-theme"></span></div>
           <div class="boss-bubble" id="boss-text"></div>
         </div>
       </div>
@@ -540,7 +583,7 @@ html[lang="en"] .grade-name{font-size:29px; font-weight:900;}
       <div class="react-actions" id="react-actions">
         <button class="btn-gold" id="btn-next">다음 라운드 ▶</button>
       </div>
-      <p class="hint center" id="s2-hint">라운드마다 세 가지 화법 중 하나를 고르세요. 대표님 기분이 0이 되면 즉시 동결!</p>
+      <p class="hint center" id="s2-hint">라운드마다 다섯 가지 화법 중 하나를 고르세요. 대표님 기분이 0이 되면 즉시 동결!</p>
     </section>
 
     <!-- ============ STEP 3 ============ -->
@@ -583,6 +626,7 @@ html[lang="en"] .grade-name{font-size:29px; font-weight:900;}
 "use strict";
 
 var MIN_WAGE = 10320;
+var TOTAL_ROUNDS = 10;
 var STORAGE_KEY = "sal_lang_v1";
 
 function ga(name, params){ try{ if (typeof gtag === "function") gtag("event", name, params || {}); }catch(e){} }
@@ -594,9 +638,9 @@ var I18N = {
 ko: {
   htmlLang:"ko",
   docTitle:"🤝 내 진짜 시급 판독 & 연봉 협상 시뮬레이터",
-  docDesc:"내 진짜 시급 판독 & 연봉 협상 시뮬레이터 — 연봉·야근·출퇴근으로 실제 체감 시급과 퇴사 위험도를 뽑아내고, 대표님과 5라운드 연봉 협상을 붙어 보자!",
+  docDesc:"내 진짜 시급 판독 & 연봉 협상 시뮬레이터 — 연봉·야근·출퇴근으로 실제 체감 시급과 퇴사 위험도를 뽑아내고, 대표님과 10라운드 연봉 협상에 붙어 보자!",
   ogTitle:"🤝 내 진짜 시급 판독 & 연봉 협상 시뮬레이터",
-  ogDesc:"명목 시급 vs 실제 체감 시급 팩폭 진단 → 대표님과 5라운드 연봉 협상 → 명세서 PNG까지!",
+  ogDesc:"명목 시급 vs 실제 체감 시급 팩폭 진단 → 대표님과 10라운드 연봉 협상 → 명세서 PNG까지!",
   brand:"진짜 시급 판독기",
 
   s1Tag:"STEP 1 · 내 진짜 시급 판독",
@@ -622,18 +666,27 @@ ko: {
   ratioNominalNote:"명목 기준은 {x}배",
   riskLabel:"퇴사 위험도",
   riskHoursNote:"연간 {h} · 주 {w} 일하는 중",
-  punchLow:"워라밸 부자! 이 정도면 회사에 감사할 일...",
-  punch2039:"나쁘지 않은데, 야근만 줄이면 완전 쾌적...",
-  punch4059:"지갑은 그럭저럭, 영혼은 적자...",
-  punch6079:"몸은 회사 것, 월급은 최저시급 턱걸이...",
-  punch80:"이 시급이면 야근 수당 대신 사표가 답...",
-  punchBelow:"🚨 최저시급 미만! 이러면 일하는 게 봉사지, 월급이 아니야...",
+  riskLevels:["천국급", "여유", "괜찮음", "슬슬…", "불만", "위험", "불안", "심각", "위태", "탈출 직전"],
+  punchLines:[
+    ["이 회사, 혹시 복지 천국? 나도 이력서 낼까 봐.", "일하는 게 아니라 취미 생활 하는 기분이겠다.", "퇴사 위험도가 아니라 '절대 안 나감' 지수가 나왔네.", "이 정도면 회사가 널 두고 싶어 안달 나겠는데?"],
+    ["괜찮은데? 이 정도면 '회사 추천' 버튼 누를 만하네.", "여유 한 스푼. 다만 커피값이 시급을 넘지 않는지나 확인해 봐.", "워라밸 합격점. 승진은 별개지만, 일단 몸은 안 망가졌네.", "이 정도면 퇴사 생각이 든다면 그건 회사 탓이 아니라 성격 탓이다."],
+    ["무난한 직장인. 퇴사 고민은 일요일 밤에만 나오는 정도.", "그럭저럭 괜찮음. 다만 '이 정도면…'이라며 참는 그 말이 함정이다.", "아직 버티는 게 아니라, 아직 아깝지 않은 거지. 잘 버텨.", "회사를 볼 때마다 '흠…' 하게 되는 정도. 아주 나쁘진 않네."],
+    ["영혼이 슬슬 월급보다 먼저 퇴근하고 싶어 한다.", "슬슬 이력서 탭이 눈에 밟히는 단계. 아직은 보는 정도.", "나쁘지 않아서 참고 있는 거지, 만족해서가 아니다.", "야근한 날은 '이직' 검색, 월급날은 '참자' 검색."],
+    ["지갑은 그럭저럭, 영혼은 적자…", "스스로를 '복지'로 챙겨야 하는 시기. 일단 퇴근은 칼같이 해라.", "아픈 게 허리가 아니라 시급인 단계.", "이 정도면 '다음에 뭐 하지?'를 자주 생각하게 된다.", "위험 수위: 점심값보다 내 시급이 더 슬프다."],
+    ["이제 퇴사 얘기가 술자리 안주가 되는 단계. 반쯤은 진담이다.", "몸은 회사 것, 월급은 최저시급 턱걸이…", "채용 앱 알림이 괜히 반갑게 느껴지는 요즘.", "겨우 버티는 게 아니라, 계산기를 두드리기 시작하는 경지.", "퇴사 위험도 절반 돌파. 이력서 파일 하나쯤은 만들어 둬라."],
+    ["이 시급이면 야근 수당 대신 사표가 답…", "월요일 아침마다 '어차피 갈 거면 괜히 왔다' 싶은 단계.", "이제 회사를 볼 때마다 눈빛이 '다음'을 찾는다.", "이직 사이트 즐겨찾기, 지금쯤 누구나 하나쯤 해 뒀다.", "몸이 요즘 자꾸 '더 좋은 데 없나'라고 말을 건다."],
+    ["퇴사가 고민이 아니라 시간 문제로 바뀌는 구간.", "이 정도면 회사에 남아 있는 게 오히려 신기하다.", "면접 정장을 꺼내 놓고, 옷장 문 닫기가 두려운 때.", "월급날이 '고맙다'가 아니라 '겨우 이걸로?'가 되는 단계.", "동료가 '너 아직 있냐?' 물으면 대답이 막히는 시기."],
+    ["이쯤이면 퇴사는 계획이 아니라 일정이다.", "사표 쓰는 데 3분이면 충분할 것 같다.", "이직 계약서가 월급 명세서보다 기다려지는 상태.", "회사가 어렵다? 여기서 버티는 게 더 어렵다.", "도가 지나쳤다. 지갑도 마음도 이미 퇴근 완료."],
+    ["🚨 다니는 게 아니라 견디는 거다. 사표 품에 넣고 다녀라.", "🔥 최저시급도 억울해하는 시급. 오늘 면접 봐도 안 아까울 듯.", "🚨 위험! 지금은 회사가 아니라 '탈출 대기소'다.", "이 정도면 월급이 아니라 위로금이어야 한다.", "🚨 생존 신고만 하지 말고, 오늘 밤 이력서부터 올려라."]
+  ],
+  rerollBtn:"🎲 다른 한마디",
+  punchLv:"Lv.{lv} · {name}",
   ctaStart:"🤝 이 시급 들고 대표님 방 가기 (연봉 협상 시작)",
   s1Foot:"※ 재미로 보는 진단이에요. 실제 협상은 성과와 타이밍이 반이에요!",
 
   s2Tag:"STEP 2 · 연봉 협상",
-  s2Title:"대표님 방, 5라운드 승부",
-  roundBadge:"라운드 {n} / 5",
+  s2Title:"대표님 방, 10라운드 승부",
+  roundBadge:"라운드 {n} / 10",
   raiseLbl:"제시 인상률",
   moodLbl:"대표님 기분",
   moodHigh:"😊 쾌적",
@@ -644,7 +697,7 @@ ko: {
   zoneMid:"😐 애매",
   zoneHigh:"😊 쾌적",
   bossName:"대표님",
-  s2Hint:"라운드마다 세 가지 화법 중 하나를 고르세요. 대표님 기분이 0이 되면 즉시 동결!",
+  s2Hint:"라운드마다 다섯 가지 화법 중 하나를 고르세요. 대표님 기분이 0이 되면 즉시 동결!",
   nextRound:"다음 라운드 ▶",
   finalBtn:"📄 최종 명세서 받기",
   freezeBtn:"❄️ 연봉 동결 통보서 확인하기",
@@ -653,36 +706,86 @@ ko: {
   deltaRaise:"인상률 +{x}%p",
   deltaFreeze:"연봉 동결",
   rounds:[
-    { prompt:"자, 올해도 수고 많았어. 연봉 얘기하러 왔다며? 어떤 얘기부터 할래?",
+    { theme:"☕ 아이스브레이킹 & 커피", prompt:"자, 커피 한 잔 마시고 시작하자. 올해도 고생 많았어. 연봉 얘기하러 왔다며? 어떻게 시작해 볼까?",
       choices:[
-        { icon:"📊", label:"데이터 성과 어필 — \"매출 기여 18%, 프로젝트 3건 완수했습니다\"", mood:5, raise:3.0, react:"흠, 숫자로 말하니까 듣기 좋네. 그래서 얼마를 원하는데?" },
-        { icon:"🙇", label:"겸손하게 — \"대표님이 정해 주시는 대로 따르겠습니다\"", mood:3, raise:1.0, react:"알아서 잘 챙겨줄게. 회사 어려운 거 알지?" },
-        { icon:"🔥", label:"팩폭 직구 — \"지금 제 시급, 최저시급이랑 비슷합니다\"", mood:-18, raise:4.5, react:"뭐? 그렇게 줬다고? …잠깐, 그건 좀 난감한데." }
+        { icon:"📊", kind:"data", label:"지난해 성과표부터 정리해 왔습니다 — 숫자로 먼저 보시죠", mood:4, raise:2.0, react:"허, 준비성 하나는 끝내주네. 커피 식기 전에 본론으로 가자고." },
+        { icon:"⚔️", kind:"cider", label:"커피 마실 시간에 저는 일하고 있었습니다. 본론부터 가시죠", mood:-14, raise:5.0, react:"…시작부터 칼을 꺼내네. 커피가 갑자기 쓴맛이 됐어." },
+        { icon:"🍬", kind:"cute", label:"대표님 커피 취향은 진한데, 제 연봉은 안 진하네요. 살짝만 진하게 부탁드려요~", mood:12, raise:0.4, react:"하하, 커피로 연봉을 돌려 말하는 거, 제법인데? 기분은 좋네." },
+        { icon:"🎣", kind:"bluff", label:"사실 어제 다른 회사에서 연락이 왔습니다. 그 전에 이야기하고 싶어서요", mood:-10, raise:4.0, react:"그래? 시작부터 오퍼 카드냐. 요즘은 다들 그렇게 오는구만." },
+        { icon:"🧠", kind:"quip", label:"대표님, 방금 커피 한 잔 드셨죠? 제 시급이면 그거 세 잔 값입니다", mood:-5, raise:2.5, react:"…커피 세 잔으로 계산하니까 갑자기 커피가 비싸 보이네. 하." }
       ] },
-    { prompt:"좋아, 본론인데. 남들보다 뭘 더 잘했는데?",
+    { theme:"📈 올해 성과 어필", prompt:"좋아, 그럼 올해 뭘 그렇게 잘했는데? 자랑 좀 해 봐.",
       choices:[
-        { icon:"📈", label:"숫자로 압박 — \"업무 범위도 2배, 야근도 2배로 늘었습니다\"", mood:3, raise:4.0, react:"확실히 일은 많이 늘었지. …그건 인정할게." },
-        { icon:"🧾", label:"체감 시급 팩폭 — \"야근까지 치면 제 체감 시급 {eff}입니다\"", mood:-12, raise:5.0, react:"허… 그렇게 계산하면 좀 그렇긴 하네." },
-        { icon:"😅", label:"유머로 분위기 풀기 — \"대표님 덕에 야근과 친해졌습니다, 하하\"", mood:10, raise:1.5, react:"하하, 유머는 좋은데… 그래서 연봉 얘기로 돌아가자고?" }
+        { icon:"📈", kind:"data", label:"매출 기여 18%, 분기 목표 3번 연속 달성했습니다", mood:4, raise:2.5, react:"숫자로 말하니까 듣기 좋네. …그래서 얼마를 원하는데?" },
+        { icon:"🗡️", kind:"cider", label:"이 일, 제가 없으면 반년은 삐걱댑니다. 저 없이 한번 돌려 보시겠어요?", mood:-18, raise:6.5, react:"…대놓고 없으면 안 된다고 협박하기? 패기는 좋은데 웃음이 안 나오네." },
+        { icon:"😅", kind:"cute", label:"대표님 덕에 야근과 친해졌습니다, 하하. 칭찬 한 번 해 주시면 힘이 날 것 같아요", mood:12, raise:0.4, react:"하하, 유머는 좋은데… 그래서 성과는 뭔데? 칭찬은 나중에." },
+        { icon:"🧾", kind:"quip", label:"제 체감 시급이 {eff}입니다. 이 숫자랑 제 성과를 바꿔 주세요", mood:-10, raise:3.5, react:"허… 그렇게 계산하면 좀 그렇긴 하네. 계산기 한번 두드려 봐야겠어." },
+        { icon:"💪", kind:"safe", label:"묵묵히 해냈습니다. 말보다 결과로 보여드렸죠", mood:6, raise:1.6, react:"말 안 해도 알아. …근데 회사는 말로도 해줘야 맛이 있는 거 같아." }
       ] },
-    { prompt:"타사 얘기도 나오던데, 다른 데서는 얼마나 준다더라?",
+    { theme:"🌙 야근 · 주말 근무", prompt:"우리 회사는 야근이 좀 있는데… 그건 괜찮지? 주말에 나온 것도 있고. 뭐 더 바라는 거 있어?",
       choices:[
-        { icon:"🎣", label:"타사 오퍼 살짝 흘리기 — \"A사에서 15% 더 주겠다고 하더라고요\"", mood:-14, raise:5.5, react:"오퍼가 있다고? …흠, 그건 좀 신경 쓰이네." },
-        { icon:"🤝", label:"회사 미래 어필 — \"회사가 커지면 저도 따라 커지고 싶습니다\"", mood:8, raise:2.5, react:"그래, 그런 마음가짐이면 안 볼 수 없지." },
-        { icon:"📊", label:"시장 연봉 데이터 제시 — \"같은 직무 업계 평균보다 12% 낮습니다\"", mood:0, raise:4.0, react:"시장이 그렇게 됐어? …생각보다 격차가 있네." }
+        { icon:"🌙", kind:"data", label:"주말에 나온 게 올해만 22번입니다. 이거 숫자로 보시죠", mood:-5, raise:3.0, react:"22번? …그건 좀 많네. 듣고 보니 미안해지려고 하네." },
+        { icon:"💣", kind:"cider", label:"야근 수당은 법대로 주실 거죠? 계산해 봤더니 340만원입니다", mood:-18, raise:6.5, react:"…아, 그거. 회사 규정상 쉽지 않아서. 표정에 다 써 있구만." },
+        { icon:"🏖️", kind:"safe", label:"연봉 대신 야근 없는 문화를 약속해 주세요", mood:8, raise:1.6, react:"오, 의외로 욕심이 없네? 좋은 조건이긴 한데… 돈은 아쉽겠지?" },
+        { icon:"🐶", kind:"cute", label:"대표님, 저 야근도 주말 근무도 괜찮은데… 몸이 먼저 지쳐요. 따뜻한 한마디라도 주세요", mood:12, raise:0.4, react:"…한마디? 그걸로 돼? 참 착하네. 커피 쿠폰이라도 줄까?" },
+        { icon:"🛌", kind:"quip", label:"주말엔 온전히 쉬어야 월요일의 제가 일을 잘합니다. 쉬는 것도 생산성입니다", mood:2, raise:2.0, react:"쉬는 날 잘 쉬어야 일 잘한다… 맞는 말이긴 한데, 그만큼만 일하자는 거지?" }
       ] },
-    { prompt:"우리 회사는 야근이 좀 있는데… 그건 괜찮지? 뭐 더 바라는 거 있어?",
+    { theme:"📊 동종업계 시세", prompt:"시장 얘기 좋아하지. 요즘 같은 일 하면 업계에서 얼마 주는데?",
       choices:[
-        { icon:"🏖️", label:"워라밸 딜 — \"연봉 대신 야근 없는 문화를 약속해 주세요\"", mood:6, raise:3.0, react:"오, 의외로 욕심이 없네? 좋은 조건이긴 한데…" },
-        { icon:"💪", label:"헌신 어필 — \"회사와 함께라면 야근쯤 문제없습니다\"", mood:4, raise:1.0, react:"역시 우리 회사 사람답네. 기특해." },
-        { icon:"💣", label:"수당 폭탄 — \"야근 수당은 법대로 주실 거죠?\"", mood:-18, raise:6.5, react:"…아, 그거. 회사 규정상 쉽지 않아서. 표정에 다 써 있구만." }
+        { icon:"📊", kind:"data", label:"같은 직무 업계 평균보다 12% 낮습니다. 표로 정리해 왔습니다", mood:2, raise:2.5, react:"시장이 그렇게 됐어? …표까지 만들어 왔어. 생각보다 격차가 있네." },
+        { icon:"🧨", kind:"cider", label:"업계 평균에 맞춰 주세요. 아니면 다음 회사에서 맞춰 주겠습니다", mood:-16, raise:6.0, react:"…협박과 부탁 사이 그 어딘가네. 다음 회사 얘긴 내 앞에서 하지 마." },
+        { icon:"🍭", kind:"cute", label:"평균은 부담스럽고요, 그냥 '제 나이 평균'만큼만 주세요~", mood:11, raise:0.4, react:"나이 평균이라니… 그 계산법은 어디 있어? 하, 귀엽기는 한데." },
+        { icon:"🃏", kind:"bluff", label:"헤드헌터가 요즘 시도 때도 없이 전화를 옵니다. 제 프로필, 올려 두긴 했거든요", mood:-12, raise:5.0, react:"헤드헌터? …그분들 원래 다 그럽니다만. 자꾸 전화 오면 마음이 흔들리려나?" },
+        { icon:"🤖", kind:"quip", label:"업계 평균이 12% 높다면… 대표님 회사는 '덜 주는 데'로 유명해지실 겁니다", mood:-9, raise:3.0, react:"…그 말은 하지 마. 입에서 나오는 순간 내 자존심이 깎이잖아." }
       ] },
-    { prompt:"좋아, 마지막이다. 내가 얼마를 부르면 되는데? 최종 요구는?",
+    { theme:"🎣 이직 제안서 블러핑", prompt:"다른 데서는 얼마나 준다더라? A사에서 연락 왔다며? 진짜야?",
       choices:[
-        { icon:"👑", label:"당당하게 — \"구체적으로 12% 인상, 이대로 가시죠!\"", mood:-10, raise:5.0, react:"…좋아, 이 정도면 서로 윈윈이지. 내가 오늘 모험해 보는 거야." },
-        { icon:"🍀", label:"양심에 맡기기 — \"대표님 양심에 맡기겠습니다\"", mood:8, raise:2.0, react:"내 양심이 얼마만큼일지 기대해 봐. 큭큭." },
-        { icon:"☕", label:"웃으며 마무리 — \"적당히 주세요, 커피 한 잔 살 정도로만요\"", mood:12, raise:1.0, react:"하하, 그 정도면 되겠어. 착하구만." }
-      ] }
+        { icon:"📄", kind:"bluff", label:"A사에서 15% 더 주겠다고 하더라고요. 제안서도 받았습니다", mood:-13, raise:5.5, react:"오퍼가 있다고? …흠, 제안서까지? 그건 좀 신경 쓰이네." },
+        { icon:"🤝", kind:"data", label:"오퍼는 없어도 괜찮습니다. 시장가만 맞춰 주면 저는 여기 남겠습니다", mood:4, raise:2.0, react:"오퍼 없이 시장가만? …그것도 은근히 압박인데. 지르는 거야 뭐야." },
+        { icon:"🙈", kind:"cute", label:"사실 이력서 아직 안 올렸어요… 그냥 회사가 좋아서요. 헤헤", mood:12, raise:0.4, react:"안 올렸다고? 하하, 착하기는. …근데 그 말이 제일 세게 박히네." },
+        { icon:"📲", kind:"cider", label:"지금 이 자리에서 A사에 전화해도 됩니다. 그만큼 제 연봉이 싸다는 거죠", mood:-18, raise:6.5, react:"지금 전화한다고? …하, 협박도 이렇게 당당하면 못 이기는 척해야지." },
+        { icon:"🎭", kind:"quip", label:"블러핑이라면 어쩌시겠어요? …농담이고, 진짜라면 20%입니다", mood:-7, raise:2.8, react:"농담인지 진짜인지… 알 수 없어서 더 무섭네. 20%는 곤란한데." }
+      ] },
+    { theme:"👨‍👩‍👧 가족 함정", prompt:"생각해 보니까 우리 회사, 그냥 회사가 아니잖아? 가족처럼 지내는데 가족끼리 연봉이 서운하게 뭐 있겠어?",
+      choices:[
+        { icon:"💛", kind:"data", label:"가족이면 더 서운하지 않게 챙겨 주셔야죠. 10%만 올려도 진짜 가족 같네요", mood:3, raise:2.5, react:"어… 가족을 논리로 받아치네. 숫자가 갑자기 또렷해졌다." },
+        { icon:"🫂", kind:"cute", label:"가족이니까 올해는 제가 좀 참을게요… 대신 밥은 맛있는 걸로요", mood:12, raise:0.3, react:"역시 우리 회사 사람답다. 고맙고 미안하다. 밥은 한우로 하자." },
+        { icon:"🧐", kind:"cider", label:"가족이면 회사 장부도 볼 수 있어야죠. 올해 매출이 얼마였죠?", mood:-15, raise:5.5, react:"장부? …가족이라더니 감사팀이 됐네. 경리님, 들어가지 마요." },
+        { icon:"🍲", kind:"quip", label:"가족이면 저녁은 회사에서 먹어야죠. 회식비부터 올려 주세요", mood:6, raise:1.2, react:"하하, 회식비? 그건 가족 수당으로 쳐야겠네. 아이고." },
+        { icon:"🧨", kind:"bluff", label:"가족이니까 제가 나가면 많이 서운하실 텐데… 그 서운함을 연봉으로 막아 주세요", mood:-12, raise:5.0, react:"…나간다고? 가족한테 그런 협박을 해? 진짜 나가면 서운할 거야, 나는." }
+      ] },
+    { theme:"📈 스톡옵션 꼼수", prompt:"현금 대신에 우리 스톡옵션 있잖아? 상장하면 대박 나는 건데… 그거 받고 현금 인상은 좀 참는 거 어때?",
+      choices:[
+        { icon:"📉", kind:"data", label:"작년 스톡옵션 행사가 계산해 보니 현금보다 38% 불리합니다", mood:-5, raise:2.5, react:"그걸 계산해 봤어? …38%라니. 그 숫자는 좀 아프네." },
+        { icon:"💸", kind:"cider", label:"스톡옵션은 종이빵이고, 현금은 진짜 빵이죠. 현금으로 주세요", mood:-13, raise:5.5, react:"…종이빵이라니. 틀린 말은 아닌데 단어가 왜 이렇게 공격적이야." },
+        { icon:"🎁", kind:"cute", label:"스톡옵션 좋죠! 대박 날 거 기대하니까… 현금은 소폭만 올려 주세요, 네?", mood:11, raise:0.4, react:"기대만 하라고? …기대는 공짜니까 좋지. 하, 소폭만 해 줄게." },
+        { icon:"🏥", kind:"safe", label:"현금 대신 연차 5일 추가와 재택근무로 바꾸겠습니다", mood:7, raise:1.6, react:"연차에 재택? …회사 입장에선 오히려 싸게 먹히네. 좋아, 그렇게 하지." },
+        { icon:"🥠", kind:"quip", label:"상장하면 대박이라면서요? 그럼 그 대박, 제 연봉에 먼저 적립해 주시죠", mood:-4, raise:2.4, react:"먼저 적립이라니… 회계가 먼저 웃을 일이네. 좋아, 조금은 반영하자." }
+      ] },
+    { theme:"🪪 직급 딜", prompt:"올해부터 팀장 타이틀 줄까 해. 책임은 무겁겠지만… 대신 연봉은 그대로 어때? 명함은 확실히 좋지.",
+      choices:[
+        { icon:"📋", kind:"data", label:"팀장하시려면 직무기술서와 권한 범위부터 서명으로 정리하죠. 책임만 늘면 함정이니까요", mood:4, raise:2.0, react:"서명으로 책임 범위를 정리하자고? …꽤 유능한데? 관리받는 기분이라 낯설지만." },
+        { icon:"🎖️", kind:"cider", label:"타이틀만 주고 돈은 그대로요? 그건 승진이 아니라 '과로 특별선물'이잖아요", mood:-11, raise:4.5, react:"…과로 특별선물이라니. 웃프다, 진짜. 틀린 말이 아니어서." },
+        { icon:"🤩", kind:"cute", label:"명함이요? 압도적 감사합니다! 그럼 팀원 교육비랑 비품 예산도요…!", mood:10, raise:0.8, react:"인정에 보답하는 게 명함과 교육비라… 좋아, 예산 한 줄 끼워 넣지." },
+        { icon:"💼", kind:"bluff", label:"팀장 제안은 고맙지만요… 경쟁사에서 팀장으로 오라고 벌써 연락이 왔더라고요", mood:-11, raise:5.0, react:"경쟁사가 팀장으로? …하, 부르는 데가 있으니 버티는구만. 네가 이겼다, 이거지." },
+        { icon:"🙅", kind:"quip", label:"팀장 타이틀은 사양합니다. 책임질 테니 그 몫만큼만 현금으로 얹어 주세요", mood:0, raise:2.0, react:"타이틀은 사양이라니… 요즘은 명함이 돈보다 값진가 보네. 좋아, 현금으로 주지." }
+      ] },
+    { theme:"❄️ 동결 압박", prompt:"솔직히 말할게. 올해는 장사가 영 안 좋아서… 다 같이 한 번 참아야 할 것 같아. 안 그러면 연봉 동결된다? 나도 하기 싫은 말이야.",
+      choices:[
+        { icon:"🤲", kind:"data", label:"어려운 건 압니다. 그럼 딱 물가상승률 3%만큼만 맞춰 주세요. 그건 아무도 안 다치잖아요", mood:5, raise:2.0, react:"물가상승률이면… 반박하기 딱 좋은 숫자 가져왔네. 정당해서 거절이 안 되잖아." },
+        { icon:"😤", kind:"cider", label:"회사가 어려우신 건 알겠는데, 제 월세는 대표님 회사 사정이랑 상관없이 나갑니다", mood:-14, raise:5.0, react:"…뼈 맞았네. 팩폭 대면이네, 참." },
+        { icon:"🚪", kind:"bluff", label:"동결이면 저는 오늘 밤에 이직 사이트 켭니다. 그러면 대표님도 더 어려워지실 거예요", mood:-16, raise:6.0, react:"…그거 은근히 아프네. 동결하자니 아깝고, 올리자니 배 아프고." },
+        { icon:"😇", kind:"cute", label:"대표님 힘들어 보이시네요… 괜찮으세요? 저는 천천히 해도 돼요", mood:12, raise:0.3, react:"…네가 나를 걱정해? 하, 자기 연봉은 안 챙겨도 되는 거냐? 고맙긴 한데." },
+        { icon:"🎯", kind:"quip", label:"동결 대신 '내년에 두 배로 보상한다'는 약속, 이번엔 문자 말고 서류로 주세요", mood:1, raise:2.0, react:"…서류로? 지난번 문자 얘기가 이렇게 돌아오네. 좋아, 문서로 남기지." }
+      ] },
+    { theme:"✍️ 최종 사인 직전", prompt:"좋아, 마지막이다. 도장은 들었으니까 펜만 잡으면 돼. 최종적으로 얼마를 부를 거야?",
+      choices:[
+        { icon:"👑", kind:"cider", label:"지금까지 논의한 거, 흐지부지 없이 12%로 도장 찍으시죠!", mood:-11, raise:5.0, react:"…좋아, 이 정도면 서로 윈윈이지. 내가 오늘 모험해 보는 거야." },
+        { icon:"☕", kind:"cute", label:"적당히 주세요, 커피 한 잔 살 정도로만요", mood:12, raise:0.4, react:"하하, 그 정도면 되겠어. 착하구만." },
+        { icon:"✍️", kind:"data", label:"펜 잡기 전에 한 줄만 더할게요. 내년 인상률까지 표로 정리해 주세요", mood:0, raise:2.0, react:"내년 것까지 표로? …어림없이 챙겨 가네. 좋아, 한 줄 넣자고." },
+        { icon:"💰", kind:"quip", label:"대표님, 오늘 제일 비싼 말 한마디 합니다. 제 몸값 15%로 합시다", mood:-16, raise:6.5, react:"15%?! …이걸 대박이라 해야 하나 동결이라 해야 하나. 좋아, 내 자존심까지 협상이네." },
+        { icon:"⏳", kind:"bluff", label:"아, 깜빡했네요 — 경쟁사 오퍼 유효기간이 오늘까지라고요", mood:-13, raise:5.0, react:"기한이 오늘까지? …하, 협상 테이블에서 시계를 꺼내네. 좋아, 10%로 도장 찍자." }
+      ] },
   ],
 
   s3Tag:"STEP 3 · 최종 명세서",
@@ -690,8 +793,12 @@ ko: {
   gradeKicker:"최종 등급",
   grades:{
     god:{ emoji:"👑", name:"협상의 신", tag:"대표님도 엄지 척! 이대로면 다음 이직도 문제없다." },
+    jump:{ emoji:"🚀", name:"승진 + 연봉 점프", tag:"성과도 인정, 연봉도 점프! 어깨에 힘 좀 들어갈 만하다." },
     pro:{ emoji:"💼", name:"노련한 프로", tag:"흔들리지 않는 협상, 연봉도 제법 올렸다." },
+    steady:{ emoji:"🛡️", name:"무난한 방어", tag:"대박은 아니어도 동결은 면했다. 내 몫은 챙겼다." },
+    coffee:{ emoji:"☕", name:"커피 쿠폰 엔딩", tag:"정성껏 협상했건만… 커피 한 잔 값 정도가 전부였다." },
     chick:{ emoji:"🐣", name:"소심한 직장인", tag:"목소리만 작았지, 다음엔 더 크게 불러도 된다." },
+    quit:{ emoji:"🧳", name:"퇴사 각", tag:"10라운드를 버텼지만 사이는 끝… 이력서 업데이트 요망." },
     ice:{ emoji:"❄️", name:"눈물의 동결", tag:"대표님의 심장이 얼어붙었다... 연봉은 그대로." }
   },
   sharedBanner:"🔗 공유받은 명세서를 보고 있어요",
@@ -703,8 +810,8 @@ ko: {
   rRatio:"최저시급 대비",
   rRisk:"퇴사 위험도",
   rRounds:"협상 라운드",
-  rRoundsDone:"{n}/5 라운드 완주",
-  rRoundsFreeze:"{n}/5 라운드에서 조기 결렬",
+  rRoundsDone:"{n}/10 라운드 완주",
+  rRoundsFreeze:"{n}/10 라운드에서 조기 결렬",
   rTotal:"최종 연봉",
   rRaise:"인상률",
   rcptSub:"2026 한국 최저시급 {wage} 기준 · 야근 수당 미반영 · 재미로 보는 시뮬레이터",
@@ -730,17 +837,17 @@ ko: {
   cardRatio:"최저시급 대비",
   cardRisk:"퇴사 위험도",
   cardRounds:"협상 라운드",
-  cardRoundDone:"{n}/5 완주",
-  cardRoundFreeze:"{n}/5 조기 결렬",
+  cardRoundDone:"{n}/10 완주",
+  cardRoundFreeze:"{n}/10 조기 결렬",
   cardFooter:"재미로 보는 시뮬레이터 · 2026 한국 최저시급 10,320원 기준"
 },
 
 en: {
   htmlLang:"en",
   docTitle:"🤝 True Hourly Wage & Salary Negotiation Simulator",
-  docDesc:"Find your real hourly wage and quit-risk score, then survive 5 rounds of salary negotiation with the boss — and save your statement card as PNG!",
+  docDesc:"Find your real hourly wage and quit-risk score, then survive 10 rounds of salary negotiation with the boss — and save your statement card as PNG!",
   ogTitle:"🤝 True Hourly Wage & Salary Negotiation Simulator",
-  ogDesc:"Nominal vs. real hourly wage reality check → 5-round salary negotiation → PNG statement card!",
+  ogDesc:"Nominal vs. real hourly wage reality check → 10-round salary negotiation → PNG statement card!",
   brand:"True Pay Check",
 
   s1Tag:"STEP 1 · TRUE HOURLY WAGE",
@@ -766,18 +873,27 @@ en: {
   ratioNominalNote:"Nominal is {x}×",
   riskLabel:"Quit risk",
   riskHoursNote:"{h}/yr · {w}/wk on the clock",
-  punchLow:"Work-life balance rich! Honestly, count your blessings...",
-  punch2039:"Not bad—trim the overtime and you're golden...",
-  punch4059:"Wallet's okay-ish, soul's in the red...",
-  punch6079:"Your body belongs to the company, your pay barely clears minimum wage...",
-  punch80:"At this rate, the best bonus is a resignation letter...",
-  punchBelow:"🚨 Below minimum wage! At this point it's volunteering, not a job...",
+  riskLevels:["Bliss", "Chill", "Fine", "Meh", "Grumpy", "Risky", "Uneasy", "Serious", "Critical", "About to Quit"],
+  punchLines:[
+    ["Is this a company or a spa? I might just submit my résumé.", "At this rate, you're not working—you're doing a paid hobby.", "That's not a quit risk, that's a 'never leaving' index.", "This good? They'd beg you to stay if you ever handed in a notice."],
+    ["Not bad at all—this is 'would recommend to a friend' territory.", "A spoonful of chill. Just check your coffee money isn't costing more than your hour.", "Work-life balance: passed. Promotion: separate issue. At least your body's intact.", "If you're thinking of quitting at this level, it's your personality, not the company."],
+    ["Standard office worker. Quit thoughts only show up on Sunday nights.", "Decent enough. Just remember, 'it's fine for now' is how they keep you.", "You're not staying because you're stuck—you're staying because it's not bad yet.", "You look at the job and go 'hmm…'—but honestly, not too shabby."],
+    ["Your soul is eyeing the exit before your paycheck does.", "The résumé tab is starting to catch your eye. Just looking, for now.", "You're holding on because it's tolerable, not because you're happy.", "One overtime night: Google 'new job.' Payday: 'never mind.'"],
+    ["Wallet's okay-ish, soul's in the red…", "Time to treat your own well-being as a benefit. Leave on the dot.", "The pain isn't in your back—it's in your hourly rate.", "You're starting to wonder 'what's next?' more often than you'd admit.", "Danger zone: your hourly wage is sadder than your lunch budget."],
+    ["Quitting is now a drinking-game topic—and you're half serious.", "Your body belongs to the company, your pay barely clears minimum wage…", "Job-app notifications feel weirdly welcoming these days.", "You're not just hanging on—you've started doing the math.", "Quit risk past halfway. Go ahead and create that résumé file."],
+    ["At this rate, the best bonus is a resignation letter…", "Every Monday: 'I knew I shouldn't have come.'", "Your eyes start scanning for 'next' every time you walk into the office.", "The job site is bookmarked, and you know it.", "Your body keeps whispering, 'there's got to be something better.'"],
+    ["Quitting is no longer a question—it's a matter of when.", "At this point, staying is the surprising part.", "The interview suit is out; closing the closet door is the hard part.", "Payday now feels like 'this is it?' instead of 'thank you.'", "When coworkers ask 'you're still here?', you have no answer."],
+    ["By now, quitting isn't a plan—it's a scheduled event.", "You could write that resignation letter in three minutes flat.", "You're more excited for the job contract than the payslip.", "Company's struggling? Staying here is the harder job.", "Enough. Your wallet and your heart have already clocked out."],
+    ["🚨 This isn't working—it's enduring. Keep that resignation letter in your pocket.", "🔥 Even minimum wage would feel insulted. Taking an interview today wouldn't be a waste.", "🚨 Danger! This isn't an office—it's an escape waiting room.", "At this point it shouldn't be a salary—it should be compensation.", "🚨 Don't just post a survival update—upload your résumé tonight."]
+  ],
+  rerollBtn:"🎲 Another line",
+  punchLv:"Lv.{lv} · {name}",
   ctaStart:"🤝 Take this wage into the boss's office (start negotiating)",
   s1Foot:"※ Just for fun. Real negotiations are half results, half timing!",
 
   s2Tag:"STEP 2 · NEGOTIATION",
-  s2Title:"The Boss's Office: 5-Round Showdown",
-  roundBadge:"Round {n} / 5",
+  s2Title:"Boss's Office: 10-Round Showdown",
+  roundBadge:"Round {n} / 10",
   raiseLbl:"Offered raise",
   moodLbl:"Boss mood",
   moodHigh:"😊 Happy",
@@ -788,7 +904,7 @@ en: {
   zoneMid:"😐 Neutral",
   zoneHigh:"😊 Happy",
   bossName:"THE BOSS",
-  s2Hint:"Pick one of three tactics each round. If the boss's mood hits 0, your salary is frozen on the spot!",
+  s2Hint:"Pick one of five tactics each round. If the boss's mood hits 0, your salary is frozen on the spot!",
   nextRound:"Next round ▶",
   finalBtn:"📄 Get my final statement",
   freezeBtn:"❄️ See the frozen-salary notice",
@@ -797,36 +913,86 @@ en: {
   deltaRaise:"Raise +{x}%p",
   deltaFreeze:"Salary frozen",
   rounds:[
-    { prompt:"Well, you worked hard again this year. Here to talk salary? Where do you want to start?",
+    { theme:"☕ Icebreaker & coffee", prompt:"Alright, grab a coffee and let's start. You worked hard again this year. Here to talk salary? Where do you want to begin?",
       choices:[
-        { icon:"📊", label:"Lead with data — \"I drove 18% of revenue and shipped 3 projects\"", mood:5, raise:3.0, react:"Hm, numbers talk. So how much are you asking for?" },
-        { icon:"🙇", label:"Stay humble — \"Whatever you decide, I'll gladly accept\"", mood:3, raise:1.0, react:"I'll take care of you. You know the company's struggling, right?" },
-        { icon:"🔥", label:"Blunt truth — \"My hourly wage is basically minimum wage right now\"", mood:-18, raise:4.5, react:"What? That's what we pay you? …Uh, that's a little awkward." }
+        { icon:"📊", kind:"data", label:"I've organized last year's results—let's start with the numbers", mood:4, raise:2.0, react:"Whoa, look at that preparation. Let's get to the point before the coffee gets cold." },
+        { icon:"⚔️", kind:"cider", label:"While you were sipping coffee, I was working. Let's skip to the point.", mood:-14, raise:5.0, react:"…Drawing a knife already? This coffee suddenly tastes bitter." },
+        { icon:"🍬", kind:"cute", label:"Your coffee taste is bold, boss, but my salary isn't. Make it a little bolder, please~", mood:12, raise:0.4, react:"Haha, using coffee to hint at a raise? Not bad. I'm in a good mood now." },
+        { icon:"🎣", kind:"bluff", label:"Actually, another company called me yesterday. I wanted to talk before that.", mood:-10, raise:4.0, react:"Oh? Opening with an offer card? Everybody's doing that these days." },
+        { icon:"🧠", kind:"quip", label:"You just had a cup of coffee, right? At my hourly wage, that's three cups for me.", mood:-5, raise:2.5, react:"…Counting it in cups makes coffee look expensive all of a sudden. Hah." }
       ] },
-    { prompt:"Alright, let's get to it. What did you do better than everyone else?",
+    { theme:"📈 Selling your results", prompt:"Alright, so what did you do so well this year? Show off a little.",
       choices:[
-        { icon:"📈", label:"Numbers push — \"My workload doubled, and so did my overtime\"", mood:3, raise:4.0, react:"Fair, you've taken on a lot. …I'll give you that." },
-        { icon:"🧾", label:"Real-wage gut punch — \"With overtime, my real hourly is only {eff}\"", mood:-12, raise:5.0, react:"Oof… put it that way and it does look bad." },
-        { icon:"😅", label:"Break the ice — \"Thanks to you, I'm best friends with overtime now, haha\"", mood:10, raise:1.5, react:"Haha, good one… but can we get back to the salary part?" }
+        { icon:"📈", kind:"data", label:"I drove 18% of revenue and hit my quarterly target three times in a row.", mood:4, raise:2.5, react:"Numbers are nice to hear. …So how much are you asking for?" },
+        { icon:"🗡️", kind:"cider", label:"This team falls apart in half a year without me. Want to try running it without me?", mood:-18, raise:6.5, react:"…Straight-up hostage negotiation? Bold, but I'm not laughing." },
+        { icon:"😅", kind:"cute", label:"Thanks to you I've become best friends with overtime, haha. A little praise would give me strength.", mood:12, raise:0.4, react:"Haha, funny… so what were the results? Praise comes later." },
+        { icon:"🧾", kind:"quip", label:"My real hourly wage is {eff}. Let's trade that number for my results.", mood:-10, raise:3.5, react:"Huh… put it that way and it does look bad. Let me grab a calculator." },
+        { icon:"💪", kind:"safe", label:"I just got it done quietly. I let the results speak for me.", mood:6, raise:1.6, react:"I know without you saying. …But work tastes better when you say it out loud too." }
       ] },
-    { prompt:"I hear other companies are sniffing around. What are they offering you?",
+    { theme:"🌙 Overtime & weekends", prompt:"We do have some overtime here… that's fine with you, right? Some weekend work too. Anything else you want?",
       choices:[
-        { icon:"🎣", label:"Drop a rival offer — \"Company A offered me 15% more\"", mood:-14, raise:5.5, react:"You have an offer? …Hm, that's a little concerning." },
-        { icon:"🤝", label:"Bet on the company — \"As the company grows, I want to grow with it\"", mood:8, raise:2.5, react:"Now that's the spirit. I can't ignore that." },
-        { icon:"📊", label:"Show market data — \"Same role pays 12% more on average in the market\"", mood:0, raise:4.0, react:"Is the market really there now? …That's quite a gap." }
+        { icon:"🌙", kind:"data", label:"I came in on weekends 22 times this year alone. Look at the numbers.", mood:-5, raise:3.0, react:"Twenty-two? …That's a lot. Now I feel a bit guilty." },
+        { icon:"💣", kind:"cider", label:"You'll pay overtime as the law requires, right? I calculated it: 3.4 million won.", mood:-18, raise:6.5, react:"…Ah, that. Company policy makes it tricky. It's written all over my face, huh." },
+        { icon:"🏖️", kind:"safe", label:"Instead of a raise, promise me an overtime-free culture.", mood:8, raise:1.6, react:"Oh, modest. Nice terms, though… you'll be missing the money, won't you?" },
+        { icon:"🐶", kind:"cute", label:"Boss, I'm fine with overtime and weekends… but my body's giving out first. Just one warm word, please.", mood:12, raise:0.4, react:"…One word? That's enough for you? You're too sweet. Want a coffee coupon instead?" },
+        { icon:"🛌", kind:"quip", label:"A full rest on weekends is what makes Monday me work well. Rest is productivity.", mood:2, raise:2.0, react:"Rest well to work well… true, but it sounds like 'I'll work exactly that much.'" }
       ] },
-    { prompt:"We do have our share of overtime here… that's fine with you, right? Anything else on your wish list?",
+    { theme:"📊 What the market pays", prompt:"I like talking market. What does the industry pay for this kind of work these days?",
       choices:[
-        { icon:"🏖️", label:"Work-life deal — \"Instead of a raise, promise me an overtime-free culture\"", mood:6, raise:3.0, react:"Oh, modest. Nice terms, though…" },
-        { icon:"💪", label:"Show devotion — \"As long as I'm with this company, overtime is no problem\"", mood:4, raise:1.0, react:"That's our kind of people. Very touching." },
-        { icon:"💣", label:"Drop the bomb — \"You'll pay overtime allowance as the law requires, right?\"", mood:-18, raise:6.5, react:"…Ah, that. Not easy under company policy. It's all over your face, isn't it." }
+        { icon:"📊", kind:"data", label:"It's 12% below the industry average for this role. I put it in a table.", mood:2, raise:2.5, react:"The market is there now? …You even made a table. That's quite a gap." },
+        { icon:"🧨", kind:"cider", label:"Match the industry average. Or the next company will match it for me.", mood:-16, raise:6.0, react:"…Somewhere between a threat and a request. Don't say 'next company' in front of me." },
+        { icon:"🍭", kind:"cute", label:"The average feels like too much pressure—just give me the average for someone my age~", mood:11, raise:0.4, react:"Your age average? Where'd you find that formula? Hah, cute, though." },
+        { icon:"🃏", kind:"bluff", label:"Headhunters keep calling me day and night. I did put my profile up a while ago.", mood:-12, raise:5.0, react:"Headhunters? …They call everyone, you know. But if they keep calling, will you start wavering?" },
+        { icon:"🤖", kind:"quip", label:"If the average is 12% higher, then your company might get famous for underpaying.", mood:-9, raise:3.0, react:"…Don't say that. The moment it leaves your mouth, my pride takes a hit." }
       ] },
-    { prompt:"Alright, last one. How much do I need to name? What's your final ask?",
+    { theme:"🎣 The offer-letter bluff", prompt:"So what are other places offering? Company A got in touch, huh? Really?",
       choices:[
-        { icon:"👑", label:"Own it — \"A specific 12% raise. Let's make it happen!\"", mood:-10, raise:5.0, react:"…Fine. That's a win-win. I'm taking a gamble today." },
-        { icon:"🍀", label:"Trust their conscience — \"I'll leave it to your conscience, boss\"", mood:8, raise:2.0, react:"Let's see just how generous my conscience is. Heh." },
-        { icon:"☕", label:"Wrap up with a smile — \"Just enough for a cup of coffee, please\"", mood:12, raise:1.0, react:"Haha, that'll do. What a sweet kid." }
-      ] }
+        { icon:"📄", kind:"bluff", label:"Company A offered me 15% more. I got the offer letter too.", mood:-13, raise:5.5, react:"You have an offer? …Hm, a letter too? That's a little concerning." },
+        { icon:"🤝", kind:"data", label:"I don't need another offer. Just match the market rate and I'll stay right here.", mood:4, raise:2.0, react:"Match the market with no offer? …That's surprisingly pushy. Are you bluffing or what?" },
+        { icon:"🙈", kind:"cute", label:"I actually haven't uploaded my résumé yet… I just like it here. Hehe.", mood:12, raise:0.4, react:"Haven't uploaded it? Haha, sweet. …But that's the line that hits hardest." },
+        { icon:"📲", kind:"cider", label:"I could call Company A from this very chair. That's how cheap my salary is.", mood:-18, raise:6.5, react:"Call them right now? …Hah, if you're gonna threaten me, at least be this confident." },
+        { icon:"🎭", kind:"quip", label:"What if it were a bluff? …Kidding. If it's real, make it 20%.", mood:-7, raise:2.8, react:"Bluff or not… not knowing is scarier. 20% is a problem, though." }
+      ] },
+    { theme:"👨‍👩‍👧 The 'we're family' trap", prompt:"Come to think of it, we're not just a company, are we? We're like family here—so why would money ever feel awkward between family?",
+      choices:[
+        { icon:"💛", kind:"data", label:"Then take care of me so I don't feel hurt. Just 10% more and it'll feel like family for real.", mood:3, raise:2.5, react:"Uh… arguing family with logic. The numbers suddenly got very clear." },
+        { icon:"🫂", kind:"cute", label:"Since we're family, I'll hold out this year… just make the meals good ones.", mood:12, raise:0.3, react:"That's our company's people. Thanks and sorry. Steak it is." },
+        { icon:"🧐", kind:"cider", label:"If we're family, I should be able to see the books. What was this year's revenue?", mood:-15, raise:5.5, react:"The books? …We said family, not audit team. Accountant, don't leave me alone with this one." },
+        { icon:"🍲", kind:"quip", label:"As family, dinner should be on the company. Start by raising the team-dinner budget.", mood:6, raise:1.2, react:"Haha, dinner budget? I guess that's a family allowance. Good grief." },
+        { icon:"🧨", kind:"bluff", label:"Since we're family, you'd be pretty sad if I left… let's block that sadness with a raise.", mood:-12, raise:5.0, react:"…You'd leave? Threaten your own family like that? Honestly, if you left, I'd be sad." }
+      ] },
+    { theme:"📈 The stock-option trick", prompt:"Instead of cash, we've got stock options, right? Once we go public it's a jackpot… how about taking those and holding off on the cash raise?",
+      choices:[
+        { icon:"📉", kind:"data", label:"I ran last year's option strike price—it's 38% worse than cash.", mood:-5, raise:2.5, react:"You actually calculated that? …38%? That number stings a bit." },
+        { icon:"💸", kind:"cider", label:"Stock options are paper bread; cash is real bread. Give me the real bread.", mood:-13, raise:5.5, react:"…Paper bread? Not wrong, but why does every word feel like an attack?" },
+        { icon:"🎁", kind:"cute", label:"Stock options are great! I'll just dream of the jackpot… so maybe just a tiny cash bump, okay?", mood:11, raise:0.4, react:"You'll just dream of it? …Dreams are free, so fine. Hah, a tiny bump it is." },
+        { icon:"🏥", kind:"safe", label:"Instead of cash, I'll take five extra vacation days and remote work.", mood:7, raise:1.6, react:"Vacation and remote? …That's actually cheaper for the company. Fine, deal." },
+        { icon:"🥠", kind:"quip", label:"You said it's a jackpot when we go public? Then deposit some of that jackpot into my salary first.", mood:-4, raise:2.4, react:"Deposit first? …The accountants would laugh. Fine, a little can be reflected." }
+      ] },
+    { theme:"🪪 The title deal", prompt:"I'm thinking of giving you the team-lead title this year. More responsibility, of course… but the salary stays the same, how's that? A nice business card, right?",
+      choices:[
+        { icon:"📋", kind:"data", label:"If I'm team lead, let's sign off on a job description and scope of authority first. Responsibility without pay is a trap.", mood:4, raise:2.0, react:"Put the scope in writing with your signature? …You're sharper than I thought. Feels odd being managed." },
+        { icon:"🎖️", kind:"cider", label:"A title with no money? That's not a promotion—that's a 'special gift of overtime.'", mood:-11, raise:4.5, react:"…A special gift of overtime. Tragic and funny, really. Because it's true." },
+        { icon:"🤩", kind:"cute", label:"A business card? Thank you so much! Then the team's training budget and supplies budget too…!", mood:10, raise:0.8, react:"So a card and a training budget are how I repay loyalty… fine, I'll slip in one budget line." },
+        { icon:"💼", kind:"bluff", label:"Thanks for the team-lead offer, but… a competitor's already called me about a team-lead role.", mood:-11, raise:5.0, react:"A competitor, as team lead? …Hah, so that's why you're holding firm. You win this one." },
+        { icon:"🙅", kind:"quip", label:"I'll pass on the title. I'll take the responsibility—just add the matching amount in cash.", mood:0, raise:2.0, react:"Pass on the title? …I see a business card is cheaper than money these days. Fine, cash it is." }
+      ] },
+    { theme:"❄️ The freeze threat", prompt:"I'll be honest. Business is really bad this year… I think we all need to hold out together. Otherwise the salary gets frozen, huh? I hate saying it too.",
+      choices:[
+        { icon:"🤲", kind:"data", label:"I get it's tough. Then just match inflation—3%. Nobody gets hurt that way.", mood:5, raise:2.0, react:"Inflation… you brought the one number I can't argue with. Too fair to refuse." },
+        { icon:"😤", kind:"cider", label:"I get the company's struggling, but my rent goes out regardless of how business is doing.", mood:-14, raise:5.0, react:"…Ouch. That hit bone. Straight to the face with the truth." },
+        { icon:"🚪", kind:"bluff", label:"If it's a freeze, I'm opening a job site tonight. Then you'll have a harder year too.", mood:-16, raise:6.0, react:"…That actually stings. Too painful to freeze you, too bitter to raise you." },
+        { icon:"😇", kind:"cute", label:"You look exhausted, boss… are you okay? I can take it slow.", mood:12, raise:0.3, react:"…You're worried about me? Hah, so you don't need to look after your own salary? I'm grateful, though." },
+        { icon:"🎯", kind:"quip", label:"Instead of a freeze, promise me 'double the reward next year'—and this time in writing, not a text.", mood:1, raise:2.0, react:"…In writing? So the last text came back to bite me. Fine, let's put it in a document." }
+      ] },
+    { theme:"✍️ Right before the signature", prompt:"Alright, last one. I've got the stamp ready; I just need to pick up the pen. How much is your final number?",
+      choices:[
+        { icon:"👑", kind:"cider", label:"Let's not leave it hanging—stamp the 12% we've discussed!", mood:-11, raise:5.0, react:"…Fine. That's a win-win. I'm taking a gamble today." },
+        { icon:"☕", kind:"cute", label:"Just give me something fair—enough for a cup of coffee.", mood:12, raise:0.4, react:"Haha, that'll do. What a sweet kid." },
+        { icon:"✍️", kind:"data", label:"One more line before you pick up the pen: put next year's raise in the table too.", mood:0, raise:2.0, react:"Next year's as well, in a table? …You never miss a thing. Fine, one line it is." },
+        { icon:"💰", kind:"quip", label:"Boss, I'm going to say the most expensive sentence of the day: let's make my worth 15%.", mood:-16, raise:6.5, react:"15%?! …Is this a jackpot or a freeze? Fine, now even my pride is on the table." },
+        { icon:"⏳", kind:"bluff", label:"Oh, I almost forgot—the competitor's offer expires today.", mood:-13, raise:5.0, react:"Expires today? …Hah, pulling out a clock at the negotiating table. Fine, let's stamp 10%." }
+      ] },
   ],
 
   s3Tag:"STEP 3 · FINAL STATEMENT",
@@ -834,8 +1000,12 @@ en: {
   gradeKicker:"FINAL GRADE",
   grades:{
     god:{ emoji:"👑", name:"Negotiation Royalty", tag:"Even the boss gives a thumbs-up. Your next job hunt is set." },
+    jump:{ emoji:"🚀", name:"Promotion + Salary Jump", tag:"Results recognized, salary launched! You've earned the right to walk a little taller." },
     pro:{ emoji:"💼", name:"Seasoned Pro", tag:"Steady and sharp—you walked out with a real raise." },
+    steady:{ emoji:"🛡️", name:"Solid Defense", tag:"No jackpot, but no freeze either. You kept what's yours." },
+    coffee:{ emoji:"☕", name:"Coffee Coupon Ending", tag:"All that sweet negotiating… and all you got was a cup of coffee." },
     chick:{ emoji:"🐣", name:"Timid Cub", tag:"You got a little; next time ask louder." },
+    quit:{ emoji:"🧳", name:"Two Weeks' Notice", tag:"Ten rounds survived, the relationship didn't… update that résumé." },
     ice:{ emoji:"❄️", name:"Frozen Tears", tag:"The boss's heart froze over… your salary stays put." }
   },
   sharedBanner:"🔗 You're viewing a shared statement",
@@ -847,8 +1017,8 @@ en: {
   rRatio:"vs. minimum wage",
   rRisk:"Quit risk",
   rRounds:"Negotiation",
-  rRoundsDone:"{n}/5 rounds cleared",
-  rRoundsFreeze:"Frozen at round {n}/5",
+  rRoundsDone:"{n}/10 rounds cleared",
+  rRoundsFreeze:"Frozen at round {n}/10",
   rTotal:"Final salary",
   rRaise:"Raise",
   rcptSub:"Based on 2026 Korean minimum wage {wage} · overtime pay excluded · just for fun",
@@ -874,17 +1044,17 @@ en: {
   cardRatio:"VS. MIN WAGE",
   cardRisk:"QUIT RISK",
   cardRounds:"ROUNDS",
-  cardRoundDone:"{n}/5 cleared",
-  cardRoundFreeze:"frozen at {n}/5",
+  cardRoundDone:"{n}/10 cleared",
+  cardRoundFreeze:"frozen at {n}/10",
   cardFooter:"Just for fun · 2026 Korean minimum wage 10,320 KRW/hr"
 },
 
 ja: {
   htmlLang:"ja",
   docTitle:"🤝 本当の時給診断＆年収交渉シミュレーター",
-  docDesc:"年収・残業・通勤から本当の実感時給と退職リスクを診断。社長との5ラウンド年収交渉を生き抜いて、明細書カードをPNGで保存しよう！",
+  docDesc:"年収・残業・通勤から本当の実感時給と退職リスクを診断。社長との10ラウンド年収交渉を生き抜いて、明細書カードをPNGで保存しよう！",
   ogTitle:"🤝 本当の時給診断＆年収交渉シミュレーター",
-  ogDesc:"額面時給 vs 実感時給の痛烈診断 → 社長と5ラウンド年収交渉 → 明細書PNGまで！",
+  ogDesc:"額面時給 vs 実感時給の痛烈診断 → 社長と10ラウンド年収交渉 → 明細書PNGまで！",
   brand:"本当の時給診断",
   a:null,
 
@@ -911,18 +1081,27 @@ ja: {
   ratioNominalNote:"額面ベースでは{x}倍",
   riskLabel:"退職リスク",
   riskHoursNote:"年間 {h} · 週 {w} 労働中",
-  punchLow:"ワークライフバランス富豪！これは会社に感謝レベル…",
-  punch2039:"悪くないけど、残業さえ減れば快適そのもの…",
-  punch4059:"財布はまあまあ、魂は赤字…",
-  punch6079:"体は会社のもの、給料は最低賃金すれすれ…",
-  punch80:"この時給なら、残業代より退職届が正解…",
-  punchBelow:"🚨 最低賃金割れ！これじゃ仕事じゃなくてボランティア…",
+  riskLevels:["天国", "余裕", "まあまあ", "そろそろ", "不満", "危険", "不安", "深刻", "危うい", "退職寸前"],
+  punchLines:[
+    ["これ会社じゃなくてスパだろ…履歴書出しに行こうか？", "これ仕事じゃなくて趣味にお金もらってる感じじゃん。", "退職リスクじゃなくて『絶対辞めない指数』だね。", "ここまで良ければ、辞めようとしたら引き止められる側でしょ。"],
+    ["悪くないね。これなら『友達に勧めたい会社』レベル。", "余裕ひとさじ。ただ、コーヒー代が時給を超えてないかだけ確認して。", "ワークライフバランスは合格。昇進は別だけど、体はまだ無事だね。", "このレベルで辞めたいなら、会社じゃなくて性格の問題だよ。"],
+    ["ふつうの会社員。退職願いは日曜の夜だけ顔を出す。", "まあまあ。ただ『今はこれでいいや』は罠だから気をつけて。", "我慢してるんじゃなくて、まだ惜しくないだけ。その調子。", "会社を見て『うーん…』と思う程度。悪くはないね。"],
+    ["魂が給料より一足先に退勤したがってる。", "履歴書タブが目にちらつく段階。まだ見てるだけ。", "満足だから残ってるんじゃなく、まあ許容範囲だから残ってる。", "残業の夜は『転職』検索、給料日は『もう少し我慢』検索。"],
+    ["財布はまあまあ、魂は赤字…", "自分の福利厚生は自分で用意する時期。とりあえず定時で帰れ。", "ツラいのは腰じゃなくて時給のほう。", "『次は何しよう？』を考える回数が増えてくる頃。", "危険域：昼飯代より自分の時給のほうが悲しい。"],
+    ["もう退職トークが飲み会のつまみになる段階。半分は本気だ。", "体は会社のもの、給料は最低賃金すれすれ…", "求人アプリの通知が妙にありがたく感じる今日この頃。", "ただ耐えてるんじゃなく、電卓を叩き始めた境地。", "退職リスク半分突破。履歴書ファイルくらい作っておけ。"],
+    ["この時給なら、残業代より退職届が正解…", "月曜の朝『来なきゃよかった』が毎週浮かぶ段階。", "会社を見るたび、目が『次』を探してる。", "転職サイトのお気に入り登録、そろそろ誰でもしてるよね。", "体が『もっといいとこないの？』と話しかけてくる。"],
+    ["退職が悩みじゃなく『時間の問題』に変わるゾーン。", "ここまで来ると、まだ居るほうが不思議だよ。", "面接用のスーツ、出したままクローゼットを閉めるのが怖い時。", "給料日が『ありがとう』じゃなく『これだけ？』になる段階。", "同僚に『まだいるの？』と聞かれて言葉に詰まる時期。"],
+    ["ここまで来たら退職は計画じゃなく予定表だ。", "退職届、3分で書けそう。", "給与明細より転職契約書のほうが待ち遠しい状態。", "会社が苦しい？ここに居るほうがもっと苦しい。", "もう十分。財布も心もとっくに退勤済み。"],
+    ["🚨 これ働いてるんじゃなくて耐えてるんだ。退職届はポケットに常備しろ。", "🔥 最低賃金も『それはない』と言う時給。今日面接行っても惜しくない。", "🚨 危険！ここは会社じゃなくて脱出待機所だ。", "ここまで来たら給料じゃなくて慰謝料だろ。", "🚨 生存報告だけしてないで、今夜すぐ転職サイトに履歴書上げろ。"]
+  ],
+  rerollBtn:"🎲 別の一言",
+  punchLv:"Lv.{lv} · {name}",
   ctaStart:"🤝 この時給を持って社長室へ（年収交渉スタート）",
   s1Foot:"※ お遊び診断です。実際の交渉は成果とタイミングが半分！",
 
   s2Tag:"STEP 2 · 年収交渉",
-  s2Title:"社長室、5ラウンドの勝負",
-  roundBadge:"ラウンド {n} / 5",
+  s2Title:"社長室、10ラウンドの勝負",
+  roundBadge:"ラウンド {n} / 10",
   raiseLbl:"提示昇給率",
   moodLbl:"社長のご機嫌",
   moodHigh:"😊 上々",
@@ -933,7 +1112,7 @@ ja: {
   zoneMid:"😐 微妙",
   zoneHigh:"😊 上々",
   bossName:"社長",
-  s2Hint:"各ラウンド、3つの話法から1つ選択。社長の機嫌が0になると即・据え置き！",
+  s2Hint:"各ラウンド、5つの話法から1つ選択。社長の機嫌が0になると即・据え置き！",
   nextRound:"次のラウンド ▶",
   finalBtn:"📄 最終明細を受け取る",
   freezeBtn:"❄️ 据え置き通告書を確認する",
@@ -942,36 +1121,86 @@ ja: {
   deltaRaise:"昇給率 +{x}%pt",
   deltaFreeze:"年収据え置き",
   rounds:[
-    { prompt:"さて、今年もお疲れさま。年収の話をしに来たんだって？どこから話す？",
+    { theme:"☕ アイスブレイク＆コーヒー", prompt:"さあ、コーヒーでも飲んで始めよう。今年もお疲れさま。年収の話だって？どこから話す？",
       choices:[
-        { icon:"📊", label:"数字で成果を押す — 「売上貢献18%、プロジェクト3件を完遂しました」", mood:5, raise:3.0, react:"ふむ、数字で語られると聞き心地がいい。で、いくら欲しいんだ？" },
-        { icon:"🙇", label:"謙虚に聞く — 「社長の決めてくださる通りにします」", mood:3, raise:1.0, react:"ちゃんと計らってやるよ。会社が苦しいのは知ってるよな？" },
-        { icon:"🔥", label:"ズバリ直球 — 「今の時給、最低賃金とほぼ同じです」", mood:-18, raise:4.5, react:"え、そんなに払ってたっけ？…ちょっと、それは困るな。" }
+        { icon:"📊", kind:"data", label:"去年の成果表から整理してきました — まず数字からどうぞ", mood:4, raise:2.0, react:"ほう、準備がいいね。コーヒーが冷める前に本題へ行こう。" },
+        { icon:"⚔️", kind:"cider", label:"コーヒーを飲んでる間に、私は働いてました。本題から行きましょう", mood:-14, raise:5.0, react:"…いきなり刀を抜くね。コーヒーが急に苦くなったよ。" },
+        { icon:"🍬", kind:"cute", label:"社長のコーヒーの好みは濃いのに、私の年収は薄いですね。少しだけ濃くお願いします～", mood:12, raise:0.4, react:"ハハ、コーヒーに引っかけて年収を言うなんて、やるね。機嫌は良くなったよ。" },
+        { icon:"🎣", kind:"bluff", label:"実は昨日、他の会社から連絡が来まして。その前に話しておきたくて", mood:-10, raise:4.0, react:"そうか、最初からオファーカードか。最近はみんなそう来るんだな。" },
+        { icon:"🧠", kind:"quip", label:"社長、さっきコーヒー一杯飲みましたよね？私の時給だと、あれ三杯分です", mood:-5, raise:2.5, react:"…コーヒー三杯で計算されると、急にコーヒーが高く見えるな。はあ。" }
       ] },
-    { prompt:"よし、本題だ。他の人より何を頑張ったんだ？",
+    { theme:"📈 今年の成果アピール", prompt:"よし、じゃあ今年は何をそんなに頑張ったんだ？自慢してみろ。",
       choices:[
-        { icon:"📈", label:"数字で詰める — 「担当範囲も残業も2倍になりました」", mood:3, raise:4.0, react:"確かに仕事は増えたな。…そこは認めよう。" },
-        { icon:"🧾", label:"実感時給ストレート — 「残業込みだと実感時給は{eff}です」", mood:-12, raise:5.0, react:"はあ…そんな風に計算されると、ちょっと申し訳ないな。" },
-        { icon:"😅", label:"ユーモアで和ませる — 「社長のおかげで残業と仲良くなれました、ハハ」", mood:10, raise:1.5, react:"ハハ、ユーモアはいいけど…年収の話に戻ろうか？" }
+        { icon:"📈", kind:"data", label:"売上貢献18％、四半期目標を3回連続で達成しました", mood:4, raise:2.5, react:"ふむ、数字で語られると聞き心地がいい。…で、いくら欲しいんだ？" },
+        { icon:"🗡️", kind:"cider", label:"この仕事、私がいないと半年はガタガタですよ。私抜きで回してみますか？", mood:-18, raise:6.5, react:"…いないと困ると、堂々と人質交渉か？度胸はいいけど笑えないな。" },
+        { icon:"😅", kind:"cute", label:"社長のおかげで残業と仲良くなれました、ハハ。褒めてもらえたら力が出そうなんですが", mood:12, raise:0.4, react:"ハハ、ユーモアはいいけど…で、成果は何だ？褒めるのは後だ。" },
+        { icon:"🧾", kind:"quip", label:"私の実感時給は{eff}です。この数字と私の成果、交換してください", mood:-10, raise:3.5, react:"はあ…そう計算されるとちょっと辛いな。電卓を叩いてみるか。" },
+        { icon:"💪", kind:"safe", label:"黙々とやりました。言葉より結果で示したはずです", mood:6, raise:1.6, react:"言われなくても分かってる。…でも会社ってのは、言葉でも言ってもらえると嬉しいもんだ。" }
       ] },
-    { prompt:"他社の話も出てたな。よその会社はいくら出すって？",
+    { theme:"🌙 残業・休日出勤", prompt:"うちは残業がちょっと多いんだが…それは大丈夫だよな？休日出勤もあるし。他に何かあるか？",
       choices:[
-        { icon:"🎣", label:"他社オファーをちらつかせる — 「A社は15%増しでいいと言ってきました」", mood:-14, raise:5.5, react:"オファーがあるのか？…ふむ、それは少し気になるな。" },
-        { icon:"🤝", label:"会社の未来に賭ける — 「会社が大きくなるなら、自分もついていきたいです」", mood:8, raise:2.5, react:"うん、その気持ちなら無下にはできないな。" },
-        { icon:"📊", label:"市場データを提示 — 「同じ職種の業界平均より12%低いです」", mood:0, raise:4.0, react:"市場はそんなに上がってるのか？…思ったより差があるな。" }
+        { icon:"🌙", kind:"data", label:"休日に出たの、今年だけで22回です。これ、数字で見てください", mood:-5, raise:3.0, react:"22回？…それはちょっと多いな。聞くと申し訳なくなってくる。" },
+        { icon:"💣", kind:"cider", label:"残業代は法律通りに払っていただけますよね？計算したら340万ウォンです", mood:-18, raise:6.5, react:"…あ、それね。社則上なかなか難しくて。顔に出てるぞ、こりゃ。" },
+        { icon:"🏖️", kind:"safe", label:"年収の代わりに、残業のない風土を約束してください", mood:8, raise:1.6, react:"お、意外に欲がないな？いい条件だが…金は惜しいだろ？" },
+        { icon:"🐶", kind:"cute", label:"社長、残業も休出も平気なんですが…体のほうが先に参ってまして。温かい一言だけでもください", mood:12, raise:0.4, react:"…一言？それでいいのか？えらいな。コーヒークーポンでもやろうか？" },
+        { icon:"🛌", kind:"quip", label:"休みの日はしっかり休んでこそ月曜の私が働けます。休むことも生産性です", mood:2, raise:2.0, react:"よく休むからよく働く…正しいけど、その分だけ働こうって話だろ？" }
       ] },
-    { prompt:"うちは残業が多いんだが…それは大丈夫だよな？他に何かあるか？",
+    { theme:"📊 同業界の相場", prompt:"市場の話は好きだぞ。今みたいな仕事、業界ではいくら出してるんだ？",
       choices:[
-        { icon:"🏖️", label:"ワークライフ取引 — 「昇給の代わりに、残業のない風土を約束してください」", mood:6, raise:3.0, react:"お、欲がないな？いい条件だが…" },
-        { icon:"💪", label:"献身アピール — 「会社のためなら残業なんて問題ありません」", mood:4, raise:1.0, react:"さすがうちの社員だな。えらいぞ。" },
-        { icon:"💣", label:"残業代爆弾 — 「残業代は法律通りに払っていただけますよね？」", mood:-18, raise:6.5, react:"…あ、それね。社則上なかなか難しくて。顔に出てるぞ、すまん。" }
+        { icon:"📊", kind:"data", label:"同じ職種の業界平均より12％低いです。表にまとめてきました", mood:2, raise:2.5, react:"市場はそんなに上がってるのか？…表まで作ったのか。思ったより差があるな。" },
+        { icon:"🧨", kind:"cider", label:"業界平均に合わせてください。でなければ次の会社で合わせてもらいます", mood:-16, raise:6.0, react:"…脅しとお願いの間のどこかだな。次の会社の話は俺の前でするな。" },
+        { icon:"🍭", kind:"cute", label:"平均はプレッシャーなので、ただの『私の年齢の平均』だけください～", mood:11, raise:0.4, react:"年齢平均って…その計算方法はどこにあるんだ？は、可愛いけどな。" },
+        { icon:"🃏", kind:"bluff", label:"ヘッドハンターから最近しょっちゅう電話が来るんです。プロフィール、一応載せてまして", mood:-12, raise:5.0, react:"ヘッドハンター？…あいつら誰にでもかけてくるだろ。でも頻繁に電話が来たら心が揺れるかな？" },
+        { icon:"🤖", kind:"quip", label:"業界平均が12％高いなら…社長の会社は『安く使う会社』として有名になっちゃいますよ", mood:-9, raise:3.0, react:"…その言葉は言うな。口から出た瞬間、俺のプライドが削れる。" }
       ] },
-    { prompt:"よし、ラストだ。いくら出せばいい？最終的な要求は？",
+    { theme:"🎣 転職オファーのブラフ", prompt:"他社はいくら出すって？A社から連絡が来たって？本当か？",
       choices:[
-        { icon:"👑", label:"堂々と要求 — 「具体的に12%アップ、このままでいきましょう！」", mood:-10, raise:5.0, react:"…よし、それならお互いWin-Winだ。今日は一発冒険してみるか。" },
-        { icon:"🍀", label:"良心に任せる — 「社長の良心に任せます」", mood:8, raise:2.0, react:"俺の良心がどれだけか、楽しみにしてろ。フフ。" },
-        { icon:"☕", label:"笑顔で締める — 「コーヒー1杯分くらいでいいですよ」", mood:12, raise:1.0, react:"ハハ、それくらいでいいのか。素直でいいな。" }
-      ] }
+        { icon:"📄", kind:"bluff", label:"A社が15％増しでいいと言ってきました。オファー文書ももらってます", mood:-13, raise:5.5, react:"オファーがあるのか？…ふむ、文書まである？それはちょっと気になるな。" },
+        { icon:"🤝", kind:"data", label:"オファーがなくても大丈夫です。市場価格に合わせてもらえれば、私はここに残ります", mood:4, raise:2.0, react:"オファーなしで市場価格だけ？…それも地味に圧が強いな。何、勝負に出るのか？" },
+        { icon:"🙈", kind:"cute", label:"実は履歴書まだ載せてないんです…ただ会社が好きで。へへ", mood:12, raise:0.4, react:"載せてないって？ハハ、素直でいいね。…でもその一言が一番効くんだよな。" },
+        { icon:"📲", kind:"cider", label:"今この場でA社に電話してもいいですよ。それくらい私の給料は安いってことです", mood:-18, raise:6.5, react:"今電話するって？…は、脅しもここまで堂々としてりゃ、負けたふりもするわ。" },
+        { icon:"🎭", kind:"quip", label:"ブラフだったらどうします？…冗談です、本当なら20％です", mood:-7, raise:2.8, react:"ブラフか本気か…分からないから余計に怖いな。20％は困るぞ。" }
+      ] },
+    { theme:"👨‍👩‍👧 「家族でしょ」の罠", prompt:"よく考えたらうちって、ただの会社じゃないよな？家族みたいにやってきたんだから、家族同士で年収がどうとか寂しいこと言うなって。",
+      choices:[
+        { icon:"💛", kind:"data", label:"家族なら、もっと寂しくないようにしてほしいですね。10％上げてくれたら本当の家族って感じです", mood:3, raise:2.5, react:"え…家族を論理で切り返すか。数字が急にはっきりしてきた。" },
+        { icon:"🫂", kind:"cute", label:"家族ですから、今年は私が少し我慢しますね…その代わり、飯はうまいものにしてください", mood:12, raise:0.3, react:"さすがうちの会社の人間だ。ありがとう、すまない。飯は焼肉にしよう。" },
+        { icon:"🧐", kind:"cider", label:"家族なら会社の帳簿も見られるはずですよね。今年の売上、いくらでした？", mood:-15, raise:5.5, react:"帳簿？…家族って言ったのに監査チームになっちゃったな。経理さん、行かないでくれ。" },
+        { icon:"🍲", kind:"quip", label:"家族なら夕飯は会社で食べるべきです。まずは飲み会費から上げてください", mood:6, raise:1.2, react:"ハハ、飲み会費？それは家族手当ってことにしようか。やれやれ。" },
+        { icon:"🧨", kind:"bluff", label:"家族なんで、私が辞めたら寂しいですよね…その寂しさを年収で埋めてください", mood:-12, raise:5.0, react:"…辞める？家族にそんな脅しをするのか？本当に辞められたら、俺は寂しいぞ。" }
+      ] },
+    { theme:"📈 ストックオプションの裏技", prompt:"現金の代わりにうちのストックオプションがあるだろ？上場すれば大当たりなんだから…それをもらって、現金昇給はちょっと我慢ってのはどうだ？",
+      choices:[
+        { icon:"📉", kind:"data", label:"去年のストックオプションの行使価格を計算したら、現金より38％不利でした", mood:-5, raise:2.5, react:"それを計算したのか？…38％とはな。その数字はちょっと痛いな。" },
+        { icon:"💸", kind:"cider", label:"ストックオプションは紙のパンで、現金は本物のパンです。現金でください", mood:-13, raise:5.5, react:"…紙のパンか。間違ってはいないけど、言葉がなんでこんなに攻撃的なんだ。" },
+        { icon:"🎁", kind:"cute", label:"ストックオプションいいですね！大当たりを楽しみにするので…現金は小幅だけ上げてください、ね？", mood:11, raise:0.4, react:"期待するだけって？…期待はタダだからいいけどな。は、小幅だけにしてやる。" },
+        { icon:"🏥", kind:"safe", label:"現金の代わりに有給5日追加と在宅勤務に変えます", mood:7, raise:1.6, react:"有給に在宅？…会社からしたらむしろ安くつくね。よし、そうしよう。" },
+        { icon:"🥠", kind:"quip", label:"上場したら大当たりって言いましたよね？じゃあその大当たり、先に私の年収に積み立ててください", mood:-4, raise:2.4, react:"先に積み立て？…経理が先に笑う話だな。よし、少しだけ反映しよう。" }
+      ] },
+    { theme:"🪪 役職ディール", prompt:"今年からチーム長の肩書きをやろうかと思ってる。責任は重くなるけど…代わりに年収はそのままってのはどうだ？名刺は確かにいいだろ。",
+      choices:[
+        { icon:"📋", kind:"data", label:"チーム長をやるなら、職務記述書と権限の範囲から署名で固めましょう。責任だけ増えたら罠ですから", mood:4, raise:2.0, react:"署名で責任範囲を固めろと？…なかなか有能だな。管理される感じで慣れないが。" },
+        { icon:"🎖️", kind:"cider", label:"肩書きだけくれて金はそのまま？それは昇進じゃなくて『過労特別プレゼント』ですよ", mood:-11, raise:4.5, react:"…過労特別プレゼントか。笑えねえな、本当に。間違ってないから。" },
+        { icon:"🤩", kind:"cute", label:"名刺ですか？身に余る光栄です！ではメンバーの研修費と備品予算も…！", mood:10, raise:0.8, react:"感謝に応えるのが名刺と研修費か…よし、予算を一行足してやろう。" },
+        { icon:"💼", kind:"bluff", label:"チーム長の話はありがたいですが…競合がチーム長で来いとすでに連絡をくれまして", mood:-11, raise:5.0, react:"競合がチーム長で？…は、引く手があるから踏ん張れるんだな。お前の勝ちだ、これ。" },
+        { icon:"🙅", kind:"quip", label:"チーム長の肩書きは辞退します。責任は負うので、その分だけ現金で上乗せしてください", mood:0, raise:2.0, react:"肩書きは辞退だと…最近は名刺が金より偉いのか。よし、現金でやろう。" }
+      ] },
+    { theme:"❄️ 据え置きの圧", prompt:"正直に言う。今年は商売が全然よくなくてな…みんなで一回我慢するしかないと思うんだ。じゃないと年収据え置きだ？俺も言いたくないんだよ。",
+      choices:[
+        { icon:"🤲", kind:"data", label:"厳しいのは分かります。じゃあちょうど物価上昇率の3％だけ合わせてください。それなら誰も傷つかないですよ", mood:5, raise:2.0, react:"物価上昇率か…反論しにくい数字を出してきたな。正当だから断れない。" },
+        { icon:"😤", kind:"cider", label:"会社が大変なのは分かりますが、私の家賃は社長の会社事情と無関係に出ていきます", mood:-14, raise:5.0, react:"…ぐさっと来たな。痛烈な面と向かっての一撃だ。" },
+        { icon:"🚪", kind:"bluff", label:"据え置きなら今夜、私が転職サイトを開きますよ。それだと社長ももっと大変ですよね", mood:-16, raise:6.0, react:"…それは地味に痛いな。据え置くには惜しいし、上げるには腹が立つし。" },
+        { icon:"😇", kind:"cute", label:"社長、お疲れに見えますね…大丈夫ですか？私はゆっくりでもいいですよ", mood:12, raise:0.3, react:"…お前が俺を心配するのか？は、自分の年収は気にしなくていいのか？ありがたいけどな。" },
+        { icon:"🎯", kind:"quip", label:"据え置きの代わりに『来年倍返しする』って約束、今回はメールじゃなく書面でください", mood:1, raise:2.0, react:"…書面で？前回のメールの話がこうして戻ってくるとはな。よし、文書で残そう。" }
+      ] },
+    { theme:"✍️ 最終サイン直前", prompt:"よし、ラストだ。ハンコは持ったから、あとはペンを持つだけだ。最終的にいくらと言うんだ？",
+      choices:[
+        { icon:"👑", kind:"cider", label:"今まで話したことを、うやむやにせず12％でハンコ押しましょう！", mood:-11, raise:5.0, react:"…よし、それならお互いWin-Winだ。今日は一発冒険してみるか。" },
+        { icon:"☕", kind:"cute", label:"適当にください、コーヒー一杯分くらいでいいですよ", mood:12, raise:0.4, react:"ハハ、それくらいでいいのか。素直でいいな。" },
+        { icon:"✍️", kind:"data", label:"ペンを取る前に一行だけ足させてください。来年の昇給率まで表に入れてください", mood:0, raise:2.0, react:"来年の分まで表で？…抜け目なく取っていくな。よし、一行入れよう。" },
+        { icon:"💰", kind:"quip", label:"社長、今日いちばん高い一言を言います。私の値段、15％にしましょう", mood:-16, raise:6.5, react:"15％？！…これが大当たりなのか据え置きなのか。よし、俺のプライドまで交渉材料か。" },
+        { icon:"⏳", kind:"bluff", label:"あ、忘れてました — 競合のオファー、有効期限が今日までなんです", mood:-13, raise:5.0, react:"期限が今日まで？…は、交渉の席で時計を出すとはな。よし、10％でハンコ押そう。" }
+      ] },
   ],
 
   s3Tag:"STEP 3 · 最終明細",
@@ -979,8 +1208,12 @@ ja: {
   gradeKicker:"最終グレード",
   grades:{
     god:{ emoji:"👑", name:"交渉の神", tag:"社長もサムズアップ！この調子なら次の転職も怖くない。" },
+    jump:{ emoji:"🚀", name:"昇進＋年収ジャンプ", tag:"成果も認められ、年収もジャンプ！肩で風を切っていい。" },
     pro:{ emoji:"💼", name:"熟練プロ", tag:"ぶれない交渉、昇給もちゃんと確保。" },
+    steady:{ emoji:"🛡️", name:"無難なディフェンス", tag:"大当たりではないけど据え置きは回避。自分の分は取った。" },
+    coffee:{ emoji:"☕", name:"コーヒークーポンEND", tag:"丁寧に交渉したのに…手に入ったのはコーヒー一杯分だけ。" },
     chick:{ emoji:"🐣", name:"小心サラリーマン", tag:"声が小さかっただけ。次はもっと大きく要求していい。" },
+    quit:{ emoji:"🧳", name:"退職へ一直線", tag:"10ラウンドは乗り切ったが関係は終わった…履歴書を更新しろ。" },
     ice:{ emoji:"❄️", name:"涙の据え置き", tag:"社長の心は凍りついた…年収はそのまま。" }
   },
   sharedBanner:"🔗 共有された明細書を表示しています",
@@ -992,8 +1225,8 @@ ja: {
   rRatio:"最低賃金比",
   rRisk:"退職リスク",
   rRounds:"交渉ラウンド",
-  rRoundsDone:"{n}/5 ラウンド完走",
-  rRoundsFreeze:"{n}/5 ラウンドで決裂",
+  rRoundsDone:"{n}/10 ラウンド完走",
+  rRoundsFreeze:"{n}/10 ラウンドで決裂",
   rTotal:"最終年収",
   rRaise:"昇給率",
   rcptSub:"2026年韓国最低賃金 {wage} 基準 · 残業代別 · お遊びシミュレーター",
@@ -1019,17 +1252,17 @@ ja: {
   cardRatio:"最低賃金比",
   cardRisk:"退職リスク",
   cardRounds:"交渉ラウンド",
-  cardRoundDone:"{n}/5 完走",
-  cardRoundFreeze:"{n}/5 で決裂",
+  cardRoundDone:"{n}/10 完走",
+  cardRoundFreeze:"{n}/10 で決裂",
   cardFooter:"お遊びシミュレーター · 2026年韓国最低賃金10,320ウォン基準"
 },
 
 zh: {
   htmlLang:"zh-Hant",
   docTitle:"🤝 真實時薪判讀 & 薪資談判模擬器",
-  docDesc:"用年薪、加班與通勤算出你的真實體感時薪與離職風險，再跟老闆進行 5 回合薪資談判，還能下載明細卡片 PNG！",
+  docDesc:"用年薪、加班與通勤算出你的真實體感時薪與離職風險，再跟老闆進行 10 回合薪資談判，還能下載明細卡片 PNG！",
   ogTitle:"🤝 真實時薪判讀 & 薪資談判模擬器",
-  ogDesc:"名目時薪 vs 體感時薪一針見血診斷 → 跟老闆 5 回合薪資談判 → 明細 PNG！",
+  ogDesc:"名目時薪 vs 體感時薪一針見血診斷 → 跟老闆 10 回合薪資談判 → 明細 PNG！",
   brand:"真實時薪判讀",
 
   s1Tag:"STEP 1 · 真實時薪判讀",
@@ -1055,18 +1288,27 @@ zh: {
   ratioNominalNote:"名目時薪為 {x} 倍",
   riskLabel:"離職風險",
   riskHoursNote:"每年 {h} · 每週 {w} 工作中",
-  punchLow:"工作生活平衡富翁！這程度該感謝公司了…",
-  punch2039:"還行，只要少加班就舒服了…",
-  punch4059:"錢包還過得去，靈魂已經赤字…",
-  punch6079:"身體是公司的，薪水只在最低工資邊緣試探…",
-  punch80:"這種時薪，與其等加班費，不如遞辭呈…",
-  punchBelow:"🚨 低於最低工資！這已經不是上班，是做功德…",
+  riskLevels:["天堂", "輕鬆", "還不錯", "有點…", "不爽", "危險", "不安", "嚴重", "岌岌可危", "準備離職"],
+  punchLines:[
+    ["這家公司是公司還是天堂？我也想去投履歷了。", "這不是上班，是領錢做興趣吧。", "這不是離職風險，是『絕對不走指數』。", "好成這樣，你要是提離職，他們大概會求你留下。"],
+    ["還不錯啊，這已經到『想推薦朋友去』的等級了。", "多了一點餘裕。只是確認一下，咖啡錢有沒有比你的時薪還貴？", "工作生活平衡合格。升遷是另一回事，至少身體還完好。", "這種程度還想離職，那不是公司的問題，是性格的問題。"],
+    ["普通的上班族。離職念頭只在週日晚上冒出來。", "還行。但『現在這樣就好』這句話，可是陷阱。", "你不是在硬撐，只是還覺得不值得走。撐著點。", "看到公司會『嗯…』一聲的程度。其實不算差。"],
+    ["你的靈魂已經比薪水先想打卡下班了。", "履歷分頁開始在眼前晃了。目前還只是看看。", "你留下來不是因為滿足，是因為還過得去。", "加班那晚搜尋『轉職』，發薪日搜尋『再忍忍』。"],
+    ["錢包還過得去，靈魂已經赤字…", "該把自己的福利自己顧了。至少先準時下班。", "痛的已經不是腰，是時薪。", "開始比以前更常想『下一步要做什麼？』的程度。", "危險區：你的時薪比午餐錢還令人鼻酸。"],
+    ["離職已經變成酒桌上的下酒菜，而且你有一半是認真的。", "身體是公司的，薪水只在最低工資邊緣試探…", "求職 App 的推播，近來意外地讓人感到溫暖。", "你已經不是在硬撐，而是開始按計算機的境界。", "離職風險過半。好歹也先建好一份履歷檔案吧。"],
+    ["這種時薪，與其等加班費，不如遞辭呈…", "每個週一早上都在想『早知道就不要來』的階段。", "現在每次看到公司，眼神都在找『下一個』。", "轉職網站的書籤，你我都知道早就存好了。", "身體最近一直小聲說：『都沒有更好的地方嗎？』"],
+    ["離職已經不是煩惱，而是時間的問題了。", "到這地步還留著，其實比較讓人驚訝。", "面試的西裝拿出來了，卻不敢關上衣櫥門的時候。", "發薪日不再是『謝謝』，而是『就這樣？』的階段。", "同事問你『你還在喔？』，你一時間答不出來的時期。"],
+    ["到這裡，離職已經不是計畫，而是行程表。", "辭呈應該三分鐘就寫得完。", "比起薪資單，更期待轉職合約書的狀態。", "公司很難？留在這裡更難。", "夠了。錢包和心，早就一起打卡下班了。"],
+    ["🚨 這不是上班，是在撐。辭呈放口袋裡隨時帶著吧。", "🔥 連最低工資都覺得委屈的時薪。今天去面試也不可惜。", "🚨 危險！這裡已經不是公司，是逃脫等候室。", "到這種程度，這不該叫薪水，該叫慰問金吧。", "🚨 別只報平安了，今晚就把履歷傳上求職網站。"]
+  ],
+  rerollBtn:"🎲 換一句",
+  punchLv:"Lv.{lv} · {name}",
   ctaStart:"🤝 帶著這個時薪走進老闆辦公室（開始談判）",
   s1Foot:"※ 純屬娛樂診斷。真正的談判，一半靠成果、一半靠時機！",
 
   s2Tag:"STEP 2 · 薪資談判",
-  s2Title:"老闆辦公室，5 回合對決",
-  roundBadge:"第 {n} / 5 回合",
+  s2Title:"老闆辦公室，10 回合對決",
+  roundBadge:"第 {n} / 10 回合",
   raiseLbl:"目前加薪幅度",
   moodLbl:"老闆心情",
   moodHigh:"😊 愉快",
@@ -1077,7 +1319,7 @@ zh: {
   zoneMid:"😐 微妙",
   zoneHigh:"😊 愉快",
   bossName:"老闆",
-  s2Hint:"每回合從三種說法中選一種。老闆心情歸零，立刻凍結薪資！",
+  s2Hint:"每回合從五種說法中選一種。老闆心情歸零，立刻凍結薪資！",
   nextRound:"下一回合 ▶",
   finalBtn:"📄 領取最終明細",
   freezeBtn:"❄️ 查看凍結通知書",
@@ -1086,36 +1328,86 @@ zh: {
   deltaRaise:"加薪 +{x}%p",
   deltaFreeze:"薪資凍結",
   rounds:[
-    { prompt:"好，今年也辛苦了。說要來聊年薪是吧？想從哪裡開始談？",
+    { theme:"☕ 破冰 & 咖啡", prompt:"來，喝杯咖啡再開始。今年也辛苦了。你來說年薪的事是吧？想從哪裡談起？",
       choices:[
-        { icon:"📊", label:"用數據說話 — 「我貢獻了 18% 營收，完成了 3 個專案」", mood:5, raise:3.0, react:"嗯，用數字說話就是順耳。所以你想要多少？" },
-        { icon:"🙇", label:"謙虛等安排 — 「老闆怎麼決定，我都照辦」", mood:3, raise:1.0, react:"我會替你好好安排的。公司難處你也知道吧？" },
-        { icon:"🔥", label:"直球開嗆 — 「我現在的時薪，跟最低工資差不多欸」", mood:-18, raise:4.5, react:"什麼？我們給得那麼少？…等一下，這就有點尷尬了。" }
+        { icon:"📊", kind:"data", label:"我把去年的成果表整理好了——先看數字吧", mood:4, raise:2.0, react:"喔，準備得滿齊的嘛。趁咖啡還沒涼，講正題吧。" },
+        { icon:"⚔️", kind:"cider", label:"你在喝咖啡的時候，我在工作。直接進正題吧", mood:-14, raise:5.0, react:"…一開口就拔刀啊。咖啡突然變苦了。" },
+        { icon:"🍬", kind:"cute", label:"老闆的咖啡喝得濃，我的年薪卻很淡耶。可以稍微濃一點嗎～", mood:12, raise:0.4, react:"哈哈，用咖啡拐著彎講年薪，還真有你的。心情不錯啦。" },
+        { icon:"🎣", kind:"bluff", label:"其實昨天別家公司聯絡我了，想在那之前先跟您談談", mood:-10, raise:4.0, react:"哦？一開口就亮 offer 牌？最近怎麼大家都這樣來。" },
+        { icon:"🧠", kind:"quip", label:"老闆，您剛喝了一杯咖啡對吧？以我的時薪，那杯等於三杯了", mood:-5, raise:2.5, react:"…用三杯咖啡來算，突然覺得咖啡好貴。唉。" }
       ] },
-    { prompt:"好，說正經的。你比別人多做了什麼？",
+    { theme:"📈 今年的成果", prompt:"好，那你今年到底哪裡做得好？說來聽聽。",
       choices:[
-        { icon:"📈", label:"用數字施壓 — 「負責範圍變兩倍，加班也變兩倍」", mood:3, raise:4.0, react:"確實工作量多了不少。…這點我承認。" },
-        { icon:"🧾", label:"體感時薪直擊 — 「算上加班，我的體感時薪只有 {eff}」", mood:-12, raise:5.0, react:"呃…這樣一算，好像還真的有點過分。" },
-        { icon:"😅", label:"幽默化解 — 「托老闆的福，我跟加班變成好朋友了，哈哈」", mood:10, raise:1.5, react:"哈哈，幽默不錯…但可以回到年薪的話題嗎？" }
+        { icon:"📈", kind:"data", label:"貢獻 18% 營收，季度目標連續三季達標", mood:4, raise:2.5, react:"嗯，用數字說話就是順耳。…所以你想要多少？" },
+        { icon:"🗡️", kind:"cider", label:"這份工作沒我，半年內就會東倒西歪。要不要試試沒我的日子？", mood:-18, raise:6.5, react:"…明目張膽拿翹當人質談判？膽量是不錯，但我笑不出來。" },
+        { icon:"😅", kind:"cute", label:"托老闆的福，我跟加班變成好朋友了，哈哈。誇我一句我大概就有力氣了", mood:12, raise:0.4, react:"哈哈，幽默是不錯…那成果呢？誇獎晚點再說。" },
+        { icon:"🧾", kind:"quip", label:"我的體感時薪是 {eff}。請用這個數字跟我今年的成果交換吧", mood:-10, raise:3.5, react:"呃…這樣算起來確實有點難看。我拿計算機按按看。" },
+        { icon:"💪", kind:"safe", label:"我默默做出了成績，用結果說話應該比用嘴強", mood:6, raise:1.6, react:"不用你說我也知道。…不過公司這種地方，嘴上也要講講才夠味啊。" }
       ] },
-    { prompt:"聽說別的公司也在找你。那邊開多少？",
+    { theme:"🌙 加班・週末出勤", prompt:"我們公司加班是有點多…這點還行吧？週末也是有來。還有什麼想要的？",
       choices:[
-        { icon:"🎣", label:"不經意透露他家 offer — 「A 公司說可以多給 15%」", mood:-14, raise:5.5, react:"你有 offer？…嗯，這就讓人有點在意了。" },
-        { icon:"🤝", label:"描繪公司未來 — 「公司若成長，我也想跟著一起壯大」", mood:8, raise:2.5, react:"好，有這份心，我不能不表示點什麼。" },
-        { icon:"📊", label:"拿出市場行情 — 「同職位的業界平均比我們高 12%」", mood:0, raise:4.0, react:"市場行情已經到那了？…差距還真不小。" }
+        { icon:"🌙", kind:"data", label:"光是今年，我就週末來加班 22 次了。這個看一下數字", mood:-5, raise:3.0, react:"22 次？…有點多耶。聽完都開始愧疚了。" },
+        { icon:"💣", kind:"cider", label:"加班費會依法給付對吧？我算過了，是 340 萬韓元", mood:-18, raise:6.5, react:"…啊，那個。公司規定上不太容易。你臉上都寫出來了啦。" },
+        { icon:"🏖️", kind:"safe", label:"拿年薪換一個不加班的文化，可以嗎？", mood:8, raise:1.6, react:"喔，居然這麼客氣？條件是不錯啦…不過錢不會捨不得嗎？" },
+        { icon:"🐶", kind:"cute", label:"老闆，加班和週末我都沒關係…但身體先撐不住了。給句溫暖的話也好嘛", mood:12, raise:0.4, react:"…一句話？這樣就可以了？真乖。要不要送你咖啡券？" },
+        { icon:"🛌", kind:"quip", label:"週末好好休息，週一的我才會表現好。休息也是一種生產力", mood:2, raise:2.0, react:"會休息才會工作…是沒錯啦，但聽起來像『只做那麼多』耶。" }
       ] },
-    { prompt:"我們公司加班是多了點…這還行吧？還有什麼想爭取的？",
+    { theme:"📊 同業行情", prompt:"市場的事我愛聽。現在做這種工作，業界都給多少？",
       choices:[
-        { icon:"🏖️", label:"工作生活平衡交換 — 「不加薪沒關係，只要承諾不加班的文化」", mood:6, raise:3.0, react:"喔，竟然這麼客氣？條件不錯，不過嘛…" },
-        { icon:"💪", label:"展現忠誠 — 「只要跟著公司，加班這點小事不算什麼」", mood:4, raise:1.0, react:"果然是我們公司的人。很窩心。" },
-        { icon:"💣", label:"加班費炸彈 — 「加班費會依法給付對吧？」", mood:-18, raise:6.5, react:"…啊，那個。公司規定上不太容易。你臉上都寫出來了啦。" }
+        { icon:"📊", kind:"data", label:"比同職位的業界平均低 12%。我整理了表格", mood:2, raise:2.5, react:"市場已經到那了？…還做了表格。差距還真不小。" },
+        { icon:"🧨", kind:"cider", label:"請比照業界平均。不然我就去下一家公司讓它比照", mood:-16, raise:6.0, react:"…介於威脅和請求之間啊。『下一家公司』這種話別在我面前講。" },
+        { icon:"🍭", kind:"cute", label:"平均太有壓力了，就照『我這個年紀的平均』給我就好～", mood:11, raise:0.4, react:"年紀平均？這公式哪來的？哈，是有點可愛啦。" },
+        { icon:"🃏", kind:"bluff", label:"最近獵頭三天兩頭打給我。我的檔案，之前是放上去過啦", mood:-12, raise:5.0, react:"獵頭？…他們本來就誰都打。不過一直打來，你的心會動搖嗎？" },
+        { icon:"🤖", kind:"quip", label:"業界平均高 12%，那老闆的公司…可能會因為『給得少』出名喔", mood:-9, raise:3.0, react:"…這話別說。說出口的瞬間，我的自尊就先掉漆了。" }
       ] },
-    { prompt:"好，最後了。我該開多少？你的最終要求是什麼？",
+    { theme:"🎣 假 offer 虛張聲勢", prompt:"別家給多少？A 公司有聯絡你？真的假的？",
       choices:[
-        { icon:"👑", label:"理直氣壯 — 「具體一點，加 12%，就這樣定吧！」", mood:-10, raise:5.0, react:"…好，這樣就算雙贏。今天我來冒個險。" },
-        { icon:"🍀", label:"交給老闆良心 — 「就憑老闆的良心吧」", mood:8, raise:2.0, react:"那就看看我的良心值多少，嘿嘿。" },
-        { icon:"☕", label:"笑著收尾 — 「隨便給點，夠我買杯咖啡就好」", mood:12, raise:1.0, react:"哈哈，那點就夠了？真乖。" }
-      ] }
+        { icon:"📄", kind:"bluff", label:"A 公司說可以多給 15%。offer 信我也收到了", mood:-13, raise:5.5, react:"有 offer？…嗯，連信都有？那就有點在意了。" },
+        { icon:"🤝", kind:"data", label:"沒有 offer 也沒關係。只要比照市價，我就留在這裡", mood:4, raise:2.0, react:"沒有 offer 只比市價？…那也滿有壓力的。你在賭嗎還是怎樣？" },
+        { icon:"🙈", kind:"cute", label:"其實我履歷還沒放上去…就只是喜歡公司而已，嘿嘿", mood:12, raise:0.4, react:"還沒放？哈哈，真乖。…但這句最扎心。" },
+        { icon:"📲", kind:"cider", label:"我現在就可以在這位子上打給 A 公司。這代表我的薪水有多便宜", mood:-18, raise:6.5, react:"現在就打？…哈，威脅還這麼有氣勢，那我也只好裝輸了。" },
+        { icon:"🎭", kind:"quip", label:"如果是虛張聲勢，您會怎樣？…開玩笑的，如果是真的就是 20%", mood:-7, raise:2.8, react:"虛張還是真的…猜不透才更可怕。20% 就有點難了。" }
+      ] },
+    { theme:"👨‍👩‍👧 一家人陷阱", prompt:"想想我們公司也不是普通公司吧？大家像一家人一樣，家人之間談年薪多見外啊？",
+      choices:[
+        { icon:"💛", kind:"data", label:"既然是家人，就更該捨得，別讓我難過。只要加 10%，就真的像一家人了", mood:3, raise:2.5, react:"呃…拿邏輯回擊『家人』這一招。數字突然變得很清楚。" },
+        { icon:"🫂", kind:"cute", label:"反正是家人，今年我就多擔待一點…不過飯要吃好一點的", mood:12, raise:0.3, react:"果然是我們公司的人。謝謝，也對不起你。飯吃韓牛吧。" },
+        { icon:"🧐", kind:"cider", label:"家人不是該能看公司帳本嗎？今年營收多少啊？", mood:-15, raise:5.5, react:"帳本？…說是家人，結果變成稽核小組了。會計小姐，妳先別走。" },
+        { icon:"🍲", kind:"quip", label:"一家人嘛，晚餐當然吃公司的。先從聚餐費調起吧", mood:6, raise:1.2, react:"哈哈，聚餐費？那算家庭零用錢好了。唉唷。" },
+        { icon:"🧨", kind:"bluff", label:"一家人嘛，我要是走了您一定很難過…請用年薪把那份難過堵起來吧", mood:-12, raise:5.0, react:"…要走？對家人這樣威脅？真的走了我可是會難過的。" }
+      ] },
+    { theme:"📈 股票選擇權的歪腦筋", prompt:"現金之外我們不是有股票選擇權嗎？上市就發大財了…你拿那個，現金調薪先忍一下怎麼樣？",
+      choices:[
+        { icon:"📉", kind:"data", label:"我算過去年的選擇權履約價，比現金差 38%", mood:-5, raise:2.5, react:"你居然算過？…38%？這個數字有點痛。" },
+        { icon:"💸", kind:"cider", label:"股票選擇權是紙做的麵包，現金才是真的麵包。請給我現金", mood:-13, raise:5.5, react:"…紙做的麵包？是沒錯，但用詞怎麼這麼有攻擊性。" },
+        { icon:"🎁", kind:"cute", label:"股票選擇權好啊！我會期待發大財的…現金就小幅度加一點就好，可以嗎？", mood:11, raise:0.4, react:"只是期待啊？…期待不用錢是還不錯。哈，小幅度是吧。" },
+        { icon:"🏥", kind:"safe", label:"現金不用，換成年假多 5 天和居家上班", mood:7, raise:1.6, react:"年假加居家？…對公司來說反而比較省。好，就這麼辦。" },
+        { icon:"🥠", kind:"quip", label:"您說上市會發大財嘛？那筆大財，先存一點到我的年薪裡吧", mood:-4, raise:2.4, react:"先存？…會計聽了都要笑了。好，加一點意思一下。" }
+      ] },
+    { theme:"🪪 職稱交易", prompt:"今年想給你掛個組長頭銜。責任會重一點…不過年薪先維持原樣怎麼樣？名片可是挺好看的。",
+      choices:[
+        { icon:"📋", kind:"data", label:"要當組長，先把職務說明書和權限範圍用簽名定清楚吧。只加責任可是陷阱", mood:4, raise:2.0, react:"用簽名定責任範圍？…滿有本事的嘛。被管著的感覺有點不習慣。" },
+        { icon:"🎖️", kind:"cider", label:"只給頭銜不給錢？那不是升遷，是『過勞特別禮物』耶", mood:-11, raise:4.5, react:"…過勞特別禮物。又好笑又心酸，因為還真沒錯。" },
+        { icon:"🤩", kind:"cute", label:"名片嗎？萬分感謝！那組員的培訓費和文具預算也…！", mood:10, raise:0.8, react:"用名片和培訓費來回應這份心意啊…好，幫你加一行預算。" },
+        { icon:"💼", kind:"bluff", label:"組長的提議很感謝啦…不過競爭公司已經找我談組長職位了", mood:-11, raise:5.0, react:"競爭公司挖你當組長？…哈，原來是有地方招手才這麼硬。這局你贏了。" },
+        { icon:"🙅", kind:"quip", label:"組長頭銜我辭謝。責任我來扛，就請把那部分用現金補給我", mood:0, raise:2.0, react:"辭謝頭銜？…看來現在名片比錢還不值錢。好，就用現金。" }
+      ] },
+    { theme:"❄️ 凍結壓力", prompt:"老實說吧。今年生意真的很差…大家好像得一起忍一忍了。不然年薪就凍結喔？我也不想講這種話。",
+      choices:[
+        { icon:"🤲", kind:"data", label:"我知道公司辛苦。那就照物價上漲率 3% 調就好。這樣誰都不會受傷嘛", mood:5, raise:2.0, react:"物價上漲率…拿了一個我沒辦法反駁的數字。太正當了，拒絕不了。" },
+        { icon:"😤", kind:"cider", label:"公司辛苦我知道，但我的房租可不管老闆的公司好不好過，照樣要繳", mood:-14, raise:5.0, react:"…講到痛處了。當面被狠狠一針戳醒。" },
+        { icon:"🚪", kind:"bluff", label:"凍結的話，我今晚就開求職網站。到時候老闆會更難過喔", mood:-16, raise:6.0, react:"…這句莫名很痛。凍結捨不得，調薪又心裡不甘。" },
+        { icon:"😇", kind:"cute", label:"老闆看起來好累…還好嗎？我可以慢慢來沒關係", mood:12, raise:0.3, react:"…你在擔心我？哈，自己的年薪不用顧了嗎？是滿感謝的啦。" },
+        { icon:"🎯", kind:"quip", label:"凍結可以，但『明年加倍奉還』這個承諾，這次不要用訊息，請用文件寫下來", mood:1, raise:2.0, react:"…文件？上次的訊息這樣繞回來了。好，就白紙黑字。" }
+      ] },
+    { theme:"✍️ 簽字前最後一刻", prompt:"好，最後了。印章拿好了，只差拿筆簽名。你最終要喊多少？",
+      choices:[
+        { icon:"👑", kind:"cider", label:"前面談好的別讓它流掉，就用 12% 蓋章吧！", mood:-11, raise:5.0, react:"…好，這樣也算雙贏。今天就讓我冒一次險。" },
+        { icon:"☕", kind:"cute", label:"差不多就好，夠我買一杯咖啡的就好", mood:12, raise:0.4, react:"哈哈，那樣就夠了？真乖。" },
+        { icon:"✍️", kind:"data", label:"拿筆之前再加一行：明年的調薪幅度也幫我列進表裡", mood:0, raise:2.0, react:"連明年的也要列表？…真會精打細算。好，加一行。" },
+        { icon:"💰", kind:"quip", label:"老闆，今天說一句最貴的話：我的身價，算 15% 吧", mood:-16, raise:6.5, react:"15%？！…這算發大財還是被凍結啊。好，連我的自尊都拿來談了。" },
+        { icon:"⏳", kind:"bluff", label:"喔，差點忘了——競爭公司的 offer 今天到期", mood:-13, raise:5.0, react:"今天到期？…哈，在談判桌上直接掏手錶出來耶。好，10% 蓋章吧。" }
+      ] },
   ],
 
   s3Tag:"STEP 3 · 最終明細",
@@ -1123,8 +1415,12 @@ zh: {
   gradeKicker:"最終評價",
   grades:{
     god:{ emoji:"👑", name:"談判之神", tag:"老闆也豎起大拇指！照這樣下去換工作也不怕。" },
+    jump:{ emoji:"🚀", name:"升遷 + 年薪跳躍", tag:"成果被看見，年薪也跟著跳！走路都有風了。" },
     pro:{ emoji:"💼", name:"老練高手", tag:"沉著老練，加薪也確實到手了。" },
+    steady:{ emoji:"🛡️", name:"穩穩防守", tag:"不是大獎，但也沒被凍結。該拿的拿到了。" },
+    coffee:{ emoji:"☕", name:"咖啡券結局", tag:"認真談了老半天…結果只換到一杯咖啡。" },
     chick:{ emoji:"🐣", name:"膽小上班族", tag:"只是聲音小了點，下次可以大聲一點。" },
+    quit:{ emoji:"🧳", name:"該走了", tag:"十回合撐完了，關係也結束了…快去更新履歷。" },
     ice:{ emoji:"❄️", name:"含淚凍結", tag:"老闆的心結冰了…年薪原地踏步。" }
   },
   sharedBanner:"🔗 你正在查看分享的明細書",
@@ -1136,8 +1432,8 @@ zh: {
   rRatio:"相對最低工資",
   rRisk:"離職風險",
   rRounds:"談判回合",
-  rRoundsDone:"完成 {n}/5 回合",
-  rRoundsFreeze:"第 {n}/5 回合提前破裂",
+  rRoundsDone:"完成 {n}/10 回合",
+  rRoundsFreeze:"第 {n}/10 回合提前破裂",
   rTotal:"最終年薪",
   rRaise:"加薪幅度",
   rcptSub:"依 2026 年韓國最低工資 {wage} 計算 · 不含加班費 · 純屬娛樂",
@@ -1163,8 +1459,8 @@ zh: {
   cardRatio:"相對最低工資",
   cardRisk:"離職風險",
   cardRounds:"談判回合",
-  cardRoundDone:"完成 {n}/5",
-  cardRoundFreeze:"第 {n}/5 回合破裂",
+  cardRoundDone:"完成 {n}/10",
+  cardRoundFreeze:"第 {n}/10 回合破裂",
   cardFooter:"純屬娛樂 · 依 2026 年韓國最低工資 10,320 韓元計算"
 }
 };
@@ -1182,6 +1478,8 @@ var state = {
   salaryMan: 4000,
   ot: 10,
   commute: 60,
+  punchBand: -1,
+  punchIdx: 0,
   shared: false,
   neg: null,
   result: null,
@@ -1251,10 +1549,20 @@ function annualHours(ot, cm){ return (40 + ot + (cm * 5 / 60)) * 52; }
 function weeklyHours(ot, cm){ return 40 + ot + (cm * 5 / 60); }
 
 function calcRisk(salary, ot, cm){
-  var effH = salary / annualHours(ot, cm);
-  var ratio = effH / MIN_WAGE;
-  var r = 14 + ot * 2.2 + (cm / 10) * 1.0 + Math.max(0, 1.75 - ratio) * 32 + (ratio < 1 ? 20 : 0);
-  return clamp(Math.round(r), 2, 99);
+  var ah = annualHours(ot, cm);
+  var nom = salary / 2080;
+  var eff = salary / ah;
+  var ratio = eff / MIN_WAGE;
+  // 1) 체감 시급(최저시급 대비 배수) — 연속 로지스틱 곡선 (낮을수록 위험)
+  var x = 4.1 * (Math.log(ratio) - 0.157);
+  var wagePart = x > 40 ? 0 : 100 / (1 + Math.exp(x));
+  // 2) 주간 야근(시간당) · 왕복 출퇴근(30분당) 부하
+  var loadPart = ot * 0.9 + (cm / 30) * 1.6;
+  // 3) 명목 대비 체감 시급이 깎인 비율(배신감)
+  var gapPart = Math.max(0, (nom - eff) / nom) * 18;
+  // 4) 체감 시급이 최저시급 미만이면 추가
+  var belowPart = ratio < 1 ? 8 : 0;
+  return clamp(Math.round(wagePart + loadPart + gapPart + belowPart), 3, 99);
 }
 
 function getDiag(){
@@ -1269,13 +1577,45 @@ function getDiag(){
   return { salary: salary, ah: ah, weekly: weeklyHours(ot, cm), nominal: nominal, eff: eff, ratio: ratio, nomRatio: nomRatio, risk: risk, below: eff < MIN_WAGE };
 }
 
-function pickPunch(d){
-  if (d.below) return L.punchBelow;
-  if (d.risk >= 80) return L.punch80;
-  if (d.risk >= 60) return L.punch6079;
-  if (d.risk >= 40) return L.punch4059;
-  if (d.risk >= 20) return L.punch2039;
-  return L.punchLow;
+var GRADE_STYLE = {
+  god:    { rgb: "247,201,72",  text: "#f7c948" },
+  jump:   { rgb: "62,230,168",  text: "#7ff2c4" },
+  pro:    { rgb: "247,201,72",  text: "#f7c948" },
+  steady: { rgb: "94,214,190",  text: "#8fe9d6" },
+  coffee: { rgb: "214,158,88",  text: "#e7b070" },
+  chick:  { rgb: "157,140,255", text: "#c8bdff" },
+  quit:   { rgb: "255,107,122", text: "#ff9aa4" },
+  ice:    { rgb: "98,182,255",  text: "#9fd2ff" }
+};
+
+function riskBand(risk){ return clamp(Math.floor(risk / 10), 0, 9); }
+
+function rollPunch(band, avoidPrev){
+  var lines = (L.punchLines && L.punchLines[band]) || L.punchLines[0];
+  var n = lines.length;
+  var idx = Math.floor(Math.random() * n);
+  if (avoidPrev && n > 1 && idx === state.punchIdx){ idx = (idx + 1 + Math.floor(Math.random() * (n - 1))) % n; }
+  state.punchBand = band;
+  state.punchIdx = idx;
+}
+
+function punchText(d){
+  var band = riskBand(d.risk);
+  if (state.punchBand !== band || state.punchIdx == null || state.punchIdx < 0) rollPunch(band, false);
+  var lines = (L.punchLines && L.punchLines[band]) || L.punchLines[0];
+  return lines[state.punchIdx % lines.length];
+}
+function punchQuote(d){ return "\u201C" + punchText(d) + "\u201D"; }
+
+function gradeFor(frozen, mood, raise){
+  if (frozen) return "ice";
+  if (mood <= 10) return "quit";
+  if (raise >= 37) return "god";
+  if (raise >= 33) return "jump";
+  if (raise >= 28) return "pro";
+  if (raise >= 22) return "steady";
+  if (raise >= 5) return "coffee";
+  return "chick";
 }
 
 function computeResult(){
@@ -1289,7 +1629,8 @@ function computeResult(){
   var ratioBefore = effBefore / MIN_WAGE, ratioAfter = effAfter / MIN_WAGE;
   var riskBefore = calcRisk(salary, state.ot, state.commute);
   var riskAfter = calcRisk(finalSalary, state.ot, state.commute);
-  var grade = n.frozen ? "ice" : (raise >= 20 ? "god" : (raise >= 12 ? "pro" : "chick"));
+  var moodVal = typeof n.mood === "number" ? n.mood : 60;
+  var grade = gradeFor(!!n.frozen, moodVal, raise);
   var roundsPlayed = n.roundsPlayed || (n.round + 1);
   return {
     salary: salary, finalSalary: finalSalary, raise: raise,
@@ -1297,8 +1638,8 @@ function computeResult(){
     effBefore: effBefore, effAfter: effAfter,
     ratioBefore: ratioBefore, ratioAfter: ratioAfter,
     riskBefore: riskBefore, riskAfter: riskAfter,
-    grade: grade, frozen: !!n.frozen,
-    roundsPlayed: clamp(roundsPlayed, 1, 5),
+    grade: grade, frozen: !!n.frozen, mood: moodVal,
+    roundsPlayed: clamp(roundsPlayed, 1, TOTAL_ROUNDS),
     belowBefore: effBefore < MIN_WAGE, belowAfter: effAfter < MIN_WAGE
   };
 }
@@ -1321,11 +1662,13 @@ var nominalVal = $("nominal-val"), effectiveVal = $("effective-val");
 var ratioPill = $("ratio-pill"), ratioNote = $("ratio-note");
 var riskVal = $("risk-val"), riskFill = $("risk-fill");
 var punchLine = $("punch-line"), hoursNote = $("hours-note");
+var punchLv = $("punch-lv"), btnReroll = $("btn-reroll");
 
 var roundPill = $("round-pill"), roundDots = $("round-dots"), raiseVal = $("raise-val");
 var moodFace = $("mood-face"), moodState = $("mood-state"), moodFill = $("mood-fill"), moodPin = $("mood-pin");
 var freezeBanner = $("freeze-banner");
 var bossText = $("boss-text"), deltasEl = $("deltas"), choicesEl = $("choices");
+var bossTheme = $("boss-theme");
 var reactActions = $("react-actions"), btnNext = $("btn-next");
 
 var resFreeze = $("res-freeze"), sharedBanner = $("shared-banner");
@@ -1347,7 +1690,8 @@ var STATIC_TEXT = [
   ["s3-tag","s3Tag"], ["s3-title","s3Title"], ["grade-kicker","gradeKicker"],
   ["preview-lbl","previewLbl"], ["btn-save","btnSave"], ["btn-share","btnShare"],
   ["btn-again","btnAgain"], ["btn-home","btnHome"],
-  ["freeze-banner","freezeBanner"], ["res-freeze","freezeBanner"], ["shared-banner","sharedBanner"]
+  ["freeze-banner","freezeBanner"], ["res-freeze","freezeBanner"], ["shared-banner","sharedBanner"],
+  ["btn-reroll","rerollBtn"]
 ];
 
 /* =====================================================================
@@ -1385,7 +1729,7 @@ function applyLanguage(lang, save){
   syncSalaryUI(false);
   syncOtUI();
   syncCmUI();
-  renderDiag();
+  renderDiag(true);
 
   if (state.screen === "step2" && state.neg) renderStep2();
   if (state.screen === "step3" && state.result) renderResult();
@@ -1448,7 +1792,7 @@ function syncCmUI(){
   }
 }
 
-function renderDiag(){
+function renderDiag(keepPunch){
   var d = getDiag();
   nominalVal.textContent = fmtWon(d.nominal);
   effectiveVal.textContent = fmtWon(d.eff);
@@ -1458,12 +1802,20 @@ function renderDiag(){
     ratioPill.textContent = fill(L.ratioText, { x: d.ratio.toFixed(2), wage: fmtWon(MIN_WAGE) });
   }
   ratioNote.textContent = fill(L.ratioNominalNote, { x: d.nomRatio.toFixed(2) });
+  var band = riskBand(d.risk);
   riskVal.textContent = d.risk + "%";
-  riskVal.classList.toggle("lv-high", d.risk >= 60);
-  riskVal.classList.toggle("lv-low", d.risk < 30);
+  riskVal.classList.toggle("lv-high", band >= 6);
+  riskVal.classList.toggle("lv-low", band <= 2);
   riskFill.style.width = d.risk + "%";
-  riskFill.classList.toggle("lv-low", d.risk < 30);
-  punchLine.textContent = "\u201C" + pickPunch(d) + "\u201D";
+  riskFill.classList.toggle("lv-low", band <= 2);
+  riskFill.classList.toggle("lv-mid", band >= 3 && band <= 5);
+  if (!keepPunch) rollPunch(band, state.punchBand === band);
+  else if (state.punchBand !== band || state.punchIdx == null || state.punchIdx < 0) rollPunch(band, false);
+  punchLine.textContent = "\u201C" + punchText(d) + "\u201D";
+  if (punchLv){
+    punchLv.textContent = fill(L.punchLv, { lv: band + 1, name: L.riskLevels[band] || "" });
+    punchLv.className = "punch-lv " + (band <= 2 ? "low" : (band <= 5 ? "mid" : "high"));
+  }
   hoursNote.textContent = fill(L.riskHoursNote, { h: fmtHours(d.ah), w: fmtHours(d.weekly) });
   diagCard.classList.toggle("is-below", d.below);
 }
@@ -1524,6 +1876,7 @@ function renderStep2(){
   var R = L.rounds[n.round];
   var d = getDiag();
   var effStr = fmtWon(d.eff);
+  if (bossTheme) bossTheme.textContent = R.theme || "";
 
   roundPill.textContent = fill(L.roundBadge, { n: n.round + 1 });
   raiseVal.textContent = fmtRaise(n.raise);
@@ -1531,7 +1884,7 @@ function renderStep2(){
 
   // dots
   var dotsHtml = "";
-  for (var i = 0; i < 5; i++){
+  for (var i = 0; i < TOTAL_ROUNDS; i++){
     var cls = "dot";
     if (i < n.round) cls += " done";
     else if (i === n.round){
@@ -1589,7 +1942,7 @@ function renderStep2(){
     choicesEl.innerHTML = "";
     reactActions.className = "react-actions show";
     if (n.frozen) btnNext.textContent = L.freezeBtn;
-    else if (n.round >= 4) btnNext.textContent = L.finalBtn;
+    else if (n.round >= TOTAL_ROUNDS - 1) btnNext.textContent = L.finalBtn;
     else btnNext.textContent = L.nextRound;
   }
 }
@@ -1612,7 +1965,7 @@ function chooseTactic(idx){
 
 function nextRound(){
   var n = state.neg; if (!n) return;
-  if (n.frozen || n.round >= 4){ showResult(); return; }
+  if (n.frozen || n.round >= TOTAL_ROUNDS - 1){ showResult(); return; }
   n.round += 1; n.phase = "choice"; n.chosen = -1;
   renderStep2();
   screens.step2.scrollTop = 0;
@@ -1801,7 +2154,8 @@ function buildCardCanvas(){
   // grade panel
   var gpY = Math.max(292, headerBottom + 36), gpH = 252;
   var gc = L.grades[res.grade];
-  var gpCol = res.grade === "ice" ? "98,182,255" : (res.grade === "chick" ? "157,140,255" : "247,201,72");
+  var gStyle = GRADE_STYLE[res.grade] || GRADE_STYLE.pro;
+  var gpCol = gStyle.rgb;
   c.fillStyle = "rgba(" + gpCol + ",.13)"; rrect(c, 70, gpY, 940, gpH, 38); c.fill();
   c.strokeStyle = "rgba(" + gpCol + ",.55)"; c.lineWidth = 2.5; rrect(c, 70, gpY, 940, gpH, 38); c.stroke();
   c.textAlign = "center";
@@ -1811,7 +2165,7 @@ function buildCardCanvas(){
   c.font = "56px \"Apple Color Emoji\",\"Segoe UI Emoji\",\"Noto Color Emoji\",sans-serif";
   c.fillText(gc.emoji, W / 2, gpY + 80);
   fitFont(c, gc.name, 820, tFont, 56, 30);
-  c.fillStyle = res.grade === "ice" ? "#9fd2ff" : (res.grade === "chick" ? "#c8bdff" : "#f7c948");
+  c.fillStyle = gStyle.text;
   c.fillText(gc.name, W / 2, gpY + 180);
   fitFont(c, gc.tag, 860, function(px){ return bFont(700, px); }, 27, 16);
   c.fillStyle = "#cbd5e1";
@@ -1883,7 +2237,7 @@ function buildCardCanvas(){
   c.strokeStyle = "rgba(148,163,184,.24)"; c.beginPath(); c.moveTo(92, dy2); c.lineTo(988, dy2); c.stroke();
 
   // quote (punch line)
-  var quote = "\u201C" + pickPunch(d) + "\u201D";
+  var quote = punchQuote(d);
   c.font = bFont(700, 24);
   var qLines = wrapLines(c, quote, 880);
   if (qLines.length > 2){ qLines = [qLines[0], qLines.slice(1).join(" ").slice(0, 34) + "…"]; }
@@ -1942,7 +2296,8 @@ function downloadCard(){
 function buildShareUrl(){
   var r = state.result;
   var q = "?s=" + state.salaryMan + "&ot=" + state.ot + "&cm=" + state.commute +
-    "&r=" + r.raise.toFixed(1) + "&p=" + r.roundsPlayed + "&f=" + (r.frozen ? 1 : 0);
+    "&r=" + r.raise.toFixed(1) + "&p=" + r.roundsPlayed + "&f=" + (r.frozen ? 1 : 0) +
+    "&m=" + Math.round(typeof r.mood === "number" ? r.mood : 60);
   return location.origin + location.pathname + q;
 }
 
@@ -2008,14 +2363,15 @@ function tryLoadShared(){
     var cm = parseInt(params.get("cm"), 10);
     var r = parseFloat(params.get("r"));
     var p = parseInt(params.get("p"), 10);
+    var pm = parseInt(params.get("m"), 10);
     var f = params.get("f") === "1";
     if (!isFinite(s) || s < 100 || s > 50000 || !isFinite(r) || r < 0 || r > 100) return false;
     state.salaryMan = s;
     state.ot = clamp(isFinite(ot) ? ot : 0, 0, 25);
     state.commute = clamp(isFinite(cm) ? cm : 0, 0, 180);
     state.neg = {
-      round: 4, mood: f ? 0 : 60, raise: clamp(r, 0, 100), frozen: !!f,
-      phase: "react", chosen: -1, roundsPlayed: clamp(isFinite(p) ? p : 5, 1, 5)
+      round: TOTAL_ROUNDS - 1, mood: f ? 0 : clamp(isFinite(pm) ? pm : 60, 0, 100), raise: clamp(r, 0, 100), frozen: !!f,
+      phase: "react", chosen: -1, roundsPlayed: clamp(isFinite(p) ? p : TOTAL_ROUNDS, 1, TOTAL_ROUNDS)
     };
     state.shared = true;
     state.result = computeResult();
@@ -2070,6 +2426,11 @@ choicesEl.addEventListener("click", function(e){
   chooseTactic(parseInt(btn.getAttribute("data-idx"), 10));
 });
 btnNext.addEventListener("click", nextRound);
+if (btnReroll) btnReroll.addEventListener("click", function(){
+  renderDiag(false);
+  punchLine.classList.remove("flash"); void punchLine.offsetWidth; punchLine.classList.add("flash");
+  ga("sal_reroll", { risk: getDiag().risk, lang: curLang });
+});
 
 $("btn-save").addEventListener("click", downloadCard);
 $("btn-share").addEventListener("click", shareResult);
@@ -2102,7 +2463,7 @@ window.__salState = function(){
     screen: state.screen, lang: curLang, salaryMan: state.salaryMan, ot: state.ot, commute: state.commute,
     shared: state.shared,
     neg: state.neg ? { round: state.neg.round, mood: state.neg.mood, raise: state.neg.raise, frozen: state.neg.frozen, phase: state.neg.phase, roundsPlayed: state.neg.roundsPlayed } : null,
-    result: state.result ? { grade: state.result.grade, raise: state.result.raise, frozen: state.result.frozen, finalSalary: state.result.finalSalary, effBefore: state.result.effBefore, effAfter: state.result.effAfter, riskBefore: state.result.riskBefore, riskAfter: state.result.riskAfter, roundsPlayed: state.result.roundsPlayed } : null
+    result: state.result ? { grade: state.result.grade, raise: state.result.raise, frozen: state.result.frozen, finalSalary: state.result.finalSalary, effBefore: state.result.effBefore, effAfter: state.result.effAfter, riskBefore: state.result.riskBefore, riskAfter: state.result.riskAfter, roundsPlayed: state.result.roundsPlayed, mood: state.result.mood, punch: (curLang ? punchText(getDiag()) : null) } : null
   };
 };
 window.__salDiag = function(){
@@ -2112,6 +2473,14 @@ window.__salDiag = function(){
 window.__salCardDataUrl = function(){
   try { return buildCardCanvas().toDataURL("image/png"); } catch(e){ return null; }
 };
+window.__salPunch = function(){
+  var d = getDiag(); var b = riskBand(d.risk);
+  return { risk: d.risk, band: b, level: L.riskLevels[b], idx: state.punchIdx, text: punchText(d), shown: punchLine.textContent };
+};
+window.__salRounds = function(){
+  return { total: TOTAL_ROUNDS, lang: curLang, counts: L.rounds.map(function(r){ return r.choices.length; }), themes: L.rounds.map(function(r){ return r.theme; }), grades: Object.keys(L.grades) };
+};
+window.__salGradeFor = function(frozen, mood, raise){ return gradeFor(frozen, mood, raise); };
 
 })();
 
